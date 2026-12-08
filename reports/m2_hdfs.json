@@ -1,0 +1,3998 @@
+{
+ "source": "hdfs",
+ "schema": [
+  "line_id",
+  "timestamp",
+  "source",
+  "component",
+  "level",
+  "event_template_id",
+  "entity_id",
+  "raw_line"
+ ],
+ "config": {
+  "window": 40,
+  "step": 10,
+  "rank_window": 60,
+  "threshold": 0.8949999999999999,
+  "val": null
+ },
+ "tried_on_validation": [
+  {
+   "window": 40,
+   "step": 10,
+   "rank_window": 60,
+   "threshold": 0.8949999999999999,
+   "val": null
+  }
+ ],
+ "latency": {
+  "test_lines": 600,
+  "test_windows": 57,
+  "features_s": 0.11765989998821169,
+  "detection_s": 3.8582484998041764,
+  "explain_s": 0.9238171998877078,
+  "explained_test_windows": 8,
+  "total_s": 4.899725599680096,
+  "ms_per_line": 8.16620933280016,
+  "per_window_mean_s": 0.08596009824000168,
+  "per_window_worst_s": 0.511792308689716
+ },
+ "xai_coverage": 1.0,
+ "flagged_windows": 10,
+ "held_out_windows": 94,
+ "early_warning": {
+  "summary": {
+   "event_definition": "WARNING (block-serving exception) line (UNLABELLED proxy)",
+   "onsets_total": 5,
+   "onsets_held_out": 1,
+   "pre_flagged": 0,
+   "chance_pre_flag_rate": 0.3466666666666667,
+   "median_lead_lines": null,
+   "median_lead_seconds": null
+  },
+  "onsets": [
+   {
+    "onset_line_id": 78,
+    "onset_ts": "2008-11-09 21:40:43",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 294,
+    "onset_ts": "2008-11-10 02:34:56",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 681,
+    "onset_ts": "2008-11-10 12:41:59",
+    "split": "train",
+    "quiet_windows_before": 11
+   },
+   {
+    "onset_line_id": 787,
+    "onset_ts": "2008-11-10 16:39:45",
+    "split": "train",
+    "quiet_windows_before": 4
+   },
+   {
+    "onset_line_id": 1110,
+    "onset_ts": "2008-11-10 23:19:04",
+    "split": "val",
+    "quiet_windows_before": 7,
+    "pre_flagged": false
+   }
+  ],
+  "indicators": [],
+  "precursors": [
+   {
+    "event_id": "E1",
+    "template": "<*>:<*> Served block blk_<*> to /<*>",
+    "onsets_preceded": 5,
+    "of": 5,
+    "lift_vs_random_stretch": 4.9504950495049505,
+    "median_lead_lines": 1.0,
+    "example": "081109 214009 2594 INFO dfs.DataNode$DataXceiver: 10.250.5.237:50010 Served block blk_3166960787499091856 to /10.251.43.147"
+   },
+   {
+    "event_id": "E14",
+    "template": "Verification succeeded for blk_<*>",
+    "onsets_preceded": 4,
+    "of": 5,
+    "lift_vs_random_stretch": 3.076923076923077,
+    "median_lead_lines": 24.5,
+    "example": "081109 213436 13 INFO dfs.DataBlockScanner: Verification succeeded for blk_-2827716238972737794"
+   },
+   {
+    "event_id": "E7",
+    "template": "BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>",
+    "onsets_preceded": 5,
+    "of": 5,
+    "lift_vs_random_stretch": 1.243781094527363,
+    "median_lead_lines": 34.0,
+    "example": "081109 212317 34 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/rand/_temporary/_task_200811092030_0001_m_001866_0/part-01866. blk_-1282453782148343691"
+   }
+  ]
+ },
+ "anomalies": [
+  {
+   "id": "HDFS-001",
+   "source": "hdfs",
+   "split": "val",
+   "severity": "medium",
+   "score": 0.9416666666666667,
+   "threshold": 0.8949999999999999,
+   "line_id_range": [
+    1101,
+    1150
+   ],
+   "ts_start": "2008-11-10 23:05:36",
+   "ts_end": "2008-11-11 02:30:39",
+   "n_windows": 2,
+   "top_features": [
+    {
+     "name": "tpl__E1",
+     "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+     "value": 14.0,
+     "baseline_mean": 1.0666666666666667,
+     "baseline_std": 2.1974732965132677,
+     "z": 5.885547439349849,
+     "shap": 0.6685220871865601
+    },
+    {
+     "name": "tpl__E8",
+     "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+     "value": 13.0,
+     "baseline_mean": 2.85,
+     "baseline_std": 7.6394262437262475,
+     "z": 1.3286338104691462,
+     "shap": 0.4117402595361557
+    },
+    {
+     "name": "tpl__E3",
+     "meaning": "count of template E3 '<*>:<*>:Got exception while serving blk_<*> to /<*>:'",
+     "value": 7.0,
+     "baseline_mean": 1.7333333333333334,
+     "baseline_std": 4.126607430915725,
+     "z": 1.2762703394584722,
+     "shap": 0.2695295548100701
+    },
+    {
+     "name": "a__dt_std_log",
+     "meaning": "variation of gaps between events (log s)",
+     "value": 6.015831205922676,
+     "baseline_mean": 3.8290748858701926,
+     "baseline_std": 1.2539389559072123,
+     "z": 1.7439097092811722,
+     "shap": 0.22857137431795854
+    },
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.175,
+     "baseline_mean": 0.043333333333333335,
+     "baseline_std": 0.10316518577289316,
+     "z": 1.2762703394584718,
+     "shap": 0.18107551902012445
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E1",
+     "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+     "value": 14.0,
+     "baseline_mean": 1.0666666666666667,
+     "baseline_std": 2.1974732965132677,
+     "z": 5.885547439349849,
+     "share_of_total_abs_z": 0.21186060585771518
+    },
+    {
+     "name": "a__dt_mean_log",
+     "meaning": "mean gap between events (log s)",
+     "value": 5.755823352781245,
+     "baseline_mean": 3.6742227068871802,
+     "baseline_std": 1.1076176057404448,
+     "z": 1.879349547267723,
+     "share_of_total_abs_z": 0.0676504841402732
+    },
+    {
+     "name": "a__dt_std_log",
+     "meaning": "variation of gaps between events (log s)",
+     "value": 6.015831205922676,
+     "baseline_mean": 3.8290748858701926,
+     "baseline_std": 1.2539389559072123,
+     "z": 1.7439097092811722,
+     "share_of_total_abs_z": 0.06277508955229395
+    },
+    {
+     "name": "tpl__E13",
+     "meaning": "count of template E13 'Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>'",
+     "value": 0.0,
+     "baseline_mean": 7.3,
+     "baseline_std": 4.306197084822446,
+     "z": -1.6952312809205747,
+     "share_of_total_abs_z": 0.06102282412058131
+    },
+    {
+     "name": "a__dt_max_log",
+     "meaning": "longest gap between events (log s)",
+     "value": 7.351158226430694,
+     "baseline_mean": 5.287268651939944,
+     "baseline_std": 1.333691000049439,
+     "z": 1.5475020633821797,
+     "share_of_total_abs_z": 0.05570505175478284
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 1.8460820317430446,
+    "a__event_rate_log": -0.10868244110282714
+   },
+   "evidence": [
+    {
+     "event_id": "E1",
+     "template": "<*>:<*> Served block blk_<*> to /<*>",
+     "count_in_window": 14,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1109,
+       "timestamp": "2008-11-10 23:15:56",
+       "entity_id": "blk_-5236655516146555545",
+       "raw_line": "081110 231556 16543 INFO dfs.DataNode$DataXceiver: 10.251.202.181:50010 Served block blk_-5236655516146555545 to /10.251.31.5"
+      },
+      {
+       "line_id": 1112,
+       "timestamp": "2008-11-10 23:27:39",
+       "entity_id": "blk_-7990763409688650846",
+       "raw_line": "081110 232739 16715 INFO dfs.DataNode$DataXceiver: 10.251.123.99:50010 Served block blk_-7990763409688650846 to /10.251.197.161"
+      }
+     ]
+    },
+    {
+     "event_id": "E3",
+     "template": "<*>:<*>:Got exception while serving blk_<*> to /<*>:",
+     "count_in_window": 7,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1110,
+       "timestamp": "2008-11-10 23:19:04",
+       "entity_id": "blk_2262752117989012641",
+       "raw_line": "081110 231904 17028 WARN dfs.DataNode$DataXceiver: 10.251.75.143:50010:Got exception while serving blk_2262752117989012641 to /10.250.13.188:"
+      },
+      {
+       "line_id": 1111,
+       "timestamp": "2008-11-10 23:19:11",
+       "entity_id": "blk_-4181768899028058192",
+       "raw_line": "081110 231911 16933 WARN dfs.DataNode$DataXceiver: 10.251.126.227:50010:Got exception while serving blk_-4181768899028058192 to /10.251.26.177:"
+      }
+     ]
+    },
+    {
+     "event_id": "E8",
+     "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+     "count_in_window": 13,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1107,
+       "timestamp": "2008-11-10 23:12:36",
+       "entity_id": "blk_-608202790716579401",
+       "raw_line": "081110 231236 31 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-608202790716579401 is added to invalidSet of 10.251.198.33:50010"
+      },
+      {
+       "line_id": 1108,
+       "timestamp": "2008-11-10 23:12:41",
+       "entity_id": "blk_-1335063409877429524",
+       "raw_line": "081110 231241 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-1335063409877429524 is added to invalidSet of 10.251.107.196:50010"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "blk_-6934248664959947757",
+    "blk_-2082401934988378573",
+    "blk_7627900514276120558",
+    "blk_-1250775350296476256",
+    "blk_2389216938154332862"
+   ],
+   "summary": "MEDIUM: lines 1101-1140 (2008-11-10 23:05:36 to 2008-11-11 02:30:22) scored 0.94 (threshold 0.89; forest rank 0.95, spike rank 0.93). 0 ERROR/FATAL and 7 WARNING lines. Top forest drivers: count of template E1 '<*>:<*> Served block blk_<*> to /<*>' = 14 (usual 1.07, z=+5.9); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 13 (usual 2.85, z=+1.3); count of template E3 '<*>:<*>:Got exception while serving blk_<*> to /<*>:' = 7 (usual 1.73, z=+1.3). No rate spike. Key evidence: E1 '<*>:<*> Served block blk_<*> to /<*>' x14 (also in baseline).",
+   "windows": [
+    {
+     "window": 107,
+     "split": "val",
+     "score": 0.9416666666666667,
+     "forest_z": 1.2118828057686586,
+     "forest_rank": 0.95,
+     "spike_z": 1.8460820317430446,
+     "spike_rank": 0.9333333333333333,
+     "severity": "medium",
+     "line_id_range": [
+      1101,
+      1140
+     ],
+     "position_range": [
+      1100,
+      1140
+     ],
+     "ts_start": "2008-11-10 23:05:36",
+     "ts_end": "2008-11-11 02:30:22",
+     "entities": [
+      "blk_-6934248664959947757",
+      "blk_-2082401934988378573",
+      "blk_7627900514276120558",
+      "blk_-1250775350296476256",
+      "blk_2389216938154332862"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E1",
+       "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+       "value": 14.0,
+       "baseline_mean": 1.0666666666666667,
+       "baseline_std": 2.1974732965132677,
+       "z": 5.885547439349849,
+       "shap": 0.6685220871865601
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 13.0,
+       "baseline_mean": 2.85,
+       "baseline_std": 7.6394262437262475,
+       "z": 1.3286338104691462,
+       "shap": 0.4117402595361557
+      },
+      {
+       "name": "tpl__E3",
+       "meaning": "count of template E3 '<*>:<*>:Got exception while serving blk_<*> to /<*>:'",
+       "value": 7.0,
+       "baseline_mean": 1.7333333333333334,
+       "baseline_std": 4.126607430915725,
+       "z": 1.2762703394584722,
+       "shap": 0.2695295548100701
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 6.015831205922676,
+       "baseline_mean": 3.8290748858701926,
+       "baseline_std": 1.2539389559072123,
+       "z": 1.7439097092811722,
+       "shap": 0.22857137431795854
+      },
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.175,
+       "baseline_mean": 0.043333333333333335,
+       "baseline_std": 0.10316518577289316,
+       "z": 1.2762703394584718,
+       "shap": 0.18107551902012445
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E1",
+       "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+       "value": 14.0,
+       "baseline_mean": 1.0666666666666667,
+       "baseline_std": 2.1974732965132677,
+       "z": 5.885547439349849,
+       "share_of_total_abs_z": 0.21186060585771518
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 5.755823352781245,
+       "baseline_mean": 3.6742227068871802,
+       "baseline_std": 1.1076176057404448,
+       "z": 1.879349547267723,
+       "share_of_total_abs_z": 0.0676504841402732
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 6.015831205922676,
+       "baseline_mean": 3.8290748858701926,
+       "baseline_std": 1.2539389559072123,
+       "z": 1.7439097092811722,
+       "share_of_total_abs_z": 0.06277508955229395
+      },
+      {
+       "name": "tpl__E13",
+       "meaning": "count of template E13 'Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>'",
+       "value": 0.0,
+       "baseline_mean": 7.3,
+       "baseline_std": 4.306197084822446,
+       "z": -1.6952312809205747,
+       "share_of_total_abs_z": 0.06102282412058131
+      },
+      {
+       "name": "a__dt_max_log",
+       "meaning": "longest gap between events (log s)",
+       "value": 7.351158226430694,
+       "baseline_mean": 5.287268651939944,
+       "baseline_std": 1.333691000049439,
+       "z": 1.5475020633821797,
+       "share_of_total_abs_z": 0.05570505175478284
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 1.8460820317430446,
+      "a__event_rate_log": -0.10868244110282714
+     },
+     "evidence": [
+      {
+       "event_id": "E1",
+       "template": "<*>:<*> Served block blk_<*> to /<*>",
+       "count_in_window": 14,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1109,
+         "timestamp": "2008-11-10 23:15:56",
+         "entity_id": "blk_-5236655516146555545",
+         "raw_line": "081110 231556 16543 INFO dfs.DataNode$DataXceiver: 10.251.202.181:50010 Served block blk_-5236655516146555545 to /10.251.31.5"
+        },
+        {
+         "line_id": 1112,
+         "timestamp": "2008-11-10 23:27:39",
+         "entity_id": "blk_-7990763409688650846",
+         "raw_line": "081110 232739 16715 INFO dfs.DataNode$DataXceiver: 10.251.123.99:50010 Served block blk_-7990763409688650846 to /10.251.197.161"
+        }
+       ]
+      },
+      {
+       "event_id": "E3",
+       "template": "<*>:<*>:Got exception while serving blk_<*> to /<*>:",
+       "count_in_window": 7,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1110,
+         "timestamp": "2008-11-10 23:19:04",
+         "entity_id": "blk_2262752117989012641",
+         "raw_line": "081110 231904 17028 WARN dfs.DataNode$DataXceiver: 10.251.75.143:50010:Got exception while serving blk_2262752117989012641 to /10.250.13.188:"
+        },
+        {
+         "line_id": 1111,
+         "timestamp": "2008-11-10 23:19:11",
+         "entity_id": "blk_-4181768899028058192",
+         "raw_line": "081110 231911 16933 WARN dfs.DataNode$DataXceiver: 10.251.126.227:50010:Got exception while serving blk_-4181768899028058192 to /10.251.26.177:"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 13,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1107,
+         "timestamp": "2008-11-10 23:12:36",
+         "entity_id": "blk_-608202790716579401",
+         "raw_line": "081110 231236 31 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-608202790716579401 is added to invalidSet of 10.251.198.33:50010"
+        },
+        {
+         "line_id": 1108,
+         "timestamp": "2008-11-10 23:12:41",
+         "entity_id": "blk_-1335063409877429524",
+         "raw_line": "081110 231241 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-1335063409877429524 is added to invalidSet of 10.251.107.196:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1101-1140 (2008-11-10 23:05:36 to 2008-11-11 02:30:22) scored 0.94 (threshold 0.89; forest rank 0.95, spike rank 0.93). 0 ERROR/FATAL and 7 WARNING lines. Top forest drivers: count of template E1 '<*>:<*> Served block blk_<*> to /<*>' = 14 (usual 1.07, z=+5.9); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 13 (usual 2.85, z=+1.3); count of template E3 '<*>:<*>:Got exception while serving blk_<*> to /<*>:' = 7 (usual 1.73, z=+1.3). No rate spike. Key evidence: E1 '<*>:<*> Served block blk_<*> to /<*>' x14 (also in baseline)."
+    },
+    {
+     "window": 108,
+     "split": "val",
+     "score": 0.9083333333333333,
+     "forest_z": 1.791178666355888,
+     "forest_rank": 0.9666666666666667,
+     "spike_z": 1.5140031311319122,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1111,
+      1150
+     ],
+     "position_range": [
+      1110,
+      1150
+     ],
+     "ts_start": "2008-11-10 23:19:11",
+     "ts_end": "2008-11-11 02:30:39",
+     "entities": [
+      "blk_-4181768899028058192",
+      "blk_-7990763409688650846",
+      "blk_-2656323385657954732",
+      "blk_-7029628814943626474",
+      "blk_8711213005689112399"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E1",
+       "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+       "value": 13.0,
+       "baseline_mean": 1.0666666666666667,
+       "baseline_std": 2.1974732965132677,
+       "z": 5.4304793383691905,
+       "shap": 0.6106937858274801
+      },
+      {
+       "name": "b__block_size_mean_mb",
+       "meaning": "mean block size (MB)",
+       "value": 0.0,
+       "baseline_mean": 58.06316740984744,
+       "baseline_std": 13.791678271260471,
+       "z": -4.210014638380978,
+       "shap": 0.43048957953616424
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 21.0,
+       "baseline_mean": 2.85,
+       "baseline_std": 7.6394262437262475,
+       "z": 2.375832872907882,
+       "shap": 0.3879863336364887
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 6.041391118714732,
+       "baseline_mean": 3.8290748858701926,
+       "baseline_std": 1.2539389559072123,
+       "z": 1.7642934071251906,
+       "shap": 0.285034810944457
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.075,
+       "baseline_mean": 0.14958333333333332,
+       "baseline_std": 0.05,
+       "z": -1.4916666666666663,
+       "shap": 0.236293417455167
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E1",
+       "meaning": "count of template E1 '<*>:<*> Served block blk_<*> to /<*>'",
+       "value": 13.0,
+       "baseline_mean": 1.0666666666666667,
+       "baseline_std": 2.1974732965132677,
+       "z": 5.4304793383691905,
+       "share_of_total_abs_z": 0.14783488775320222
+      },
+      {
+       "name": "b__block_size_mean_mb",
+       "meaning": "mean block size (MB)",
+       "value": 0.0,
+       "baseline_mean": 58.06316740984744,
+       "baseline_std": 13.791678271260471,
+       "z": -4.210014638380978,
+       "share_of_total_abs_z": 0.11460996400573674
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 21.0,
+       "baseline_mean": 2.85,
+       "baseline_std": 7.6394262437262475,
+       "z": 2.375832872907882,
+       "share_of_total_abs_z": 0.06467771336594048
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 5.688885742471366,
+       "baseline_mean": 3.6742227068871802,
+       "baseline_std": 1.1076176057404448,
+       "z": 1.81891568456731,
+       "share_of_total_abs_z": 0.04951665945225739
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 6.041391118714732,
+       "baseline_mean": 3.8290748858701926,
+       "baseline_std": 1.2539389559072123,
+       "z": 1.7642934071251906,
+       "share_of_total_abs_z": 0.04802966765073716
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 1.5140031311319122,
+      "a__event_rate_log": -0.10817347731377626
+     },
+     "evidence": [
+      {
+       "event_id": "E1",
+       "template": "<*>:<*> Served block blk_<*> to /<*>",
+       "count_in_window": 13,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1112,
+         "timestamp": "2008-11-10 23:27:39",
+         "entity_id": "blk_-7990763409688650846",
+         "raw_line": "081110 232739 16715 INFO dfs.DataNode$DataXceiver: 10.251.123.99:50010 Served block blk_-7990763409688650846 to /10.251.197.161"
+        },
+        {
+         "line_id": 1113,
+         "timestamp": "2008-11-10 23:39:40",
+         "entity_id": "blk_-2656323385657954732",
+         "raw_line": "081110 233940 17094 INFO dfs.DataNode$DataXceiver: 10.250.17.225:50010 Served block blk_-2656323385657954732 to /10.250.17.225"
+        }
+       ]
+      },
+      {
+       "event_id": "E3",
+       "template": "<*>:<*>:Got exception while serving blk_<*> to /<*>:",
+       "count_in_window": 6,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1111,
+         "timestamp": "2008-11-10 23:19:11",
+         "entity_id": "blk_-4181768899028058192",
+         "raw_line": "081110 231911 16933 WARN dfs.DataNode$DataXceiver: 10.251.126.227:50010:Got exception while serving blk_-4181768899028058192 to /10.251.26.177:"
+        },
+        {
+         "line_id": 1114,
+         "timestamp": "2008-11-10 23:39:54",
+         "entity_id": "blk_-7029628814943626474",
+         "raw_line": "081110 233954 17191 WARN dfs.DataNode$DataXceiver: 10.250.7.230:50010:Got exception while serving blk_-7029628814943626474 to /10.251.38.197:"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 21,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1130,
+         "timestamp": "2008-11-11 02:30:10",
+         "entity_id": "blk_-8887373200836701910",
+         "raw_line": "081111 023010 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-8887373200836701910 is added to invalidSet of 10.251.193.224:50010"
+        },
+        {
+         "line_id": 1131,
+         "timestamp": "2008-11-11 02:30:11",
+         "entity_id": "blk_-1162676743264290624",
+         "raw_line": "081111 023011 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-1162676743264290624 is added to invalidSet of 10.251.194.213:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1111-1150 (2008-11-10 23:19:11 to 2008-11-11 02:30:39) scored 0.91 (threshold 0.89; forest rank 0.97, spike rank 0.85). 0 ERROR/FATAL and 6 WARNING lines. Top forest drivers: count of template E1 '<*>:<*> Served block blk_<*> to /<*>' = 13 (usual 1.07, z=+5.4); mean block size (MB) = 0 (usual 58.1, z=-4.2); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 21 (usual 2.85, z=+2.4). No rate spike. Key evidence: E1 '<*>:<*> Served block blk_<*> to /<*>' x13 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "HDFS-002",
+   "source": "hdfs",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.9416666666666667,
+   "threshold": 0.8949999999999999,
+   "line_id_range": [
+    1541,
+    1620
+   ],
+   "ts_start": "2008-11-11 06:34:02",
+   "ts_end": "2008-11-11 07:04:58",
+   "n_windows": 5,
+   "top_features": [
+    {
+     "name": "tpl__E4",
+     "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+     "value": 2.0,
+     "baseline_mean": 0.11666666666666667,
+     "baseline_std": 0.5,
+     "z": 3.7666666666666666,
+     "shap": 0.4591733981297665
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 37.0,
+     "baseline_mean": 9.933333333333334,
+     "baseline_std": 12.926544610047788,
+     "z": 2.093882586815024,
+     "shap": 0.33276709978680435
+    },
+    {
+     "name": "a__event_rate_log",
+     "meaning": "event rate (log of events per second)",
+     "value": 0.19574457712609533,
+     "baseline_mean": 0.04565793290444648,
+     "baseline_std": 0.054644334249125105,
+     "z": 2.7466094387278925,
+     "shap": 0.26805591396415485
+    },
+    {
+     "name": "a__rare_template_rate",
+     "meaning": "share of lines with a rare template",
+     "value": 0.025,
+     "baseline_mean": 0.006250000000000001,
+     "baseline_std": 0.05,
+     "z": 0.37499999999999994,
+     "shap": 0.24641514163102976
+    },
+    {
+     "name": "tpl__E8",
+     "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+     "value": 17.0,
+     "baseline_mean": 3.8333333333333335,
+     "baseline_std": 7.181380244926614,
+     "z": 1.8334451341674103,
+     "shap": 0.24003183162626918
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E4",
+     "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+     "value": 2.0,
+     "baseline_mean": 0.11666666666666667,
+     "baseline_std": 0.5,
+     "z": 3.7666666666666666,
+     "share_of_total_abs_z": 0.11412171533201033
+    },
+    {
+     "name": "a__event_rate_log",
+     "meaning": "event rate (log of events per second)",
+     "value": 0.19574457712609533,
+     "baseline_mean": 0.04565793290444648,
+     "baseline_std": 0.054644334249125105,
+     "z": 2.7466094387278925,
+     "share_of_total_abs_z": 0.08321622491010192
+    },
+    {
+     "name": "a__dt_mean_log",
+     "meaning": "mean gap between events (log s)",
+     "value": 1.7480844057253935,
+     "baseline_mean": 3.5254443437405767,
+     "baseline_std": 0.777956517559537,
+     "z": -2.2846520311839433,
+     "share_of_total_abs_z": 0.06921993152269199
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 37.0,
+     "baseline_mean": 9.933333333333334,
+     "baseline_std": 12.926544610047788,
+     "z": 2.093882586815024,
+     "share_of_total_abs_z": 0.06344003694986484
+    },
+    {
+     "name": "a__dt_std_log",
+     "meaning": "variation of gaps between events (log s)",
+     "value": 2.177484907302892,
+     "baseline_mean": 3.6204209560054794,
+     "baseline_std": 0.7404510489593552,
+     "z": -1.9487257810364624,
+     "share_of_total_abs_z": 0.059042105002723715
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.0,
+    "a__event_rate_log": 0.33025890877918695
+   },
+   "evidence": [
+    {
+     "event_id": "E4",
+     "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+     "count_in_window": 2,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1579,
+       "timestamp": "2008-11-11 06:52:54",
+       "entity_id": "blk_-8570780307468499817",
+       "raw_line": "081111 065254 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.17.177:50010 to delete  blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+      },
+      {
+       "line_id": 1581,
+       "timestamp": "2008-11-11 06:53:03",
+       "entity_id": "blk_4029139044660806713",
+       "raw_line": "081111 065303 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.10.213:50010 to delete  blk_4029139044660806713 blk_-5471189807977280544 blk_6708643067868168687 blk_-500678958150296008 blk_-8597840983621849778 blk_-3610057702150392748 blk_-1709606535283888232 blk_-4154362211643572668 blk_-8892080524136798472 blk_5356427838869009345 blk_-6987238639050161133 blk_-5215128860160823363 blk_7186692462976470823 blk_-6538449588297475521 blk_-2165930080589343952 blk_-5524899010031625427 blk_6384439316405471171 blk_-2965258329365213675 blk_118950937507976810 blk_-1717088081766373300 blk_-3911466865418055820 blk_1237334407720045724 blk_-760015977981369567 blk_-6802007379650646616 blk_-7667535133893574689 blk_6865645438678864855 blk_4633996820313194570 blk_7225301266481603731 blk_-4930257130609958866 blk_-4124845864570823487 blk_4927011145115127531 blk_7234346856930822716 blk_7159969052744592746 blk_1296823600557793869 blk_2209319141644287774 blk_-622218131799806364 blk_-8154516246083521409 blk_4466433199471909449 blk_8406894133999850666 blk_991075908349619367 blk_-2081474832657208733 blk_-5573393775847919985 blk_2004177185950968695 blk_4041319486058127641 blk_6449230045010995668 blk_5978265573904271474 blk_-4813738732036414715 blk_4389340532803855247 blk_-857151863616763327 blk_-7200136644339435027 blk_-1454962873426270839 blk_-5012294311590635938 blk_7112727670634942639 blk_3335012758760643328 blk_3382627815322561484 blk_825124020036421636 blk_-8040559034239258688 blk_-5415591001139074826 blk_-1052513063506891954 blk_-1155882018729560343 blk_-5679835604685169040 blk_-4498808851217768984 blk_8345415947062862337 blk_8521655806854586696 blk_7602939593939794410 blk_-4833650023923869528 blk_7237730029042141635 blk_2860897425785746911 blk_-1937193099911148343 blk_5740615689780260922 blk_963252337613423037 blk_5537011318013544619 blk_2626057344048606017 blk_8296499240199635880 blk_7211071078501521087 blk_8823112510768971040 blk_-3366974935992288326 blk_-2947778702643296262 blk_7693891282153136044 blk_4644812717442758529 blk_-5724970555730638200 blk_-3039294462945223064 blk_-1729755380346651221 blk_-6448673813272428418 blk_-7724282460846954976 blk_2698691234887375588 blk_-4043525878322523713 blk_-5195120009388265 blk_8879208244602324204 blk_-5784376901556131897 blk_-5201149273969117873 blk_5253889604362640423 blk_7067050654303940677 blk_8992626816092659826 blk_-488462739843441981 blk_8543991617360374935 blk_1943146154560599630 blk_-9194660123773136535 blk_3351984198891394382 blk_-6759123807563555545"
+      }
+     ]
+    },
+    {
+     "event_id": "E8",
+     "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+     "count_in_window": 17,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1561,
+       "timestamp": "2008-11-11 06:52:05",
+       "entity_id": "blk_-4438918035940270891",
+       "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-4438918035940270891 is added to invalidSet of 10.251.71.193:50010"
+      },
+      {
+       "line_id": 1562,
+       "timestamp": "2008-11-11 06:52:05",
+       "entity_id": "blk_5616920288053661280",
+       "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_5616920288053661280 is added to invalidSet of 10.251.42.9:50010"
+      }
+     ]
+    },
+    {
+     "event_id": "E9",
+     "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+     "count_in_window": 18,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1578,
+       "timestamp": "2008-11-11 06:52:29",
+       "entity_id": "blk_-7423574498760490375",
+       "raw_line": "081111 065229 19 INFO dfs.FSDataset: Deleting block blk_-7423574498760490375 file /mnt/hadoop/dfs/data/current/subdir58/blk_-7423574498760490375"
+      },
+      {
+       "line_id": 1580,
+       "timestamp": "2008-11-11 06:52:58",
+       "entity_id": "blk_-9169228974826183399",
+       "raw_line": "081111 065258 19 INFO dfs.FSDataset: Deleting block blk_-9169228974826183399 file /mnt/hadoop/dfs/data/current/subdir5/blk_-9169228974826183399"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "blk_-4438918035940270891",
+    "blk_5616920288053661280",
+    "blk_1815340037591016775",
+    "blk_2154193600525549460",
+    "blk_5580254744888391593"
+   ],
+   "summary": "MEDIUM: lines 1561-1600 (2008-11-11 06:52:05 to 2008-11-11 06:55:10) scored 0.94 (threshold 0.89; forest rank 0.98, spike rank 0.90). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 2 (usual 0.117, z=+3.8); block delete lines = 37 (usual 9.93, z=+2.1); event rate (log of events per second) = 0.196 (usual 0.0457, z=+2.7). No rate spike. Key evidence: E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' x2 (also in baseline).",
+   "windows": [
+    {
+     "window": 148,
+     "split": "test",
+     "score": 0.8999999999999999,
+     "forest_z": 0.9761550485852039,
+     "forest_rank": 0.95,
+     "spike_z": 0.007461518672656563,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1541,
+      1580
+     ],
+     "position_range": [
+      1540,
+      1580
+     ],
+     "ts_start": "2008-11-11 06:34:02",
+     "ts_end": "2008-11-11 06:52:58",
+     "entities": [
+      "blk_-1379379987510648393",
+      "blk_1858805942071850133",
+      "blk_5183831565578080242",
+      "blk_3248835454898465560",
+      "blk_3776895047834644694"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "shap": 0.5381800385662291
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 17.0,
+       "baseline_mean": 3.8333333333333335,
+       "baseline_std": 7.181380244926614,
+       "z": 1.8334451341674103,
+       "shap": 0.36070475405706864
+      },
+      {
+       "name": "tpl__E7",
+       "meaning": "count of template E7 'BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>'",
+       "value": 5.0,
+       "baseline_mean": 1.6,
+       "baseline_std": 1.171893055416463,
+       "z": 2.901288632341729,
+       "shap": 0.2737572284991525
+      },
+      {
+       "name": "a__rare_template_rate",
+       "meaning": "share of lines with a rare template",
+       "value": 0.025,
+       "baseline_mean": 0.006250000000000001,
+       "baseline_std": 0.05,
+       "z": 0.37499999999999994,
+       "shap": 0.2153561944393179
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.2,
+       "baseline_mean": 0.14833333333333337,
+       "baseline_std": 0.05,
+       "z": 1.0333333333333328,
+       "shap": 0.14728849677104874
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E7",
+       "meaning": "count of template E7 'BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>'",
+       "value": 5.0,
+       "baseline_mean": 1.6,
+       "baseline_std": 1.171893055416463,
+       "z": 2.901288632341729,
+       "share_of_total_abs_z": 0.15825345224487167
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 17.0,
+       "baseline_mean": 3.8333333333333335,
+       "baseline_std": 7.181380244926614,
+       "z": 1.8334451341674103,
+       "share_of_total_abs_z": 0.10000694820541363
+      },
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "share_of_total_abs_z": 0.09636445538349644
+      },
+      {
+       "name": "tpl__E11",
+       "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+       "value": 1.0,
+       "baseline_mean": 6.15,
+       "baseline_std": 3.2497435796279888,
+       "z": -1.5847404183777298,
+       "share_of_total_abs_z": 0.08644112113651939
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.2,
+       "baseline_mean": 0.14833333333333337,
+       "baseline_std": 0.05,
+       "z": 1.0333333333333328,
+       "share_of_total_abs_z": 0.05636411541298846
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.007461518672656563
+     },
+     "evidence": [
+      {
+       "event_id": "E7",
+       "template": "BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>",
+       "count_in_window": 5,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1542,
+         "timestamp": "2008-11-11 06:34:13",
+         "entity_id": "blk_1858805942071850133",
+         "raw_line": "081111 063413 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/randtxt5/_temporary/_task_200811101024_0012_m_001726_0/part-01726. blk_1858805942071850133"
+        },
+        {
+         "line_id": 1543,
+         "timestamp": "2008-11-11 06:34:51",
+         "entity_id": "blk_5183831565578080242",
+         "raw_line": "081111 063451 31 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/randtxt5/_temporary/_task_200811101024_0012_m_001554_0/part-01554. blk_5183831565578080242"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 17,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1561,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_-4438918035940270891",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-4438918035940270891 is added to invalidSet of 10.251.71.193:50010"
+        },
+        {
+         "line_id": 1562,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_5616920288053661280",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_5616920288053661280 is added to invalidSet of 10.251.42.9:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E4",
+       "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1579,
+         "timestamp": "2008-11-11 06:52:54",
+         "entity_id": "blk_-8570780307468499817",
+         "raw_line": "081111 065254 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.17.177:50010 to delete  blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1541-1580 (2008-11-11 06:34:02 to 2008-11-11 06:52:58) scored 0.90 (threshold 0.89; forest rank 0.95, spike rank 0.85). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 1 (usual 0.117, z=+1.8); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 17 (usual 3.83, z=+1.8); count of template E7 'BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>' = 5 (usual 1.6, z=+2.9). No rate spike. Key evidence: E7 'BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>' x5 (also in baseline)."
+    },
+    {
+     "window": 149,
+     "split": "test",
+     "score": 0.9083333333333333,
+     "forest_z": 1.097908553906137,
+     "forest_rank": 0.95,
+     "spike_z": 0.03473379363877663,
+     "spike_rank": 0.8666666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1551,
+      1590
+     ],
+     "position_range": [
+      1550,
+      1590
+     ],
+     "ts_start": "2008-11-11 06:41:06",
+     "ts_end": "2008-11-11 06:54:37",
+     "entities": [
+      "blk_6054235487623373096",
+      "blk_-7256345477493725857",
+      "blk_3480684347183600958",
+      "blk_9034993982993401678",
+      "blk_-1821104627978106102"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "shap": 0.5264217428386904
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 28.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 1.3976408399676636,
+       "shap": 0.35468230586325994
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 17.0,
+       "baseline_mean": 3.8333333333333335,
+       "baseline_std": 7.181380244926614,
+       "z": 1.8334451341674103,
+       "shap": 0.29567874488250684
+      },
+      {
+       "name": "a__rare_template_rate",
+       "meaning": "share of lines with a rare template",
+       "value": 0.025,
+       "baseline_mean": 0.006250000000000001,
+       "baseline_std": 0.05,
+       "z": 0.37499999999999994,
+       "shap": 0.19871026251577834
+      },
+      {
+       "name": "tpl__E6",
+       "meaning": "count of template E6 'BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added t\u2026'",
+       "value": 1.0,
+       "baseline_mean": 7.066666666666666,
+       "baseline_std": 3.9952749870593665,
+       "z": -1.5184603528709553,
+       "shap": 0.17932161135075494
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "share_of_total_abs_z": 0.18017109206572834
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 17.0,
+       "baseline_mean": 3.8333333333333335,
+       "baseline_std": 7.181380244926614,
+       "z": 1.8334451341674103,
+       "share_of_total_abs_z": 0.08769924214129331
+      },
+      {
+       "name": "b__replication_lines",
+       "meaning": "block replication lines",
+       "value": 1.0,
+       "baseline_mean": 7.066666666666666,
+       "baseline_std": 3.9952749870593665,
+       "z": -1.5184603528709553,
+       "share_of_total_abs_z": 0.07263256461113396
+      },
+      {
+       "name": "tpl__E6",
+       "meaning": "count of template E6 'BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added t\u2026'",
+       "value": 1.0,
+       "baseline_mean": 7.066666666666666,
+       "baseline_std": 3.9952749870593665,
+       "z": -1.5184603528709553,
+       "share_of_total_abs_z": 0.07263256461113396
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 28.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 1.3976408399676636,
+       "share_of_total_abs_z": 0.0668534008281334
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.03473379363877663
+     },
+     "evidence": [
+      {
+       "event_id": "E4",
+       "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1579,
+         "timestamp": "2008-11-11 06:52:54",
+         "entity_id": "blk_-8570780307468499817",
+         "raw_line": "081111 065254 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.17.177:50010 to delete  blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+        },
+        {
+         "line_id": 1581,
+         "timestamp": "2008-11-11 06:53:03",
+         "entity_id": "blk_4029139044660806713",
+         "raw_line": "081111 065303 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.10.213:50010 to delete  blk_4029139044660806713 blk_-5471189807977280544 blk_6708643067868168687 blk_-500678958150296008 blk_-8597840983621849778 blk_-3610057702150392748 blk_-1709606535283888232 blk_-4154362211643572668 blk_-8892080524136798472 blk_5356427838869009345 blk_-6987238639050161133 blk_-5215128860160823363 blk_7186692462976470823 blk_-6538449588297475521 blk_-2165930080589343952 blk_-5524899010031625427 blk_6384439316405471171 blk_-2965258329365213675 blk_118950937507976810 blk_-1717088081766373300 blk_-3911466865418055820 blk_1237334407720045724 blk_-760015977981369567 blk_-6802007379650646616 blk_-7667535133893574689 blk_6865645438678864855 blk_4633996820313194570 blk_7225301266481603731 blk_-4930257130609958866 blk_-4124845864570823487 blk_4927011145115127531 blk_7234346856930822716 blk_7159969052744592746 blk_1296823600557793869 blk_2209319141644287774 blk_-622218131799806364 blk_-8154516246083521409 blk_4466433199471909449 blk_8406894133999850666 blk_991075908349619367 blk_-2081474832657208733 blk_-5573393775847919985 blk_2004177185950968695 blk_4041319486058127641 blk_6449230045010995668 blk_5978265573904271474 blk_-4813738732036414715 blk_4389340532803855247 blk_-857151863616763327 blk_-7200136644339435027 blk_-1454962873426270839 blk_-5012294311590635938 blk_7112727670634942639 blk_3335012758760643328 blk_3382627815322561484 blk_825124020036421636 blk_-8040559034239258688 blk_-5415591001139074826 blk_-1052513063506891954 blk_-1155882018729560343 blk_-5679835604685169040 blk_-4498808851217768984 blk_8345415947062862337 blk_8521655806854586696 blk_7602939593939794410 blk_-4833650023923869528 blk_7237730029042141635 blk_2860897425785746911 blk_-1937193099911148343 blk_5740615689780260922 blk_963252337613423037 blk_5537011318013544619 blk_2626057344048606017 blk_8296499240199635880 blk_7211071078501521087 blk_8823112510768971040 blk_-3366974935992288326 blk_-2947778702643296262 blk_7693891282153136044 blk_4644812717442758529 blk_-5724970555730638200 blk_-3039294462945223064 blk_-1729755380346651221 blk_-6448673813272428418 blk_-7724282460846954976 blk_2698691234887375588 blk_-4043525878322523713 blk_-5195120009388265 blk_8879208244602324204 blk_-5784376901556131897 blk_-5201149273969117873 blk_5253889604362640423 blk_7067050654303940677 blk_8992626816092659826 blk_-488462739843441981 blk_8543991617360374935 blk_1943146154560599630 blk_-9194660123773136535 blk_3351984198891394382 blk_-6759123807563555545"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 17,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1561,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_-4438918035940270891",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-4438918035940270891 is added to invalidSet of 10.251.71.193:50010"
+        },
+        {
+         "line_id": 1562,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_5616920288053661280",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_5616920288053661280 is added to invalidSet of 10.251.42.9:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E7",
+       "template": "BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1551,
+         "timestamp": "2008-11-11 06:41:06",
+         "entity_id": "blk_6054235487623373096",
+         "raw_line": "081111 064106 33 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/randtxt5/_temporary/_task_200811101024_0012_m_001709_0/part-01709. blk_6054235487623373096"
+        },
+        {
+         "line_id": 1554,
+         "timestamp": "2008-11-11 06:45:01",
+         "entity_id": "blk_9034993982993401678",
+         "raw_line": "081111 064501 34 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/randtxt5/_temporary/_task_200811101024_0012_m_001635_0/part-01635. blk_9034993982993401678"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1551-1590 (2008-11-11 06:41:06 to 2008-11-11 06:54:37) scored 0.91 (threshold 0.89; forest rank 0.95, spike rank 0.87). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 2 (usual 0.117, z=+3.8); block delete lines = 28 (usual 9.93, z=+1.4); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 17 (usual 3.83, z=+1.8). No rate spike. Key evidence: E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' x2 (also in baseline)."
+    },
+    {
+     "window": 150,
+     "split": "test",
+     "score": 0.9416666666666667,
+     "forest_z": 1.6726353338446438,
+     "forest_rank": 0.9833333333333333,
+     "spike_z": 0.33025890877918695,
+     "spike_rank": 0.9,
+     "severity": "medium",
+     "line_id_range": [
+      1561,
+      1600
+     ],
+     "position_range": [
+      1560,
+      1600
+     ],
+     "ts_start": "2008-11-11 06:52:05",
+     "ts_end": "2008-11-11 06:55:10",
+     "entities": [
+      "blk_-4438918035940270891",
+      "blk_5616920288053661280",
+      "blk_1815340037591016775",
+      "blk_2154193600525549460",
+      "blk_5580254744888391593"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "shap": 0.4591733981297665
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 37.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 2.093882586815024,
+       "shap": 0.33276709978680435
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 0.19574457712609533,
+       "baseline_mean": 0.04565793290444648,
+       "baseline_std": 0.054644334249125105,
+       "z": 2.7466094387278925,
+       "shap": 0.26805591396415485
+      },
+      {
+       "name": "a__rare_template_rate",
+       "meaning": "share of lines with a rare template",
+       "value": 0.025,
+       "baseline_mean": 0.006250000000000001,
+       "baseline_std": 0.05,
+       "z": 0.37499999999999994,
+       "shap": 0.24641514163102976
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 17.0,
+       "baseline_mean": 3.8333333333333335,
+       "baseline_std": 7.181380244926614,
+       "z": 1.8334451341674103,
+       "shap": 0.24003183162626918
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "share_of_total_abs_z": 0.11412171533201033
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 0.19574457712609533,
+       "baseline_mean": 0.04565793290444648,
+       "baseline_std": 0.054644334249125105,
+       "z": 2.7466094387278925,
+       "share_of_total_abs_z": 0.08321622491010192
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 1.7480844057253935,
+       "baseline_mean": 3.5254443437405767,
+       "baseline_std": 0.777956517559537,
+       "z": -2.2846520311839433,
+       "share_of_total_abs_z": 0.06921993152269199
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 37.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 2.093882586815024,
+       "share_of_total_abs_z": 0.06344003694986484
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 2.177484907302892,
+       "baseline_mean": 3.6204209560054794,
+       "baseline_std": 0.7404510489593552,
+       "z": -1.9487257810364624,
+       "share_of_total_abs_z": 0.059042105002723715
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.33025890877918695
+     },
+     "evidence": [
+      {
+       "event_id": "E4",
+       "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1579,
+         "timestamp": "2008-11-11 06:52:54",
+         "entity_id": "blk_-8570780307468499817",
+         "raw_line": "081111 065254 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.17.177:50010 to delete  blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+        },
+        {
+         "line_id": 1581,
+         "timestamp": "2008-11-11 06:53:03",
+         "entity_id": "blk_4029139044660806713",
+         "raw_line": "081111 065303 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.10.213:50010 to delete  blk_4029139044660806713 blk_-5471189807977280544 blk_6708643067868168687 blk_-500678958150296008 blk_-8597840983621849778 blk_-3610057702150392748 blk_-1709606535283888232 blk_-4154362211643572668 blk_-8892080524136798472 blk_5356427838869009345 blk_-6987238639050161133 blk_-5215128860160823363 blk_7186692462976470823 blk_-6538449588297475521 blk_-2165930080589343952 blk_-5524899010031625427 blk_6384439316405471171 blk_-2965258329365213675 blk_118950937507976810 blk_-1717088081766373300 blk_-3911466865418055820 blk_1237334407720045724 blk_-760015977981369567 blk_-6802007379650646616 blk_-7667535133893574689 blk_6865645438678864855 blk_4633996820313194570 blk_7225301266481603731 blk_-4930257130609958866 blk_-4124845864570823487 blk_4927011145115127531 blk_7234346856930822716 blk_7159969052744592746 blk_1296823600557793869 blk_2209319141644287774 blk_-622218131799806364 blk_-8154516246083521409 blk_4466433199471909449 blk_8406894133999850666 blk_991075908349619367 blk_-2081474832657208733 blk_-5573393775847919985 blk_2004177185950968695 blk_4041319486058127641 blk_6449230045010995668 blk_5978265573904271474 blk_-4813738732036414715 blk_4389340532803855247 blk_-857151863616763327 blk_-7200136644339435027 blk_-1454962873426270839 blk_-5012294311590635938 blk_7112727670634942639 blk_3335012758760643328 blk_3382627815322561484 blk_825124020036421636 blk_-8040559034239258688 blk_-5415591001139074826 blk_-1052513063506891954 blk_-1155882018729560343 blk_-5679835604685169040 blk_-4498808851217768984 blk_8345415947062862337 blk_8521655806854586696 blk_7602939593939794410 blk_-4833650023923869528 blk_7237730029042141635 blk_2860897425785746911 blk_-1937193099911148343 blk_5740615689780260922 blk_963252337613423037 blk_5537011318013544619 blk_2626057344048606017 blk_8296499240199635880 blk_7211071078501521087 blk_8823112510768971040 blk_-3366974935992288326 blk_-2947778702643296262 blk_7693891282153136044 blk_4644812717442758529 blk_-5724970555730638200 blk_-3039294462945223064 blk_-1729755380346651221 blk_-6448673813272428418 blk_-7724282460846954976 blk_2698691234887375588 blk_-4043525878322523713 blk_-5195120009388265 blk_8879208244602324204 blk_-5784376901556131897 blk_-5201149273969117873 blk_5253889604362640423 blk_7067050654303940677 blk_8992626816092659826 blk_-488462739843441981 blk_8543991617360374935 blk_1943146154560599630 blk_-9194660123773136535 blk_3351984198891394382 blk_-6759123807563555545"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 17,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1561,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_-4438918035940270891",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-4438918035940270891 is added to invalidSet of 10.251.71.193:50010"
+        },
+        {
+         "line_id": 1562,
+         "timestamp": "2008-11-11 06:52:05",
+         "entity_id": "blk_5616920288053661280",
+         "raw_line": "081111 065205 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_5616920288053661280 is added to invalidSet of 10.251.42.9:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 18,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1578,
+         "timestamp": "2008-11-11 06:52:29",
+         "entity_id": "blk_-7423574498760490375",
+         "raw_line": "081111 065229 19 INFO dfs.FSDataset: Deleting block blk_-7423574498760490375 file /mnt/hadoop/dfs/data/current/subdir58/blk_-7423574498760490375"
+        },
+        {
+         "line_id": 1580,
+         "timestamp": "2008-11-11 06:52:58",
+         "entity_id": "blk_-9169228974826183399",
+         "raw_line": "081111 065258 19 INFO dfs.FSDataset: Deleting block blk_-9169228974826183399 file /mnt/hadoop/dfs/data/current/subdir5/blk_-9169228974826183399"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1561-1600 (2008-11-11 06:52:05 to 2008-11-11 06:55:10) scored 0.94 (threshold 0.89; forest rank 0.98, spike rank 0.90). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 2 (usual 0.117, z=+3.8); block delete lines = 37 (usual 9.93, z=+2.1); event rate (log of events per second) = 0.196 (usual 0.0457, z=+2.7). No rate spike. Key evidence: E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' x2 (also in baseline)."
+    },
+    {
+     "window": 151,
+     "split": "test",
+     "score": 0.9333333333333333,
+     "forest_z": 1.900309631426447,
+     "forest_rank": 1.0,
+     "spike_z": 0.12256007622678095,
+     "spike_rank": 0.8666666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1571,
+      1610
+     ],
+     "position_range": [
+      1570,
+      1610
+     ],
+     "ts_start": "2008-11-11 06:52:24",
+     "ts_end": "2008-11-11 06:59:20",
+     "entities": [
+      "blk_8596624696139957935",
+      "blk_2657997043417110888",
+      "blk_-323838382557775734",
+      "blk_-719470845056640928",
+      "blk_-7999375661905777727"
+     ],
+     "top_features": [
+      {
+       "name": "b__unique_blocks",
+       "meaning": "distinct blocks per line",
+       "value": 0.975,
+       "baseline_mean": 0.9966666666666666,
+       "baseline_std": 0.05,
+       "z": -0.43333333333333224,
+       "shap": 0.5946762325658992
+      },
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "shap": 0.4910440614699605
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 31.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 1.629721422250117,
+       "shap": 0.3021832719620296
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 22.0,
+       "baseline_mean": 5.983333333333333,
+       "baseline_std": 9.918823294905275,
+       "z": 1.6147748770656596,
+       "shap": 0.2559461790378427
+      },
+      {
+       "name": "a__rare_template_rate",
+       "meaning": "share of lines with a rare template",
+       "value": 0.025,
+       "baseline_mean": 0.006250000000000001,
+       "baseline_std": 0.05,
+       "z": 0.37499999999999994,
+       "shap": 0.23374178743308696
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 2.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 3.7666666666666666,
+       "share_of_total_abs_z": 0.15475964707414053
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 31.0,
+       "baseline_mean": 9.933333333333334,
+       "baseline_std": 12.926544610047788,
+       "z": 1.629721422250117,
+       "share_of_total_abs_z": 0.06695976428405163
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 22.0,
+       "baseline_mean": 5.983333333333333,
+       "baseline_std": 9.918823294905275,
+       "z": 1.6147748770656596,
+       "share_of_total_abs_z": 0.06634566108288588
+      },
+      {
+       "name": "tpl__E11",
+       "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+       "value": 1.0,
+       "baseline_mean": 6.15,
+       "baseline_std": 3.2497435796279888,
+       "z": -1.5847404183777298,
+       "share_of_total_abs_z": 0.06511164633245928
+      },
+      {
+       "name": "tpl__E6",
+       "meaning": "count of template E6 'BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added t\u2026'",
+       "value": 1.0,
+       "baseline_mean": 7.066666666666666,
+       "baseline_std": 3.9952749870593665,
+       "z": -1.5184603528709553,
+       "share_of_total_abs_z": 0.06238842167426122
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.12256007622678095
+     },
+     "evidence": [
+      {
+       "event_id": "E4",
+       "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1579,
+         "timestamp": "2008-11-11 06:52:54",
+         "entity_id": "blk_-8570780307468499817",
+         "raw_line": "081111 065254 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.17.177:50010 to delete  blk_-8570780307468499817 blk_-9122557405432088649 blk_-4393063808227796056 blk_8767569714374844347 blk_7079754042611867581 blk_7608961006114219538 blk_-5017273584996436939 blk_-6537833125980536955 blk_7610838808763810123 blk_3300803097775546532 blk_-5120750586032922592 blk_1577274266662884430 blk_765879159867598347 blk_-9076085976403711202 blk_-3198963348573340497 blk_-4645750029177277209 blk_-5136142986912961316 blk_5677959846373741243 blk_2107477892986152528 blk_-4235116161537008844 blk_6082535783543982566 blk_-4809870147222033236 blk_8818706925296961012 blk_-5203577173046267127 blk_189089569009261656 blk_446299976487589160 blk_-3916247521166632303 blk_-3324962406687427922 blk_-1807424528783081572 blk_-6858401049333055963 blk_6036564204960295926 blk_-8140723044408248078 blk_-3800132731140204959 blk_1716344083117307767 blk_-5194808114606613364 blk_-5473871016976323232 blk_2920934363167004552 blk_8736689095894369097 blk_-7642734632751940776 blk_3408482260833769309 blk_118013751374560901 blk_7963891081239759520 blk_3813114133944383323 blk_3042818489384932576 blk_-4570173726231458270 blk_-1564644006975920581 blk_338095650783321996 blk_3150135312641203550 blk_4285859645577726288 blk_3438772130782939627 blk_2634772258588877972 blk_-6795664812575964130 blk_3923069610304693233 blk_-1782996202120067721 blk_2004418049430157212 blk_1932147224007687756 blk_-582901062969027153 blk_5072240701440032119 blk_-7919006477393039068 blk_-7318022361288598312 blk_-6974693594143537436 blk_-5435767047126325206 blk_-5805500288959332434 blk_-7109885589081848850 blk_2161580591957523893 blk_7240227881194993860 blk_-8298405680648445349 blk_-4253026248821272215 blk_8377661448601579317 blk_8029153852899017155 blk_-8754388319080705916 blk_-7844092300527332901 blk_710178463364063355 blk_-5136849989188547884 blk_8393887138377503163 blk_-6950176077776664217 blk_-6488701068659548195 blk_2537458728254532453 blk_364441107933628577 blk_6207861897580168557 blk_8814943807366894581 blk_-4150682644311695471 blk_9174833667156726933 blk_649427218152856001 blk_-7403541028238011236 blk_-334982586592048773 blk_61908781908925992 blk_6385574357371832424 blk_-66376131060945541 blk_1372596948297458670 blk_-3389135155401857220 blk_-6035411221441929663 blk_-5127580069634421247 blk_-5685246533892022418 blk_4977937528993040451 blk_5680538862600094527 blk_-8378747462487962732 blk_425101290285860876 blk_6306622708327890839 blk_-1067866602168873257"
+        },
+        {
+         "line_id": 1581,
+         "timestamp": "2008-11-11 06:53:03",
+         "entity_id": "blk_4029139044660806713",
+         "raw_line": "081111 065303 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.10.213:50010 to delete  blk_4029139044660806713 blk_-5471189807977280544 blk_6708643067868168687 blk_-500678958150296008 blk_-8597840983621849778 blk_-3610057702150392748 blk_-1709606535283888232 blk_-4154362211643572668 blk_-8892080524136798472 blk_5356427838869009345 blk_-6987238639050161133 blk_-5215128860160823363 blk_7186692462976470823 blk_-6538449588297475521 blk_-2165930080589343952 blk_-5524899010031625427 blk_6384439316405471171 blk_-2965258329365213675 blk_118950937507976810 blk_-1717088081766373300 blk_-3911466865418055820 blk_1237334407720045724 blk_-760015977981369567 blk_-6802007379650646616 blk_-7667535133893574689 blk_6865645438678864855 blk_4633996820313194570 blk_7225301266481603731 blk_-4930257130609958866 blk_-4124845864570823487 blk_4927011145115127531 blk_7234346856930822716 blk_7159969052744592746 blk_1296823600557793869 blk_2209319141644287774 blk_-622218131799806364 blk_-8154516246083521409 blk_4466433199471909449 blk_8406894133999850666 blk_991075908349619367 blk_-2081474832657208733 blk_-5573393775847919985 blk_2004177185950968695 blk_4041319486058127641 blk_6449230045010995668 blk_5978265573904271474 blk_-4813738732036414715 blk_4389340532803855247 blk_-857151863616763327 blk_-7200136644339435027 blk_-1454962873426270839 blk_-5012294311590635938 blk_7112727670634942639 blk_3335012758760643328 blk_3382627815322561484 blk_825124020036421636 blk_-8040559034239258688 blk_-5415591001139074826 blk_-1052513063506891954 blk_-1155882018729560343 blk_-5679835604685169040 blk_-4498808851217768984 blk_8345415947062862337 blk_8521655806854586696 blk_7602939593939794410 blk_-4833650023923869528 blk_7237730029042141635 blk_2860897425785746911 blk_-1937193099911148343 blk_5740615689780260922 blk_963252337613423037 blk_5537011318013544619 blk_2626057344048606017 blk_8296499240199635880 blk_7211071078501521087 blk_8823112510768971040 blk_-3366974935992288326 blk_-2947778702643296262 blk_7693891282153136044 blk_4644812717442758529 blk_-5724970555730638200 blk_-3039294462945223064 blk_-1729755380346651221 blk_-6448673813272428418 blk_-7724282460846954976 blk_2698691234887375588 blk_-4043525878322523713 blk_-5195120009388265 blk_8879208244602324204 blk_-5784376901556131897 blk_-5201149273969117873 blk_5253889604362640423 blk_7067050654303940677 blk_8992626816092659826 blk_-488462739843441981 blk_8543991617360374935 blk_1943146154560599630 blk_-9194660123773136535 blk_3351984198891394382 blk_-6759123807563555545"
+        }
+       ]
+      },
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 22,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1578,
+         "timestamp": "2008-11-11 06:52:29",
+         "entity_id": "blk_-7423574498760490375",
+         "raw_line": "081111 065229 19 INFO dfs.FSDataset: Deleting block blk_-7423574498760490375 file /mnt/hadoop/dfs/data/current/subdir58/blk_-7423574498760490375"
+        },
+        {
+         "line_id": 1580,
+         "timestamp": "2008-11-11 06:52:58",
+         "entity_id": "blk_-9169228974826183399",
+         "raw_line": "081111 065258 19 INFO dfs.FSDataset: Deleting block blk_-9169228974826183399 file /mnt/hadoop/dfs/data/current/subdir5/blk_-9169228974826183399"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 7,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1571,
+         "timestamp": "2008-11-11 06:52:24",
+         "entity_id": "blk_2657997043417110888",
+         "raw_line": "081111 065224 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_2657997043417110888 is added to invalidSet of 10.250.13.240:50010"
+        },
+        {
+         "line_id": 1572,
+         "timestamp": "2008-11-11 06:52:25",
+         "entity_id": "blk_-323838382557775734",
+         "raw_line": "081111 065225 26 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-323838382557775734 is added to invalidSet of 10.251.202.209:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1571-1610 (2008-11-11 06:52:24 to 2008-11-11 06:59:20) scored 0.93 (threshold 0.89; forest rank 1.00, spike rank 0.87). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: distinct blocks per line = 0.975 (usual 0.997, z=-0.4); count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 2 (usual 0.117, z=+3.8); block delete lines = 31 (usual 9.93, z=+1.6). No rate spike. Key evidence: E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' x2 (also in baseline)."
+    },
+    {
+     "window": 152,
+     "split": "test",
+     "score": 0.9166666666666667,
+     "forest_z": 2.1856648898464646,
+     "forest_rank": 1.0,
+     "spike_z": 0.047351366263147426,
+     "spike_rank": 0.8333333333333334,
+     "severity": "medium",
+     "line_id_range": [
+      1581,
+      1620
+     ],
+     "position_range": [
+      1580,
+      1620
+     ],
+     "ts_start": "2008-11-11 06:53:03",
+     "ts_end": "2008-11-11 07:04:58",
+     "entities": [
+      "blk_8596624696139957935",
+      "blk_4029139044660806713",
+      "blk_5406084276349645828",
+      "blk_2016964533702776852",
+      "blk_-1306900105984505600"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E14",
+       "meaning": "count of template E14 'Verification succeeded for blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "shap": 0.7379062015918846
+      },
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "shap": 0.5193496155136654
+      },
+      {
+       "name": "b__unique_blocks",
+       "meaning": "distinct blocks per line",
+       "value": 0.975,
+       "baseline_mean": 0.9966666666666666,
+       "baseline_std": 0.05,
+       "z": -0.43333333333333224,
+       "shap": 0.46496725666381766
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 20.0,
+       "baseline_mean": 4.2,
+       "baseline_std": 7.917912182724265,
+       "z": 1.9954755288235333,
+       "shap": 0.243231654360979
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 21.0,
+       "baseline_mean": 7.716666666666667,
+       "baseline_std": 11.071121091480402,
+       "z": 1.1998182680483283,
+       "shap": 0.21514322012267703
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 20.0,
+       "baseline_mean": 4.2,
+       "baseline_std": 7.917912182724265,
+       "z": 1.9954755288235333,
+       "share_of_total_abs_z": 0.08805829672101972
+      },
+      {
+       "name": "tpl__E14",
+       "meaning": "count of template E14 'Verification succeeded for blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "share_of_total_abs_z": 0.07796119536088068
+      },
+      {
+       "name": "tpl__E4",
+       "meaning": "count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>'",
+       "value": 1.0,
+       "baseline_mean": 0.11666666666666667,
+       "baseline_std": 0.5,
+       "z": 1.7666666666666666,
+       "share_of_total_abs_z": 0.07796119536088068
+      },
+      {
+       "name": "b__replication_lines",
+       "meaning": "block replication lines",
+       "value": 3.0,
+       "baseline_mean": 7.7,
+       "baseline_std": 3.5651086939951777,
+       "z": -1.3183328766150537,
+       "share_of_total_abs_z": 0.05817668317610831
+      },
+      {
+       "name": "tpl__E6",
+       "meaning": "count of template E6 'BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added t\u2026'",
+       "value": 3.0,
+       "baseline_mean": 7.7,
+       "baseline_std": 3.5651086939951777,
+       "z": -1.3183328766150537,
+       "share_of_total_abs_z": 0.05817668317610831
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.047351366263147426
+     },
+     "evidence": [
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 20,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1584,
+         "timestamp": "2008-11-11 06:54:18",
+         "entity_id": "blk_-1306900105984505600",
+         "raw_line": "081111 065418 18 INFO dfs.FSDataset: Deleting block blk_-1306900105984505600 file /mnt/hadoop/dfs/data/current/subdir31/blk_-1306900105984505600"
+        },
+        {
+         "line_id": 1585,
+         "timestamp": "2008-11-11 06:54:20",
+         "entity_id": "blk_-1312981516354612257",
+         "raw_line": "081111 065420 19 INFO dfs.FSDataset: Deleting block blk_-1312981516354612257 file /mnt/hadoop/dfs/data/current/subdir29/blk_-1312981516354612257"
+        }
+       ]
+      },
+      {
+       "event_id": "E4",
+       "template": "BLOCK* ask <*>:<*> to delete  blk_<*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1581,
+         "timestamp": "2008-11-11 06:53:03",
+         "entity_id": "blk_4029139044660806713",
+         "raw_line": "081111 065303 19 INFO dfs.FSNamesystem: BLOCK* ask 10.250.10.213:50010 to delete  blk_4029139044660806713 blk_-5471189807977280544 blk_6708643067868168687 blk_-500678958150296008 blk_-8597840983621849778 blk_-3610057702150392748 blk_-1709606535283888232 blk_-4154362211643572668 blk_-8892080524136798472 blk_5356427838869009345 blk_-6987238639050161133 blk_-5215128860160823363 blk_7186692462976470823 blk_-6538449588297475521 blk_-2165930080589343952 blk_-5524899010031625427 blk_6384439316405471171 blk_-2965258329365213675 blk_118950937507976810 blk_-1717088081766373300 blk_-3911466865418055820 blk_1237334407720045724 blk_-760015977981369567 blk_-6802007379650646616 blk_-7667535133893574689 blk_6865645438678864855 blk_4633996820313194570 blk_7225301266481603731 blk_-4930257130609958866 blk_-4124845864570823487 blk_4927011145115127531 blk_7234346856930822716 blk_7159969052744592746 blk_1296823600557793869 blk_2209319141644287774 blk_-622218131799806364 blk_-8154516246083521409 blk_4466433199471909449 blk_8406894133999850666 blk_991075908349619367 blk_-2081474832657208733 blk_-5573393775847919985 blk_2004177185950968695 blk_4041319486058127641 blk_6449230045010995668 blk_5978265573904271474 blk_-4813738732036414715 blk_4389340532803855247 blk_-857151863616763327 blk_-7200136644339435027 blk_-1454962873426270839 blk_-5012294311590635938 blk_7112727670634942639 blk_3335012758760643328 blk_3382627815322561484 blk_825124020036421636 blk_-8040559034239258688 blk_-5415591001139074826 blk_-1052513063506891954 blk_-1155882018729560343 blk_-5679835604685169040 blk_-4498808851217768984 blk_8345415947062862337 blk_8521655806854586696 blk_7602939593939794410 blk_-4833650023923869528 blk_7237730029042141635 blk_2860897425785746911 blk_-1937193099911148343 blk_5740615689780260922 blk_963252337613423037 blk_5537011318013544619 blk_2626057344048606017 blk_8296499240199635880 blk_7211071078501521087 blk_8823112510768971040 blk_-3366974935992288326 blk_-2947778702643296262 blk_7693891282153136044 blk_4644812717442758529 blk_-5724970555730638200 blk_-3039294462945223064 blk_-1729755380346651221 blk_-6448673813272428418 blk_-7724282460846954976 blk_2698691234887375588 blk_-4043525878322523713 blk_-5195120009388265 blk_8879208244602324204 blk_-5784376901556131897 blk_-5201149273969117873 blk_5253889604362640423 blk_7067050654303940677 blk_8992626816092659826 blk_-488462739843441981 blk_8543991617360374935 blk_1943146154560599630 blk_-9194660123773136535 blk_3351984198891394382 blk_-6759123807563555545"
+        }
+       ]
+      },
+      {
+       "event_id": "E14",
+       "template": "Verification succeeded for blk_<*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1615,
+         "timestamp": "2008-11-11 07:02:32",
+         "entity_id": "blk_-8050165297538775793",
+         "raw_line": "081111 070232 13 INFO dfs.DataBlockScanner: Verification succeeded for blk_-8050165297538775793"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1581-1620 (2008-11-11 06:53:03 to 2008-11-11 07:04:58) scored 0.92 (threshold 0.89; forest rank 1.00, spike rank 0.83). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E14 'Verification succeeded for blk_<*>' = 1 (usual 0.117, z=+1.8); count of template E4 'BLOCK* ask <*>:<*> to delete  blk_<*>' = 1 (usual 0.117, z=+1.8); distinct blocks per line = 0.975 (usual 0.997, z=-0.4). No rate spike. Key evidence: E9 'Deleting block blk_<*> file /<*>/blk_<*>' x20 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "HDFS-003",
+   "source": "hdfs",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.9333333333333333,
+   "threshold": 0.8949999999999999,
+   "line_id_range": [
+    1701,
+    1750
+   ],
+   "ts_start": "2008-11-11 07:51:14",
+   "ts_end": "2008-11-11 07:59:57",
+   "n_windows": 2,
+   "top_features": [
+    {
+     "name": "a__event_rate_log",
+     "meaning": "event rate (log of events per second)",
+     "value": 0.1684645221325284,
+     "baseline_mean": 0.032179192143124674,
+     "baseline_std": 0.05,
+     "z": 2.7257065997880745,
+     "shap": 0.7631046884061492
+    },
+    {
+     "name": "a__template_entropy",
+     "meaning": "template mix entropy (bits)",
+     "value": 1.5453912199382334,
+     "baseline_mean": 2.230471436246759,
+     "baseline_std": 0.27618586322699423,
+     "z": -2.480504281804841,
+     "shap": 0.5184931612178517
+    },
+    {
+     "name": "tpl__E9",
+     "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+     "value": 23.0,
+     "baseline_mean": 2.966666666666667,
+     "baseline_std": 5.9075281538803415,
+     "z": 3.3911532558968,
+     "shap": 0.49184770104398967
+    },
+    {
+     "name": "tpl__E11",
+     "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+     "value": 0.0,
+     "baseline_mean": 6.9,
+     "baseline_std": 2.9422213830143145,
+     "z": -2.3451668320522265,
+     "shap": 0.33734729150925885
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 35.0,
+     "baseline_mean": 6.433333333333334,
+     "baseline_std": 10.182283088231681,
+     "z": 2.805526660291246,
+     "shap": 0.25204728341364363
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E9",
+     "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+     "value": 23.0,
+     "baseline_mean": 2.966666666666667,
+     "baseline_std": 5.9075281538803415,
+     "z": 3.3911532558968,
+     "share_of_total_abs_z": 0.09243927466321684
+    },
+    {
+     "name": "a__dt_mean_log",
+     "meaning": "mean gap between events (log s)",
+     "value": 1.8855144387655733,
+     "baseline_mean": 3.6862225461122495,
+     "baseline_std": 0.5796182109223451,
+     "z": -3.1067141670397374,
+     "share_of_total_abs_z": 0.08468576396177856
+    },
+    {
+     "name": "a__dt_std_log",
+     "meaning": "variation of gaps between events (log s)",
+     "value": 2.0221275034826633,
+     "baseline_mean": 3.751229379113816,
+     "baseline_std": 0.5804943186755894,
+     "z": -2.9786714873904994,
+     "share_of_total_abs_z": 0.0811954550492785
+    },
+    {
+     "name": "a__dt_max_log",
+     "meaning": "longest gap between events (log s)",
+     "value": 3.4339872044851463,
+     "baseline_mean": 5.161908282203897,
+     "baseline_std": 0.5927597780329611,
+     "z": -2.9150444104908004,
+     "share_of_total_abs_z": 0.07946104778610882
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 35.0,
+     "baseline_mean": 6.433333333333334,
+     "baseline_std": 10.182283088231681,
+     "z": 2.805526660291246,
+     "share_of_total_abs_z": 0.07647570898622114
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.0,
+    "a__event_rate_log": 0.25293566880249585
+   },
+   "evidence": [
+    {
+     "event_id": "E9",
+     "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+     "count_in_window": 23,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1724,
+       "timestamp": "2008-11-11 07:57:27",
+       "entity_id": "blk_6888300867578983331",
+       "raw_line": "081111 075727 19 INFO dfs.FSDataset: Deleting block blk_6888300867578983331 file /mnt/hadoop/dfs/data/current/subdir46/blk_6888300867578983331"
+      },
+      {
+       "line_id": 1726,
+       "timestamp": "2008-11-11 07:57:46",
+       "entity_id": "blk_-8443921001690182522",
+       "raw_line": "081111 075746 19 INFO dfs.FSDataset: Deleting block blk_-8443921001690182522 file /mnt/hadoop/dfs/data/current/subdir33/blk_-8443921001690182522"
+      }
+     ]
+    },
+    {
+     "event_id": "E8",
+     "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+     "count_in_window": 12,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1711,
+       "timestamp": "2008-11-11 07:56:19",
+       "entity_id": "blk_-3671953658029337449",
+       "raw_line": "081111 075619 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3671953658029337449 is added to invalidSet of 10.250.14.143:50010"
+      },
+      {
+       "line_id": 1712,
+       "timestamp": "2008-11-11 07:56:23",
+       "entity_id": "blk_-75893538967225087",
+       "raw_line": "081111 075623 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-75893538967225087 is added to invalidSet of 10.250.15.198:50010"
+      }
+     ]
+    },
+    {
+     "event_id": "E13",
+     "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+     "count_in_window": 2,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1723,
+       "timestamp": "2008-11-11 07:56:57",
+       "entity_id": "blk_7996616083434301906",
+       "raw_line": "081111 075657 23748 INFO dfs.DataNode$DataXceiver: Receiving block blk_7996616083434301906 src: /10.251.123.195:53947 dest: /10.251.123.195:50010"
+      },
+      {
+       "line_id": 1727,
+       "timestamp": "2008-11-11 07:57:47",
+       "entity_id": "blk_706826531153199550",
+       "raw_line": "081111 075747 23844 INFO dfs.DataNode$DataXceiver: Receiving block blk_706826531153199550 src: /10.250.5.161:58254 dest: /10.250.5.161:50010"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "blk_-3671953658029337449",
+    "blk_-75893538967225087",
+    "blk_805187982300776163",
+    "blk_4631777956354958682",
+    "blk_-7595375726951801956"
+   ],
+   "summary": "MEDIUM: lines 1711-1750 (2008-11-11 07:56:19 to 2008-11-11 07:59:57) scored 0.93 (threshold 0.89; forest rank 1.00, spike rank 0.87). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: event rate (log of events per second) = 0.168 (usual 0.0322, z=+2.7); template mix entropy (bits) = 1.55 (usual 2.23, z=-2.5); count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>' = 23 (usual 2.97, z=+3.4). No rate spike. Key evidence: E9 'Deleting block blk_<*> file /<*>/blk_<*>' x23 (also in baseline).",
+   "windows": [
+    {
+     "window": 164,
+     "split": "test",
+     "score": 0.925,
+     "forest_z": 2.2184154048317555,
+     "forest_rank": 1.0,
+     "spike_z": 0.0792942689233447,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1701,
+      1740
+     ],
+     "position_range": [
+      1700,
+      1740
+     ],
+     "ts_start": "2008-11-11 07:51:14",
+     "ts_end": "2008-11-11 07:59:01",
+     "entities": [
+      "blk_703049809255765647",
+      "blk_-7460532841070848624",
+      "blk_-7623732795385061487",
+      "blk_-7367386750462511488",
+      "blk_-1237539644269634790"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E11",
+       "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+       "value": 1.0,
+       "baseline_mean": 6.9,
+       "baseline_std": 2.9422213830143145,
+       "z": -2.005287581030165,
+       "shap": 0.36231387376343943
+      },
+      {
+       "name": "b__small_block_rate",
+       "meaning": "share of blocks under 60 MB",
+       "value": 0.3333333333333333,
+       "baseline_mean": 0.0761515218851334,
+       "baseline_std": 0.08004032745539043,
+       "z": 3.213152914592176,
+       "shap": 0.3561253333979534
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 0.08218174592228585,
+       "baseline_mean": 0.032179192143124674,
+       "baseline_std": 0.05,
+       "z": 1.0000510755832233,
+       "shap": 0.34210958826929466
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 14.0,
+       "baseline_mean": 2.966666666666667,
+       "baseline_std": 5.9075281538803415,
+       "z": 1.8676734237967403,
+       "shap": 0.28031113043748035
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 13.0,
+       "baseline_mean": 3.4,
+       "baseline_std": 6.770524351924303,
+       "z": 1.4179108590417386,
+       "shap": 0.2702963675545664
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__small_block_rate",
+       "meaning": "share of blocks under 60 MB",
+       "value": 0.3333333333333333,
+       "baseline_mean": 0.0761515218851334,
+       "baseline_std": 0.08004032745539043,
+       "z": 3.213152914592176,
+       "share_of_total_abs_z": 0.12304876233791649
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 27.0,
+       "baseline_mean": 6.433333333333334,
+       "baseline_std": 10.182283088231681,
+       "z": 2.0198482490078167,
+       "share_of_total_abs_z": 0.07735076224418193
+      },
+      {
+       "name": "tpl__E11",
+       "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+       "value": 1.0,
+       "baseline_mean": 6.9,
+       "baseline_std": 2.9422213830143145,
+       "z": -2.005287581030165,
+       "share_of_total_abs_z": 0.07679315660850655
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 2.562975023157819,
+       "baseline_mean": 3.6862225461122495,
+       "baseline_std": 0.5796182109223451,
+       "z": -1.9379093026891088,
+       "share_of_total_abs_z": 0.07421288297114718
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 14.0,
+       "baseline_mean": 2.966666666666667,
+       "baseline_std": 5.9075281538803415,
+       "z": 1.8676734237967403,
+       "share_of_total_abs_z": 0.07152317656776593
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.0792942689233447
+     },
+     "evidence": [
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 14,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1724,
+         "timestamp": "2008-11-11 07:57:27",
+         "entity_id": "blk_6888300867578983331",
+         "raw_line": "081111 075727 19 INFO dfs.FSDataset: Deleting block blk_6888300867578983331 file /mnt/hadoop/dfs/data/current/subdir46/blk_6888300867578983331"
+        },
+        {
+         "line_id": 1726,
+         "timestamp": "2008-11-11 07:57:46",
+         "entity_id": "blk_-8443921001690182522",
+         "raw_line": "081111 075746 19 INFO dfs.FSDataset: Deleting block blk_-8443921001690182522 file /mnt/hadoop/dfs/data/current/subdir33/blk_-8443921001690182522"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 13,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1710,
+         "timestamp": "2008-11-11 07:56:16",
+         "entity_id": "blk_4471044334742081825",
+         "raw_line": "081111 075616 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_4471044334742081825 is added to invalidSet of 10.250.15.198:50010"
+        },
+        {
+         "line_id": 1711,
+         "timestamp": "2008-11-11 07:56:19",
+         "entity_id": "blk_-3671953658029337449",
+         "raw_line": "081111 075619 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3671953658029337449 is added to invalidSet of 10.250.14.143:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E13",
+       "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+       "count_in_window": 5,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1702,
+         "timestamp": "2008-11-11 07:51:29",
+         "entity_id": "blk_-7460532841070848624",
+         "raw_line": "081111 075129 23397 INFO dfs.DataNode$DataXceiver: Receiving block blk_-7460532841070848624 src: /10.250.15.67:55076 dest: /10.250.15.67:50010"
+        },
+        {
+         "line_id": 1703,
+         "timestamp": "2008-11-11 07:51:51",
+         "entity_id": "blk_-7623732795385061487",
+         "raw_line": "081111 075151 23925 INFO dfs.DataNode$DataXceiver: Receiving block blk_-7623732795385061487 src: /10.251.122.65:40641 dest: /10.251.122.65:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1701-1740 (2008-11-11 07:51:14 to 2008-11-11 07:59:01) scored 0.93 (threshold 0.89; forest rank 1.00, spike rank 0.85). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: count of template E11 'Received block blk_<*> of size <*> from /<*>' = 1 (usual 6.9, z=-2.0); share of blocks under 60 MB = 0.333 (usual 0.0762, z=+3.2); event rate (log of events per second) = 0.0822 (usual 0.0322, z=+1.0). No rate spike. Key evidence: E9 'Deleting block blk_<*> file /<*>/blk_<*>' x14 (also in baseline)."
+    },
+    {
+     "window": 165,
+     "split": "test",
+     "score": 0.9333333333333333,
+     "forest_z": 3.6155467183989756,
+     "forest_rank": 1.0,
+     "spike_z": 0.25293566880249585,
+     "spike_rank": 0.8666666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1711,
+      1750
+     ],
+     "position_range": [
+      1710,
+      1750
+     ],
+     "ts_start": "2008-11-11 07:56:19",
+     "ts_end": "2008-11-11 07:59:57",
+     "entities": [
+      "blk_-3671953658029337449",
+      "blk_-75893538967225087",
+      "blk_805187982300776163",
+      "blk_4631777956354958682",
+      "blk_-7595375726951801956"
+     ],
+     "top_features": [
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 0.1684645221325284,
+       "baseline_mean": 0.032179192143124674,
+       "baseline_std": 0.05,
+       "z": 2.7257065997880745,
+       "shap": 0.7631046884061492
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 1.5453912199382334,
+       "baseline_mean": 2.230471436246759,
+       "baseline_std": 0.27618586322699423,
+       "z": -2.480504281804841,
+       "shap": 0.5184931612178517
+      },
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 23.0,
+       "baseline_mean": 2.966666666666667,
+       "baseline_std": 5.9075281538803415,
+       "z": 3.3911532558968,
+       "shap": 0.49184770104398967
+      },
+      {
+       "name": "tpl__E11",
+       "meaning": "count of template E11 'Received block blk_<*> of size <*> from /<*>'",
+       "value": 0.0,
+       "baseline_mean": 6.9,
+       "baseline_std": 2.9422213830143145,
+       "z": -2.3451668320522265,
+       "shap": 0.33734729150925885
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 35.0,
+       "baseline_mean": 6.433333333333334,
+       "baseline_std": 10.182283088231681,
+       "z": 2.805526660291246,
+       "shap": 0.25204728341364363
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E9",
+       "meaning": "count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>'",
+       "value": 23.0,
+       "baseline_mean": 2.966666666666667,
+       "baseline_std": 5.9075281538803415,
+       "z": 3.3911532558968,
+       "share_of_total_abs_z": 0.09243927466321684
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 1.8855144387655733,
+       "baseline_mean": 3.6862225461122495,
+       "baseline_std": 0.5796182109223451,
+       "z": -3.1067141670397374,
+       "share_of_total_abs_z": 0.08468576396177856
+      },
+      {
+       "name": "a__dt_std_log",
+       "meaning": "variation of gaps between events (log s)",
+       "value": 2.0221275034826633,
+       "baseline_mean": 3.751229379113816,
+       "baseline_std": 0.5804943186755894,
+       "z": -2.9786714873904994,
+       "share_of_total_abs_z": 0.0811954550492785
+      },
+      {
+       "name": "a__dt_max_log",
+       "meaning": "longest gap between events (log s)",
+       "value": 3.4339872044851463,
+       "baseline_mean": 5.161908282203897,
+       "baseline_std": 0.5927597780329611,
+       "z": -2.9150444104908004,
+       "share_of_total_abs_z": 0.07946104778610882
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 35.0,
+       "baseline_mean": 6.433333333333334,
+       "baseline_std": 10.182283088231681,
+       "z": 2.805526660291246,
+       "share_of_total_abs_z": 0.07647570898622114
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.25293566880249585
+     },
+     "evidence": [
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 23,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1724,
+         "timestamp": "2008-11-11 07:57:27",
+         "entity_id": "blk_6888300867578983331",
+         "raw_line": "081111 075727 19 INFO dfs.FSDataset: Deleting block blk_6888300867578983331 file /mnt/hadoop/dfs/data/current/subdir46/blk_6888300867578983331"
+        },
+        {
+         "line_id": 1726,
+         "timestamp": "2008-11-11 07:57:46",
+         "entity_id": "blk_-8443921001690182522",
+         "raw_line": "081111 075746 19 INFO dfs.FSDataset: Deleting block blk_-8443921001690182522 file /mnt/hadoop/dfs/data/current/subdir33/blk_-8443921001690182522"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 12,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1711,
+         "timestamp": "2008-11-11 07:56:19",
+         "entity_id": "blk_-3671953658029337449",
+         "raw_line": "081111 075619 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3671953658029337449 is added to invalidSet of 10.250.14.143:50010"
+        },
+        {
+         "line_id": 1712,
+         "timestamp": "2008-11-11 07:56:23",
+         "entity_id": "blk_-75893538967225087",
+         "raw_line": "081111 075623 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-75893538967225087 is added to invalidSet of 10.250.15.198:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E13",
+       "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1723,
+         "timestamp": "2008-11-11 07:56:57",
+         "entity_id": "blk_7996616083434301906",
+         "raw_line": "081111 075657 23748 INFO dfs.DataNode$DataXceiver: Receiving block blk_7996616083434301906 src: /10.251.123.195:53947 dest: /10.251.123.195:50010"
+        },
+        {
+         "line_id": 1727,
+         "timestamp": "2008-11-11 07:57:47",
+         "entity_id": "blk_706826531153199550",
+         "raw_line": "081111 075747 23844 INFO dfs.DataNode$DataXceiver: Receiving block blk_706826531153199550 src: /10.250.5.161:58254 dest: /10.250.5.161:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1711-1750 (2008-11-11 07:56:19 to 2008-11-11 07:59:57) scored 0.93 (threshold 0.89; forest rank 1.00, spike rank 0.87). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: event rate (log of events per second) = 0.168 (usual 0.0322, z=+2.7); template mix entropy (bits) = 1.55 (usual 2.23, z=-2.5); count of template E9 'Deleting block blk_<*> file /<*>/blk_<*>' = 23 (usual 2.97, z=+3.4). No rate spike. Key evidence: E9 'Deleting block blk_<*> file /<*>/blk_<*>' x23 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "HDFS-004",
+   "source": "hdfs",
+   "split": "test",
+   "severity": "high",
+   "score": 0.9583333333333333,
+   "threshold": 0.8949999999999999,
+   "line_id_range": [
+    1841,
+    1880
+   ],
+   "ts_start": "2008-11-11 08:56:34",
+   "ts_end": "2008-11-11 09:01:50",
+   "n_windows": 1,
+   "top_features": [
+    {
+     "name": "a__template_entropy",
+     "meaning": "template mix entropy (bits)",
+     "value": 1.4159614479285132,
+     "baseline_mean": 2.2198918879643363,
+     "baseline_std": 0.2777400861196029,
+     "z": -2.8945423444912,
+     "shap": 0.3964192273692777
+    },
+    {
+     "name": "b__block_size_mean_mb",
+     "meaning": "mean block size (MB)",
+     "value": 0.0,
+     "baseline_mean": 60.52331064444594,
+     "baseline_std": 3.9662970659075505,
+     "z": -15.259399293279428,
+     "shap": 0.38610502050805096
+    },
+    {
+     "name": "tpl__E8",
+     "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+     "value": 21.0,
+     "baseline_mean": 3.3666666666666667,
+     "baseline_std": 6.665749936970501,
+     "z": 2.64536376252774,
+     "shap": 0.380052138544896
+    },
+    {
+     "name": "a__event_rate_log",
+     "meaning": "event rate (log of events per second)",
+     "value": 0.11918851726511835,
+     "baseline_mean": 0.03375332589148882,
+     "baseline_std": 0.05,
+     "z": 1.7087038274725908,
+     "shap": 0.3727589581450524
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 37.0,
+     "baseline_mean": 7.1,
+     "baseline_std": 10.617124532251344,
+     "z": 2.816205075976419,
+     "shap": 0.28596912738966546
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "b__block_size_mean_mb",
+     "meaning": "mean block size (MB)",
+     "value": 0.0,
+     "baseline_mean": 60.52331064444594,
+     "baseline_std": 3.9662970659075505,
+     "z": -15.259399293279428,
+     "share_of_total_abs_z": 0.3269821548456476
+    },
+    {
+     "name": "a__template_entropy",
+     "meaning": "template mix entropy (bits)",
+     "value": 1.4159614479285132,
+     "baseline_mean": 2.2198918879643363,
+     "baseline_std": 0.2777400861196029,
+     "z": -2.8945423444912,
+     "share_of_total_abs_z": 0.062024964082993
+    },
+    {
+     "name": "b__delete_lines",
+     "meaning": "block delete lines",
+     "value": 37.0,
+     "baseline_mean": 7.1,
+     "baseline_std": 10.617124532251344,
+     "z": 2.816205075976419,
+     "share_of_total_abs_z": 0.060346333858344085
+    },
+    {
+     "name": "tpl__E8",
+     "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+     "value": 21.0,
+     "baseline_mean": 3.3666666666666667,
+     "baseline_std": 6.665749936970501,
+     "z": 2.64536376252774,
+     "share_of_total_abs_z": 0.05668550424543052
+    },
+    {
+     "name": "b__replication_lines",
+     "meaning": "block replication lines",
+     "value": 0.0,
+     "baseline_mean": 7.866666666666666,
+     "baseline_std": 3.2581521688766406,
+     "z": -2.414456495252942,
+     "share_of_total_abs_z": 0.051737566625350916
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.0,
+    "a__event_rate_log": 0.1432881761715653
+   },
+   "evidence": [
+    {
+     "event_id": "E8",
+     "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+     "count_in_window": 21,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1843,
+       "timestamp": "2008-11-11 08:58:59",
+       "entity_id": "blk_3492869167398569662",
+       "raw_line": "081111 085859 30 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_3492869167398569662 is added to invalidSet of 10.250.5.161:50010"
+      },
+      {
+       "line_id": 1844,
+       "timestamp": "2008-11-11 08:59:06",
+       "entity_id": "blk_-3894803026385053344",
+       "raw_line": "081111 085906 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3894803026385053344 is added to invalidSet of 10.251.43.21:50010"
+      }
+     ]
+    },
+    {
+     "event_id": "E9",
+     "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+     "count_in_window": 16,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1864,
+       "timestamp": "2008-11-11 09:00:08",
+       "entity_id": "blk_-8792837405349224102",
+       "raw_line": "081111 090008 19 INFO dfs.FSDataset: Deleting block blk_-8792837405349224102 file /mnt/hadoop/dfs/data/current/subdir35/blk_-8792837405349224102"
+      },
+      {
+       "line_id": 1865,
+       "timestamp": "2008-11-11 09:00:31",
+       "entity_id": "blk_-8131422413299851907",
+       "raw_line": "081111 090031 19 INFO dfs.FSDataset: Deleting block blk_-8131422413299851907 file /mnt/hadoop/dfs/data/current/subdir46/blk_-8131422413299851907"
+      }
+     ]
+    },
+    {
+     "event_id": "E13",
+     "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1841,
+       "timestamp": "2008-11-11 08:56:34",
+       "entity_id": "blk_-5892603381347650390",
+       "raw_line": "081111 085634 24881 INFO dfs.DataNode$DataXceiver: Receiving block blk_-5892603381347650390 src: /10.250.14.143:57484 dest: /10.250.14.143:50010"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "blk_-5892603381347650390",
+    "blk_7908524857056299716",
+    "blk_3492869167398569662",
+    "blk_-3894803026385053344",
+    "blk_-7873581794069372986"
+   ],
+   "summary": "HIGH: lines 1841-1880 (2008-11-11 08:56:34 to 2008-11-11 09:01:50) scored 0.96 (threshold 0.89; forest rank 0.97, spike rank 0.95). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: template mix entropy (bits) = 1.42 (usual 2.22, z=-2.9); mean block size (MB) = 0 (usual 60.5, z=-15.3); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 21 (usual 3.37, z=+2.6). No rate spike. Key evidence: E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' x21 (also in baseline).",
+   "windows": [
+    {
+     "window": 178,
+     "split": "test",
+     "score": 0.9583333333333333,
+     "forest_z": 2.942072605821848,
+     "forest_rank": 0.9666666666666667,
+     "spike_z": 0.1432881761715653,
+     "spike_rank": 0.95,
+     "severity": "high",
+     "line_id_range": [
+      1841,
+      1880
+     ],
+     "position_range": [
+      1840,
+      1880
+     ],
+     "ts_start": "2008-11-11 08:56:34",
+     "ts_end": "2008-11-11 09:01:50",
+     "entities": [
+      "blk_-5892603381347650390",
+      "blk_7908524857056299716",
+      "blk_3492869167398569662",
+      "blk_-3894803026385053344",
+      "blk_-7873581794069372986"
+     ],
+     "top_features": [
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 1.4159614479285132,
+       "baseline_mean": 2.2198918879643363,
+       "baseline_std": 0.2777400861196029,
+       "z": -2.8945423444912,
+       "shap": 0.3964192273692777
+      },
+      {
+       "name": "b__block_size_mean_mb",
+       "meaning": "mean block size (MB)",
+       "value": 0.0,
+       "baseline_mean": 60.52331064444594,
+       "baseline_std": 3.9662970659075505,
+       "z": -15.259399293279428,
+       "shap": 0.38610502050805096
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 21.0,
+       "baseline_mean": 3.3666666666666667,
+       "baseline_std": 6.665749936970501,
+       "z": 2.64536376252774,
+       "shap": 0.380052138544896
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 0.11918851726511835,
+       "baseline_mean": 0.03375332589148882,
+       "baseline_std": 0.05,
+       "z": 1.7087038274725908,
+       "shap": 0.3727589581450524
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 37.0,
+       "baseline_mean": 7.1,
+       "baseline_std": 10.617124532251344,
+       "z": 2.816205075976419,
+       "shap": 0.28596912738966546
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__block_size_mean_mb",
+       "meaning": "mean block size (MB)",
+       "value": 0.0,
+       "baseline_mean": 60.52331064444594,
+       "baseline_std": 3.9662970659075505,
+       "z": -15.259399293279428,
+       "share_of_total_abs_z": 0.3269821548456476
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 1.4159614479285132,
+       "baseline_mean": 2.2198918879643363,
+       "baseline_std": 0.2777400861196029,
+       "z": -2.8945423444912,
+       "share_of_total_abs_z": 0.062024964082993
+      },
+      {
+       "name": "b__delete_lines",
+       "meaning": "block delete lines",
+       "value": 37.0,
+       "baseline_mean": 7.1,
+       "baseline_std": 10.617124532251344,
+       "z": 2.816205075976419,
+       "share_of_total_abs_z": 0.060346333858344085
+      },
+      {
+       "name": "tpl__E8",
+       "meaning": "count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>'",
+       "value": 21.0,
+       "baseline_mean": 3.3666666666666667,
+       "baseline_std": 6.665749936970501,
+       "z": 2.64536376252774,
+       "share_of_total_abs_z": 0.05668550424543052
+      },
+      {
+       "name": "b__replication_lines",
+       "meaning": "block replication lines",
+       "value": 0.0,
+       "baseline_mean": 7.866666666666666,
+       "baseline_std": 3.2581521688766406,
+       "z": -2.414456495252942,
+       "share_of_total_abs_z": 0.051737566625350916
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.0,
+      "a__event_rate_log": 0.1432881761715653
+     },
+     "evidence": [
+      {
+       "event_id": "E8",
+       "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+       "count_in_window": 21,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1843,
+         "timestamp": "2008-11-11 08:58:59",
+         "entity_id": "blk_3492869167398569662",
+         "raw_line": "081111 085859 30 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_3492869167398569662 is added to invalidSet of 10.250.5.161:50010"
+        },
+        {
+         "line_id": 1844,
+         "timestamp": "2008-11-11 08:59:06",
+         "entity_id": "blk_-3894803026385053344",
+         "raw_line": "081111 085906 27 INFO dfs.FSNamesystem: BLOCK* NameSystem.delete: blk_-3894803026385053344 is added to invalidSet of 10.251.43.21:50010"
+        }
+       ]
+      },
+      {
+       "event_id": "E9",
+       "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+       "count_in_window": 16,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1864,
+         "timestamp": "2008-11-11 09:00:08",
+         "entity_id": "blk_-8792837405349224102",
+         "raw_line": "081111 090008 19 INFO dfs.FSDataset: Deleting block blk_-8792837405349224102 file /mnt/hadoop/dfs/data/current/subdir35/blk_-8792837405349224102"
+        },
+        {
+         "line_id": 1865,
+         "timestamp": "2008-11-11 09:00:31",
+         "entity_id": "blk_-8131422413299851907",
+         "raw_line": "081111 090031 19 INFO dfs.FSDataset: Deleting block blk_-8131422413299851907 file /mnt/hadoop/dfs/data/current/subdir46/blk_-8131422413299851907"
+        }
+       ]
+      },
+      {
+       "event_id": "E13",
+       "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1841,
+         "timestamp": "2008-11-11 08:56:34",
+         "entity_id": "blk_-5892603381347650390",
+         "raw_line": "081111 085634 24881 INFO dfs.DataNode$DataXceiver: Receiving block blk_-5892603381347650390 src: /10.250.14.143:57484 dest: /10.250.14.143:50010"
+        }
+       ]
+      }
+     ],
+     "summary": "HIGH: lines 1841-1880 (2008-11-11 08:56:34 to 2008-11-11 09:01:50) scored 0.96 (threshold 0.89; forest rank 0.97, spike rank 0.95). 0 ERROR/FATAL and 0 WARNING lines. Top forest drivers: template mix entropy (bits) = 1.42 (usual 2.22, z=-2.9); mean block size (MB) = 0 (usual 60.5, z=-15.3); count of template E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' = 21 (usual 3.37, z=+2.6). No rate spike. Key evidence: E8 'BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>' x21 (also in baseline)."
+    }
+   ]
+  }
+ ],
+ "unlabelled_check": {
+  "flagged_windows": 10,
+  "held_out_windows": 94,
+  "signals": [
+   {
+    "signal": "WARNING line",
+    "flagged": 0.2,
+    "unflagged": 0.047619047619047616
+   },
+   {
+    "signal": "ERROR/FATAL line",
+    "flagged": null,
+    "unflagged": null,
+    "note": "never occurs"
+   },
+   {
+    "signal": "'exception' in message",
+    "flagged": 0.2,
+    "unflagged": 0.047619047619047616
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "line_end": 440,
+   "split": "train",
+   "score": 0.8771929824561404,
+   "if_z": 2.155303577157777,
+   "spike_z": 0.4245719286501181,
+   "flagged": false
+  },
+  {
+   "line_end": 450,
+   "split": "train",
+   "score": 0.8245614035087718,
+   "if_z": 2.0924534712415173,
+   "spike_z": 0.3154756466082887,
+   "flagged": false
+  },
+  {
+   "line_end": 460,
+   "split": "train",
+   "score": 0.7807017543859649,
+   "if_z": 2.067595733706708,
+   "spike_z": 0.20779769746576324,
+   "flagged": false
+  },
+  {
+   "line_end": 470,
+   "split": "train",
+   "score": 0.8070175438596492,
+   "if_z": 1.8683470631928893,
+   "spike_z": 0.3155536831976017,
+   "flagged": false
+  },
+  {
+   "line_end": 480,
+   "split": "train",
+   "score": 0.8157894736842105,
+   "if_z": 2.2126963469246665,
+   "spike_z": 0.2692886120662459,
+   "flagged": false
+  },
+  {
+   "line_end": 490,
+   "split": "train",
+   "score": 0.7807017543859649,
+   "if_z": 0.9409576213049887,
+   "spike_z": 0.3327314817680057,
+   "flagged": false
+  },
+  {
+   "line_end": 500,
+   "split": "train",
+   "score": 0.7456140350877193,
+   "if_z": 0.9848930539538094,
+   "spike_z": 0.28147395703973527,
+   "flagged": false
+  },
+  {
+   "line_end": 510,
+   "split": "train",
+   "score": 0.5964912280701754,
+   "if_z": 0.5254740133186082,
+   "spike_z": 0.007232963323479641,
+   "flagged": false
+  },
+  {
+   "line_end": 520,
+   "split": "train",
+   "score": 0.06140350877192982,
+   "if_z": -0.39231645059394893,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 530,
+   "split": "train",
+   "score": 0.0,
+   "if_z": -0.7714938988996268,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 540,
+   "split": "train",
+   "score": 0.09649122807017543,
+   "if_z": -0.31470143958361985,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 550,
+   "split": "train",
+   "score": 0.11403508771929824,
+   "if_z": -0.26260909927886855,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 560,
+   "split": "train",
+   "score": 0.14035087719298245,
+   "if_z": -0.14162250457079134,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 570,
+   "split": "train",
+   "score": 0.2719298245614035,
+   "if_z": 0.272791686891905,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 580,
+   "split": "train",
+   "score": 0.20175438596491227,
+   "if_z": 0.10730070782187782,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 590,
+   "split": "train",
+   "score": 0.23684210526315788,
+   "if_z": 0.2273550535233561,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 600,
+   "split": "train",
+   "score": 0.22807017543859648,
+   "if_z": 0.1878436271155381,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 610,
+   "split": "train",
+   "score": 0.10526315789473684,
+   "if_z": -0.311374053124341,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 620,
+   "split": "train",
+   "score": 0.14912280701754385,
+   "if_z": -0.13870579206592384,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 630,
+   "split": "train",
+   "score": 0.15789473684210525,
+   "if_z": -0.12702830460705514,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 640,
+   "split": "train",
+   "score": 0.08771929824561403,
+   "if_z": -0.3336854717889431,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 650,
+   "split": "train",
+   "score": 0.16666666666666666,
+   "if_z": -0.005580397726102211,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 660,
+   "split": "train",
+   "score": 0.12280701754385964,
+   "if_z": -0.16063310178655374,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 670,
+   "split": "train",
+   "score": 0.21052631578947367,
+   "if_z": 0.12843282010932408,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 680,
+   "split": "train",
+   "score": 0.24561403508771928,
+   "if_z": 0.23221833411732842,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 690,
+   "split": "train",
+   "score": 0.8245614035087718,
+   "if_z": 0.8073364111556105,
+   "spike_z": 1.546426287589618,
+   "flagged": false
+  },
+  {
+   "line_end": 700,
+   "split": "train",
+   "score": 0.9122807017543859,
+   "if_z": 1.857143275238043,
+   "spike_z": 4.862334164752687,
+   "flagged": false
+  },
+  {
+   "line_end": 710,
+   "split": "train",
+   "score": 0.9385964912280702,
+   "if_z": 1.9578640170715993,
+   "spike_z": 7.8,
+   "flagged": false
+  },
+  {
+   "line_end": 720,
+   "split": "train",
+   "score": 0.9210526315789473,
+   "if_z": 1.3475105091707704,
+   "spike_z": 7.933333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 730,
+   "split": "train",
+   "score": 0.8859649122807017,
+   "if_z": 1.0715526627743042,
+   "spike_z": 3.866666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 740,
+   "split": "train",
+   "score": 0.47368421052631576,
+   "if_z": 0.08451699644967987,
+   "spike_z": 0.0775816769283373,
+   "flagged": false
+  },
+  {
+   "line_end": 750,
+   "split": "train",
+   "score": 0.07017543859649122,
+   "if_z": -0.3702674542965097,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 760,
+   "split": "train",
+   "score": 0.017543859649122806,
+   "if_z": -0.4919296409806227,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 770,
+   "split": "train",
+   "score": 0.043859649122807015,
+   "if_z": -0.44365191901802103,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 780,
+   "split": "train",
+   "score": 0.03508771929824561,
+   "if_z": -0.4569345429827153,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 790,
+   "split": "train",
+   "score": 0.30701754385964913,
+   "if_z": 0.44274374526574545,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 800,
+   "split": "train",
+   "score": 0.7719298245614035,
+   "if_z": 0.6296893674574103,
+   "spike_z": 1.1897324708609078,
+   "flagged": false
+  },
+  {
+   "line_end": 810,
+   "split": "train",
+   "score": 0.7982456140350878,
+   "if_z": 0.6857480315377544,
+   "spike_z": 1.5953230859271261,
+   "flagged": false
+  },
+  {
+   "line_end": 820,
+   "split": "train",
+   "score": 0.8421052631578947,
+   "if_z": 0.8753054362090059,
+   "spike_z": 1.5953230859271261,
+   "flagged": false
+  },
+  {
+   "line_end": 830,
+   "split": "train",
+   "score": 0.7982456140350878,
+   "if_z": 0.7129606117582719,
+   "spike_z": 1.1799932652181813,
+   "flagged": false
+  },
+  {
+   "line_end": 840,
+   "split": "train",
+   "score": 0.3684210526315789,
+   "if_z": 0.709982938628001,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 850,
+   "split": "train",
+   "score": 0.6842105263157894,
+   "if_z": 0.2974582029676043,
+   "spike_z": 0.45898289750446597,
+   "flagged": false
+  },
+  {
+   "line_end": 860,
+   "split": "train",
+   "score": 0.6403508771929824,
+   "if_z": 0.25792009570048696,
+   "spike_z": 0.3740084136129246,
+   "flagged": false
+  },
+  {
+   "line_end": 870,
+   "split": "train",
+   "score": 0.5526315789473684,
+   "if_z": 0.0928222788094393,
+   "spike_z": 0.32090608804859727,
+   "flagged": false
+  },
+  {
+   "line_end": 880,
+   "split": "train",
+   "score": 0.5614035087719298,
+   "if_z": 0.134082675626341,
+   "spike_z": 0.29428654444180474,
+   "flagged": false
+  },
+  {
+   "line_end": 890,
+   "split": "train",
+   "score": 0.6052631578947368,
+   "if_z": 0.10471790156162876,
+   "spike_z": 0.4730082606552376,
+   "flagged": false
+  },
+  {
+   "line_end": 900,
+   "split": "train",
+   "score": 0.5701754385964912,
+   "if_z": 0.2706754568301824,
+   "spike_z": 0.1515903765698577,
+   "flagged": false
+  },
+  {
+   "line_end": 910,
+   "split": "train",
+   "score": 0.42105263157894735,
+   "if_z": -0.14563700405927954,
+   "spike_z": 0.06002312876004495,
+   "flagged": false
+  },
+  {
+   "line_end": 920,
+   "split": "train",
+   "score": 0.2894736842105263,
+   "if_z": 0.38926836155922895,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 930,
+   "split": "train",
+   "score": 0.35964912280701755,
+   "if_z": 0.6859374000295669,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 940,
+   "split": "train",
+   "score": 0.32456140350877194,
+   "if_z": 0.5909784572396333,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 950,
+   "split": "train",
+   "score": 0.3333333333333333,
+   "if_z": 0.6136754941820581,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 960,
+   "split": "train",
+   "score": 0.2982456140350877,
+   "if_z": 0.39807636439850735,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 970,
+   "split": "train",
+   "score": 0.05263157894736842,
+   "if_z": -0.40880438314386525,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 980,
+   "split": "train",
+   "score": 0.02631578947368421,
+   "if_z": -0.4683787878901381,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 990,
+   "split": "train",
+   "score": 0.008771929824561403,
+   "if_z": -0.7496571966326957,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1000,
+   "split": "train",
+   "score": 0.07894736842105263,
+   "if_z": -0.349036438292706,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1040,
+   "split": "val",
+   "score": 0.3157894736842105,
+   "if_z": 0.4803534127207678,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1050,
+   "split": "val",
+   "score": 0.22413793103448276,
+   "if_z": 0.18111626572309483,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1060,
+   "split": "val",
+   "score": 0.11864406779661017,
+   "if_z": -0.2391402517406699,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1070,
+   "split": "val",
+   "score": 0.06666666666666667,
+   "if_z": -0.38720507582158215,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1080,
+   "split": "val",
+   "score": 0.016666666666666666,
+   "if_z": -0.5193577695711437,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1090,
+   "split": "val",
+   "score": 0.0,
+   "if_z": -0.9045892260452727,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1100,
+   "split": "val",
+   "score": 0.0,
+   "if_z": -1.077461425453954,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1110,
+   "split": "val",
+   "score": 0.14166666666666666,
+   "if_z": -0.29643041957965705,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1120,
+   "split": "val",
+   "score": 0.7749999999999999,
+   "if_z": 0.4323483139185958,
+   "spike_z": 0.8687444855261388,
+   "flagged": false
+  },
+  {
+   "line_end": 1130,
+   "split": "val",
+   "score": 0.8916666666666666,
+   "if_z": 0.708258664246449,
+   "spike_z": 1.8460820317430442,
+   "flagged": false
+  },
+  {
+   "line_end": 1140,
+   "split": "val",
+   "score": 0.9416666666666667,
+   "if_z": 1.2118828057686586,
+   "spike_z": 1.8460820317430446,
+   "flagged": true
+  },
+  {
+   "line_end": 1150,
+   "split": "val",
+   "score": 0.9083333333333333,
+   "if_z": 1.791178666355888,
+   "spike_z": 1.5140031311319122,
+   "flagged": true
+  },
+  {
+   "line_end": 1160,
+   "split": "val",
+   "score": 0.85,
+   "if_z": 1.1820605523151768,
+   "spike_z": 0.506196380417798,
+   "flagged": false
+  },
+  {
+   "line_end": 1170,
+   "split": "val",
+   "score": 0.7916666666666667,
+   "if_z": 0.813244823528876,
+   "spike_z": 0.33351462637942475,
+   "flagged": false
+  },
+  {
+   "line_end": 1180,
+   "split": "val",
+   "score": 0.325,
+   "if_z": 0.40317624164891286,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1190,
+   "split": "val",
+   "score": 0.26666666666666666,
+   "if_z": 0.24757855397131054,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1200,
+   "split": "val",
+   "score": 0.125,
+   "if_z": -0.2665511607461061,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1210,
+   "split": "val",
+   "score": 0.1,
+   "if_z": -0.342283547610299,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1220,
+   "split": "val",
+   "score": 0.11666666666666667,
+   "if_z": -0.3187895844649466,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1230,
+   "split": "val",
+   "score": 0.08333333333333333,
+   "if_z": -0.3751763984563287,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1240,
+   "split": "val",
+   "score": 0.10833333333333334,
+   "if_z": -0.3476859588051761,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1250,
+   "split": "val",
+   "score": 0.025,
+   "if_z": -0.6309502345609921,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1260,
+   "split": "val",
+   "score": 0.016666666666666666,
+   "if_z": -0.7499762556435308,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1270,
+   "split": "val",
+   "score": 0.16666666666666666,
+   "if_z": -0.27705868690463215,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1280,
+   "split": "val",
+   "score": 0.14166666666666666,
+   "if_z": -0.3227821138485695,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1290,
+   "split": "val",
+   "score": 0.041666666666666664,
+   "if_z": -0.5272831170523342,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1300,
+   "split": "val",
+   "score": 0.041666666666666664,
+   "if_z": -0.6134169213580548,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1310,
+   "split": "val",
+   "score": 0.016666666666666666,
+   "if_z": -0.8321121730105857,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1320,
+   "split": "val",
+   "score": 0.08333333333333333,
+   "if_z": -0.47990632157674223,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1330,
+   "split": "val",
+   "score": 0.39166666666666666,
+   "if_z": -0.5033327008906974,
+   "spike_z": 0.000818433052886175,
+   "flagged": false
+  },
+  {
+   "line_end": 1340,
+   "split": "val",
+   "score": 0.23333333333333334,
+   "if_z": -0.18339022226622997,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1350,
+   "split": "val",
+   "score": 0.24166666666666667,
+   "if_z": -0.17588314653608939,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1360,
+   "split": "val",
+   "score": 0.25833333333333336,
+   "if_z": -0.1286496139393186,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1370,
+   "split": "val",
+   "score": 0.25833333333333336,
+   "if_z": -0.14159830897588332,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1380,
+   "split": "val",
+   "score": 0.6666666666666667,
+   "if_z": 0.21421950181173352,
+   "spike_z": 0.02452776543331308,
+   "flagged": false
+  },
+  {
+   "line_end": 1390,
+   "split": "val",
+   "score": 0.7583333333333333,
+   "if_z": 0.5509338426844096,
+   "spike_z": 0.07681700145347492,
+   "flagged": false
+  },
+  {
+   "line_end": 1400,
+   "split": "val",
+   "score": 0.7333333333333334,
+   "if_z": 0.4046753751402345,
+   "spike_z": 0.2702633742837424,
+   "flagged": false
+  },
+  {
+   "line_end": 1440,
+   "split": "test",
+   "score": 0.625,
+   "if_z": 0.24378478913110974,
+   "spike_z": 0.004795458966629848,
+   "flagged": false
+  },
+  {
+   "line_end": 1450,
+   "split": "test",
+   "score": 0.24166666666666667,
+   "if_z": 0.02021459161089526,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1460,
+   "split": "test",
+   "score": 0.25833333333333336,
+   "if_z": 0.09284833632200948,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1470,
+   "split": "test",
+   "score": 0.24166666666666667,
+   "if_z": -0.1060001857268009,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1480,
+   "split": "test",
+   "score": 0.041666666666666664,
+   "if_z": -0.6898614829184105,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1490,
+   "split": "test",
+   "score": 0.21666666666666667,
+   "if_z": -0.18326768229601698,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1500,
+   "split": "test",
+   "score": 0.11666666666666667,
+   "if_z": -0.3992143265270687,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1510,
+   "split": "test",
+   "score": 0.30833333333333335,
+   "if_z": 0.1049523157358636,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1520,
+   "split": "test",
+   "score": 0.36666666666666664,
+   "if_z": 0.2654462610165467,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1530,
+   "split": "test",
+   "score": 0.21666666666666667,
+   "if_z": -0.22861570334993664,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1540,
+   "split": "test",
+   "score": 0.225,
+   "if_z": -0.2135554255104999,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1550,
+   "split": "test",
+   "score": 0.06666666666666667,
+   "if_z": -0.5630005801135206,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1560,
+   "split": "test",
+   "score": 0.06666666666666667,
+   "if_z": -0.5959249089438885,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1570,
+   "split": "test",
+   "score": 0.125,
+   "if_z": -0.4273654258510193,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1580,
+   "split": "test",
+   "score": 0.8999999999999999,
+   "if_z": 0.9761550485852039,
+   "spike_z": 0.007461518672656563,
+   "flagged": true
+  },
+  {
+   "line_end": 1590,
+   "split": "test",
+   "score": 0.9083333333333333,
+   "if_z": 1.097908553906137,
+   "spike_z": 0.03473379363877663,
+   "flagged": true
+  },
+  {
+   "line_end": 1600,
+   "split": "test",
+   "score": 0.9416666666666667,
+   "if_z": 1.6726353338446438,
+   "spike_z": 0.33025890877918695,
+   "flagged": true
+  },
+  {
+   "line_end": 1610,
+   "split": "test",
+   "score": 0.9333333333333333,
+   "if_z": 1.900309631426447,
+   "spike_z": 0.12256007622678095,
+   "flagged": true
+  },
+  {
+   "line_end": 1620,
+   "split": "test",
+   "score": 0.9166666666666667,
+   "if_z": 2.1856648898464646,
+   "spike_z": 0.047351366263147426,
+   "flagged": true
+  },
+  {
+   "line_end": 1630,
+   "split": "test",
+   "score": 0.8666666666666667,
+   "if_z": 1.444798526717989,
+   "spike_z": 0.025999039034940802,
+   "flagged": false
+  },
+  {
+   "line_end": 1640,
+   "split": "test",
+   "score": 0.44166666666666665,
+   "if_z": 1.1304923332620052,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1650,
+   "split": "test",
+   "score": 0.39166666666666666,
+   "if_z": 0.5189678851194812,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1660,
+   "split": "test",
+   "score": 0.23333333333333334,
+   "if_z": -0.2011221560149669,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1670,
+   "split": "test",
+   "score": 0.225,
+   "if_z": -0.2120503031301755,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1680,
+   "split": "test",
+   "score": 0.35833333333333334,
+   "if_z": 0.3528054744581272,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1690,
+   "split": "test",
+   "score": 0.35,
+   "if_z": 0.2857494952293424,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1700,
+   "split": "test",
+   "score": 0.058333333333333334,
+   "if_z": -0.6082102253084593,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1710,
+   "split": "test",
+   "score": 0.08333333333333333,
+   "if_z": -0.5417816071593118,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1720,
+   "split": "test",
+   "score": 0.39166666666666666,
+   "if_z": 0.5373707063723298,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1730,
+   "split": "test",
+   "score": 0.825,
+   "if_z": 1.2939188788673384,
+   "spike_z": 0.0019756857236744446,
+   "flagged": false
+  },
+  {
+   "line_end": 1740,
+   "split": "test",
+   "score": 0.925,
+   "if_z": 2.2184154048317555,
+   "spike_z": 0.0792942689233447,
+   "flagged": true
+  },
+  {
+   "line_end": 1750,
+   "split": "test",
+   "score": 0.9333333333333333,
+   "if_z": 3.6155467183989756,
+   "spike_z": 0.25293566880249585,
+   "flagged": true
+  },
+  {
+   "line_end": 1760,
+   "split": "test",
+   "score": 0.875,
+   "if_z": 1.828279097556831,
+   "spike_z": 0.05743961565111809,
+   "flagged": false
+  },
+  {
+   "line_end": 1770,
+   "split": "test",
+   "score": 0.8666666666666667,
+   "if_z": 3.10982664442882,
+   "spike_z": 0.008489436957878557,
+   "flagged": false
+  },
+  {
+   "line_end": 1780,
+   "split": "test",
+   "score": 0.48333333333333334,
+   "if_z": 2.6408101478678017,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1790,
+   "split": "test",
+   "score": 0.48333333333333334,
+   "if_z": 2.8757489905107882,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1800,
+   "split": "test",
+   "score": 0.4666666666666667,
+   "if_z": 2.2429980841379744,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1810,
+   "split": "test",
+   "score": 0.0,
+   "if_z": -0.9606076357639243,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1820,
+   "split": "test",
+   "score": 0.016666666666666666,
+   "if_z": -0.8007706915898545,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1830,
+   "split": "test",
+   "score": 0.1,
+   "if_z": -0.505035734405964,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1840,
+   "split": "test",
+   "score": 0.008333333333333333,
+   "if_z": -0.9452040617123463,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1850,
+   "split": "test",
+   "score": 0.275,
+   "if_z": -0.05414509749589196,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1860,
+   "split": "test",
+   "score": 0.375,
+   "if_z": 0.7302031801877,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1870,
+   "split": "test",
+   "score": 0.8083333333333333,
+   "if_z": 1.177997177333432,
+   "spike_z": 0.01199029889713181,
+   "flagged": false
+  },
+  {
+   "line_end": 1880,
+   "split": "test",
+   "score": 0.9583333333333333,
+   "if_z": 2.942072605821848,
+   "spike_z": 0.1432881761715653,
+   "flagged": true
+  },
+  {
+   "line_end": 1890,
+   "split": "test",
+   "score": 0.8583333333333334,
+   "if_z": 2.0997549373526803,
+   "spike_z": 0.045846383548881056,
+   "flagged": false
+  },
+  {
+   "line_end": 1900,
+   "split": "test",
+   "score": 0.35833333333333334,
+   "if_z": 1.096592846862462,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1910,
+   "split": "test",
+   "score": 0.2916666666666667,
+   "if_z": 0.3033758986069386,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1920,
+   "split": "test",
+   "score": 0.225,
+   "if_z": 0.00709198701708196,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1930,
+   "split": "test",
+   "score": 0.3333333333333333,
+   "if_z": 0.6778382023552649,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1940,
+   "split": "test",
+   "score": 0.375,
+   "if_z": 1.1697972037531736,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1950,
+   "split": "test",
+   "score": 0.31666666666666665,
+   "if_z": 0.6432072219933193,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1960,
+   "split": "test",
+   "score": 0.225,
+   "if_z": 0.11265779863301607,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1970,
+   "split": "test",
+   "score": 0.0,
+   "if_z": -0.9655866917913231,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1980,
+   "split": "test",
+   "score": 0.03333333333333333,
+   "if_z": -0.7929799091539296,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1990,
+   "split": "test",
+   "score": 0.041666666666666664,
+   "if_z": -0.7468911777598514,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 2000,
+   "split": "test",
+   "score": 0.0,
+   "if_z": -0.9849015834886771,
+   "spike_z": 0.0,
+   "flagged": false
+  }
+ ]
+}

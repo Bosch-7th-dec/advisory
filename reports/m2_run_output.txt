@@ -1,0 +1,63 @@
+
+== BGL == window 10 lines, step 5, threshold 0.770, rolling baseline
+metric                target    actual    status
+precision             >= 0.8    0.485     MISSED
+recall                >= 0.75   0.485     MISSED
+f1                    >= 0.77   0.485     MISSED
+FPR                   <= 0.15   0.198     MISSED
+XAI coverage          100%      100%      met
+latency per window    < 2 s     0.54 s    met (worst window)
+latency, whole batch  (< 2 s)   11.00 s   over 2 s
+mean per window 92 ms, per line 18.33 ms; batch = 600 lines, 119 windows (features 0.02 s, detect 8.36 s, explain 2.61 s)
+flagged 52/198 validation+test windows, 9 anomalies
+test confusion (windows): TP 16 FP 17 FN 17 TN 69  ROC-AUC 0.698  PR-AUC 0.487 (positive rate 0.277)
+  forest alone ROC/PR 0.784/0.515, spike alone 0.669/0.487
+validation: P 0.474 R 1.000 F1 0.643 FPR 0.143
+test line level: P 0.124 R 0.765 F1 0.213 FPR 0.325
+  ablation forest only (rolling baseline)         P 0.652 R 0.455 F1 0.536 FPR 0.093
+  ablation spike detector only                    P 0.571 R 0.121 F1 0.200 FPR 0.035
+  ablation ensemble, static baseline (no refit)   P 1.000 R 0.242 F1 0.390 FPR 0.000
+early warning: 4/8 held-out onsets pre-flagged (chance level 60%), median lead 51.0 lines / 628302.021969 s
+
+== OPENSTACK == window 40 lines, step 10, threshold 0.867, rolling baseline
+UNLABELLED source: no precision/recall; see the failure-pattern check below
+metric                target    actual    status
+XAI coverage          100%      100%      met
+latency per window    < 2 s     0.58 s    met (worst window)
+latency, whole batch  (< 2 s)   5.04 s    over 2 s
+mean per window 88 ms, per line 8.40 ms; batch = 600 lines, 57 windows (features 0.03 s, detect 3.81 s, explain 1.20 s)
+flagged 8/94 validation+test windows, 5 anomalies
+  WARNING line                                 in 100% of flagged vs 44% of unflagged windows
+  ERROR/FATAL line                             never occurs / no flags
+  'exception' in message                       in 88% of flagged vs 38% of unflagged windows
+  request latency > train p99 (0.513 s)        in 0% of flagged vs 9% of unflagged windows
+  HTTP 4xx/5xx                                 in 88% of flagged vs 63% of unflagged windows
+early warning: 0/11 held-out onsets pre-flagged (chance level 0%), median lead None lines / None s
+
+== HDFS == window 40 lines, step 10, threshold 0.895, rolling baseline
+UNLABELLED source: no precision/recall; see the failure-pattern check below
+metric                target    actual    status
+XAI coverage          100%      100%      met
+latency per window    < 2 s     0.51 s    met (worst window)
+latency, whole batch  (< 2 s)   4.90 s    over 2 s
+mean per window 86 ms, per line 8.17 ms; batch = 600 lines, 57 windows (features 0.12 s, detect 3.86 s, explain 0.92 s)
+flagged 10/94 validation+test windows, 4 anomalies
+  WARNING line                                 in 20% of flagged vs 5% of unflagged windows
+  ERROR/FATAL line                             never occurs / no flags
+  'exception' in message                       in 20% of flagged vs 5% of unflagged windows
+early warning: 0/1 held-out onsets pre-flagged (chance level 35%), median lead None lines / None s
+
+== BGL FINAL MODEL: chosen on validation (FPR <= 0.15, then F1, then ROC-AUC) ==
+per-source ensemble             SELECTED      window 10/5
+    validation  P 0.474 R 1.000 F1 0.643 FPR 0.143
+    test        P 0.485 R 0.485 F1 0.485 FPR 0.198
+pooled generic-feature forest   not selected  window 40/10
+    validation  P 0.556 R 0.500 F1 0.526 FPR 0.148
+    test        P 1.000 R 0.414 F1 0.585 FPR 0.000
+
+== CROSS-SYSTEM: one forest on dataset-agnostic features pooled over BGL+OpenStack+HDFS ==
+pooled, BGL test                     P 0.917 R 0.333 F1 0.489 FPR 0.012 ROC-AUC 0.919 PR-AUC 0.828
+BGL left out of training+threshold   P 0.561 R 0.970 F1 0.711 FPR 0.291 ROC-AUC 0.901 PR-AUC 0.749
+  bgl        test flag rate pooled 10% vs per-source 28%; both flag 8; score rank correlation 0.62
+  openstack  test flag rate pooled 2% vs per-source 11%; both flag 0; score rank correlation 0.07
+  hdfs       test flag rate pooled 0% vs per-source 14%; both flag 0; score rank correlation 0.75

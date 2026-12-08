@@ -1,0 +1,3013 @@
+{
+ "Android": {
+  "category": "Mobile",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Pid",
+   "Tid",
+   "Level",
+   "Component",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "03-17 16:13:38.811  1702  2395 D WindowManager: printFreezingDisplayLogsopening app wtoken = AppWindowToken{9f4ef63 token=Token{a64f992 ActivityRecord{de9231d u0 com.tencent.qt.qtl/.activity.info.NewsDetailXmlActivity t761}}}, allDrawn= false, startingDisplayed =  false, startingMoved =  false, isRelaunching =  false",
+   "03-17 16:13:38.819  1702  8671 D PowerManagerService: acquire lock=233570404, flags=0x1, tag=\"View Lock\", name=com.android.systemui, ws=null, uid=10037, pid=2227",
+   "03-17 16:13:38.820  1702  8671 D PowerManagerService: ready=true,policy=3,wakefulness=1,wksummary=0x23,uasummary=0x1,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=38,auto=-1,adj=0.0userId=0",
+   "03-17 16:15:20.963  1702  1820 I DisplayPowerController: HBM brightnessOut =38",
+   "03-17 16:15:37.138  1702 10454 D ActivityManager: Skipping, withExcluded: false, tr.intent:Intent { act=android.intent.action.MAIN flg=0x10840000 cmp=com.android.incallui/.InCallActivity (has extras) }",
+   "03-17 16:16:00.091  1702  1820 D DisplayPowerController: Animating brightness: target=38, rate=200"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2000-03-17 16:13:38.811000",
+  "ts_max": "2000-03-17 16:16:09.141000",
+  "span_hours": 0.041758333333333335,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 920,
+   "DEBUG": 907,
+   "WARN": 170,
+   "ERROR": 3
+  },
+  "native_levels": {
+   "I": 920,
+   "D": 650,
+   "V": 257,
+   "W": 170,
+   "E": 3
+  },
+  "n_components": 19,
+  "top_components": {
+   "PhoneStatusBar": 507,
+   "PowerManagerService": 387,
+   "DisplayPowerController": 255,
+   "ActivityManager": 253,
+   "StackScrollAlgorithm": 156,
+   "WindowManager": 86,
+   "PhoneInterfaceManager": 80,
+   "NotificationManager": 79
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 166,
+  "n_templates_file": 166,
+  "n_templates_masked": 211,
+  "top_templates": [
+   {
+    "EventId": "E126",
+    "template": "setSystemUiVisibility vis=<*> mask=<*> oldVal=<*> newVal=<*> diff=<*> fullscreenStackVis=<*> dockedStackVis=<*>, fullscreenStackBounds=Rect(<*>, <*> - <*>, <*>), dockedStackBounds=Rect(<*>, <*> - <*>, <*>)",
+    "count": 200
+   },
+   {
+    "EventId": "E103",
+    "template": "ready=true,policy=<*>,wakefulness=<*>,wksummary=<*>,uasummary=<*>,bootcompleted=true,boostinprogress=false,waitmodeenable=false,mode=false,manual=<*>,auto=<*>,adj=<*>.0userId=<*>",
+    "count": 199
+   },
+   {
+    "EventId": "E123",
+    "template": "setLightsOn(true)",
+    "count": 181
+   },
+   {
+    "EventId": "E65",
+    "template": "HBM brightnessOut =<*>",
+    "count": 85
+   },
+   {
+    "EventId": "E64",
+    "template": "HBM brightnessIn =<*>",
+    "count": 85
+   },
+   {
+    "EventId": "E21",
+    "template": "Animating brightness: target=<*>, rate=<*>",
+    "count": 85
+   },
+   {
+    "EventId": "E59",
+    "template": "getRunningAppProcesses: caller <*> does not hold REAL_GET_TASKS; limiting output",
+    "count": 81
+   },
+   {
+    "EventId": "E164",
+    "template": "userActivityNoUpdateLocked: eventTime=<*>, event=<*>, flags=<*>, uid=<*>",
+    "count": 69
+   },
+   {
+    "EventId": "E155",
+    "template": "updateClipping isOverlap:false, getTopPadding=<*>.<*>, Translation=<*>.<*>",
+    "count": 52
+   },
+   {
+    "EventId": "E157",
+    "template": "updateDimmedActivatedHideSensitive overlap:false",
+    "count": 52
+   }
+  ],
+  "error_count": 3,
+  "warn_count": 170,
+  "error_rate_pct": 0.15,
+  "errors_by_component": {
+   "ActivityManager": 2,
+   "KeyguardUpdateMonitor": 1
+  },
+  "top_error_templates": {
+   "applyOptionsLocked: Unknown animationType=<*>": 2,
+   "isSimPinSecure mSimDatas is null or empty": 1
+  },
+  "event_categories": {
+   "startup": 29,
+   "shutdown": 0,
+   "error/exception": 0,
+   "failure": 0,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "fullscreenStackVis": {
+    "n": 200,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "dockedStackVis": {
+    "n": 200,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "policy": {
+    "n": 199,
+    "min": 3.0,
+    "mean": 3.0,
+    "p95": 3.0,
+    "max": 3.0
+   },
+   "wakefulness": {
+    "n": 199,
+    "min": 1.0,
+    "mean": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+   },
+   "manual": {
+    "n": 199,
+    "min": 38.0,
+    "mean": 38.0,
+    "p95": 38.0,
+    "max": 38.0
+   },
+   "auto": {
+    "n": 199,
+    "min": -1.0,
+    "mean": -1.0,
+    "p95": -1.0,
+    "max": -1.0
+   },
+   "adj": {
+    "n": 199,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "oldVal": {
+    "n": 198,
+    "min": 508.0,
+    "mean": 39192422.202020206,
+    "p95": 40000500.0,
+    "max": 80000608.0
+   }
+  },
+  "duration_ms": {
+   "n": 1,
+   "min": 1000.0,
+   "mean": 1000.0,
+   "p95": 1000.0,
+   "max": 1000.0
+  },
+  "correlation_ids": {},
+  "bin": "1min",
+  "nonempty_bins": 4,
+  "max_bin": {
+   "time": "2000-03-17 16:15:00",
+   "count": 832
+  },
+  "spikes_z3": [],
+  "max_error_bin": {
+   "time": "2000-03-17 16:13:00",
+   "count": 2
+  }
+ },
+ "Apache": {
+  "category": "Server app",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Time",
+   "Level",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "[Sun Dec 04 04:47:44 2005] [notice] workerEnv.init() ok /etc/httpd/conf/workers2.properties",
+   "[Sun Dec 04 04:47:44 2005] [error] mod_jk child workerEnv in error state 6",
+   "[Sun Dec 04 04:51:08 2005] [notice] jk2_init() Found child 6725 in scoreboard slot 10",
+   "[Sun Dec 04 20:38:14 2005] [error] mod_jk child workerEnv in error state 6",
+   "[Mon Dec 05 07:43:07 2005] [notice] jk2_init() Found child 4983 in scoreboard slot 6",
+   "[Mon Dec 05 13:44:32 2005] [notice] workerEnv.init() ok /etc/httpd/conf/workers2.properties"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2005-12-04 04:47:44",
+  "ts_max": "2005-12-05 19:15:57",
+  "span_hours": 38.47027777777778,
+  "non_monotonic_ts": 33,
+  "levels": {
+   "INFO": 1405,
+   "ERROR": 595
+  },
+  "native_levels": {
+   "notice": 1405,
+   "error": 595
+  },
+  "n_components": 1,
+  "top_components": {
+   "Apache": 2000
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 6,
+  "n_templates_file": 6,
+  "n_templates_masked": 6,
+  "top_templates": [
+   {
+    "EventId": "E1",
+    "template": "jk2_init() Found child <*> in scoreboard slot <*>",
+    "count": 836
+   },
+   {
+    "EventId": "E2",
+    "template": "workerEnv.init() ok <*>",
+    "count": 569
+   },
+   {
+    "EventId": "E3",
+    "template": "mod_jk child workerEnv in error state <*>",
+    "count": 539
+   },
+   {
+    "EventId": "E4",
+    "template": "[client <*>] Directory index forbidden by rule: <*>",
+    "count": 32
+   },
+   {
+    "EventId": "E5",
+    "template": "jk2_init() Can't find child <*> in scoreboard",
+    "count": 12
+   },
+   {
+    "EventId": "E6",
+    "template": "mod_jk child init <*> <*>",
+    "count": 12
+   }
+  ],
+  "error_count": 595,
+  "warn_count": 0,
+  "error_rate_pct": 29.75,
+  "errors_by_component": {
+   "Apache": 595
+  },
+  "top_error_templates": {
+   "mod_jk child workerEnv in error state <*>": 539,
+   "[client <*>] Directory index forbidden by rule: <*>": 32,
+   "jk2_init() Can't find child <*> in scoreboard": 12,
+   "mod_jk child init <*> <*>": 12
+  },
+  "event_categories": {
+   "startup": 0,
+   "shutdown": 0,
+   "error/exception": 539,
+   "failure": 0,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {},
+  "correlation_ids": {},
+  "bin": "1h",
+  "nonempty_bins": 34,
+  "max_bin": {
+   "time": "2005-12-04 06:00:00",
+   "count": 340
+  },
+  "spikes_z3": [
+   {
+    "time": "2005-12-04 06:00:00",
+    "count": 340
+   }
+  ],
+  "max_error_bin": {
+   "time": "2005-12-04 06:00:00",
+   "count": 90
+  }
+ },
+ "BGL": {
+  "category": "Supercomputer",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Label",
+   "Timestamp",
+   "Date",
+   "Node",
+   "Time",
+   "NodeRepeat",
+   "Type",
+   "Component",
+   "Level",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "- 1117838570 2005.06.03 R02-M1-N0-C:J12-U11 2005-06-03-15.42.50.675872 R02-M1-N0-C:J12-U11 RAS KERNEL INFO instruction cache parity error corrected",
+   "- 1117838573 2005.06.03 R02-M1-N0-C:J12-U11 2005-06-03-15.42.53.276129 R02-M1-N0-C:J12-U11 RAS KERNEL INFO instruction cache parity error corrected",
+   "- 1117838976 2005.06.03 R02-M1-N0-C:J12-U11 2005-06-03-15.49.36.156884 R02-M1-N0-C:J12-U11 RAS KERNEL INFO instruction cache parity error corrected",
+   "- 1121707209 2005.07.18 R30-M1-NE-C:J02-U11 2005-07-18-10.20.09.218913 R30-M1-NE-C:J02-U11 RAS KERNEL INFO generating core.29207",
+   "- 1124738105 2005.08.22 R70-M1-N0-I:J18-U01 2005-08-22-12.15.05.947393 R70-M1-N0-I:J18-U01 RAS KERNEL INFO ciod: generated 128 core files for program /home/germann2/BGL-demo/SPaSM_mpi",
+   "- 1131473353 2005.11.08 R62-M0-N2-C:J13-U11 2005-11-08-10.09.13.667082 R62-M0-N2-C:J13-U11 RAS KERNEL INFO iar 001061e8 dear 0247012c"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2005-06-03 15:42:50.675872",
+  "ts_max": "2006-01-03 07:13:09.127918",
+  "span_hours": 5127.505125568333,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 1597,
+   "FATAL": 347,
+   "ERROR": 48,
+   "WARN": 8
+  },
+  "native_levels": {
+   "INFO": 1597,
+   "FATAL": 347,
+   "ERROR": 41,
+   "WARNING": 8,
+   "SEVERE": 7
+  },
+  "n_components": 5,
+  "top_components": {
+   "KERNEL": 1820,
+   "APP": 107,
+   "DISCOVERY": 35,
+   "MMCS": 35,
+   "HARDWARE": 3
+  },
+  "n_hosts": 1778,
+  "top_hosts": {
+   "R30-M0-N9-C:J16-U01": 60,
+   "NULL": 35,
+   "R02-M1-N0-C:J12-U11": 30,
+   "UNKNOWN_LOCATION": 10,
+   "R16-M1-N2-C:J17-U01": 9
+  },
+  "n_templates_gt": 120,
+  "n_templates_file": 120,
+  "n_templates_masked": 312,
+  "top_templates": [
+   {
+    "EventId": "E67",
+    "template": "generating core.<*>",
+    "count": 721
+   },
+   {
+    "EventId": "E70",
+    "template": "iar <*> dear <*>",
+    "count": 208
+   },
+   {
+    "EventId": "E4",
+    "template": "<*> floating point alignment exceptions",
+    "count": 121
+   },
+   {
+    "EventId": "E3",
+    "template": "<*> double-hummer alignment exceptions",
+    "count": 109
+   },
+   {
+    "EventId": "E18",
+    "template": "CE sym <*>, at <*>, mask <*>",
+    "count": 92
+   },
+   {
+    "EventId": "E12",
+    "template": "<*> total interrupts. 0 critical input interrupts. <*> microseconds total spent on critical input interrupts, <*> microseconds max time in a critical input interrupt.",
+    "count": 71
+   },
+   {
+    "EventId": "E55",
+    "template": "data TLB error interrupt",
+    "count": 60
+   },
+   {
+    "EventId": "E7",
+    "template": "<*> microseconds spent in the rbs signal handler during <*> calls. <*> microseconds was the maximum time for a single instance of a correctable ddr.",
+    "count": 51
+   },
+   {
+    "EventId": "E77",
+    "template": "instruction cache parity error corrected",
+    "count": 42
+   },
+   {
+    "EventId": "E74",
+    "template": "idoproxydb hit ASSERT condition: ASSERT expression=0 Source file=idotransportmgr.cpp Source line=<*> Function=int IdoTransportMgr::SendPacket(IdoUdpMgr*, BglCtlPavTrace*)",
+    "count": 35
+   }
+  ],
+  "error_count": 395,
+  "warn_count": 8,
+  "error_rate_pct": 19.75,
+  "errors_by_component": {
+   "KERNEL": 240,
+   "APP": 107,
+   "MMCS": 35,
+   "DISCOVERY": 12,
+   "HARDWARE": 1
+  },
+  "top_error_templates": {
+   "data TLB error interrupt": 60,
+   "idoproxydb hit ASSERT condition: ASSERT expression=0 Source file=idotransportmgr.cpp Source line=<*> Function=int IdoTransportMgr::SendPacket(IdoUdpMgr*, BglCtlPavTrace*)": 35,
+   "data storage interrupt": 30,
+   "ciod: Error loading <*>: invalid or missing program image, No such file or directory": 21,
+   "instruction address: <*>": 20
+  },
+  "labels": {
+   "-": 1857,
+   "KERNDTLB": 60,
+   "KERNSTOR": 30,
+   "APPSEV": 17,
+   "KERNMNTF": 11,
+   "KERNTERM": 7,
+   "KERNREC": 5,
+   "APPRES": 4,
+   "APPREAD": 3,
+   "KERNRTSP": 2,
+   "APPTO": 2,
+   "APPCHILD": 1,
+   "APPOUT": 1
+  },
+  "anomaly_pct": 7.1499999999999995,
+  "event_categories": {
+   "startup": 0,
+   "shutdown": 12,
+   "error/exception": 253,
+   "failure": 36,
+   "timeout": 9,
+   "retry": 2,
+   "auth_failure": 20,
+   "connection": 26
+  },
+  "kv_metrics": {
+   "expression": {
+    "n": 35,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "line": {
+    "n": 35,
+    "min": 1043.0,
+    "mean": 1043.0,
+    "p95": 1043.0,
+    "max": 1043.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1D",
+  "nonempty_bins": 171,
+  "max_bin": {
+   "time": "2005-07-09 00:00:00",
+   "count": 185
+  },
+  "spikes_z3": [
+   {
+    "time": "2005-07-09 00:00:00",
+    "count": 185
+   },
+   {
+    "time": "2005-06-14 00:00:00",
+    "count": 142
+   },
+   {
+    "time": "2005-12-01 00:00:00",
+    "count": 125
+   },
+   {
+    "time": "2005-07-13 00:00:00",
+    "count": 108
+   },
+   {
+    "time": "2005-11-03 00:00:00",
+    "count": 89
+   }
+  ],
+  "max_error_bin": {
+   "time": "2005-06-14 00:00:00",
+   "count": 128
+  }
+ },
+ "HDFS": {
+  "category": "Distributed",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Pid",
+   "Level",
+   "Component",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "081109 203615 148 INFO dfs.DataNode$PacketResponder: PacketResponder 1 for block blk_38865049064139660 terminating",
+   "081109 203807 222 INFO dfs.DataNode$PacketResponder: PacketResponder 0 for block blk_-6952295868487656571 terminating",
+   "081109 204005 35 INFO dfs.FSNamesystem: BLOCK* NameSystem.addStoredBlock: blockMap updated: 10.251.73.220:50010 is added to blk_7128370237687728475 size 67108864",
+   "081110 221212 28 INFO dfs.FSNamesystem: BLOCK* NameSystem.allocateBlock: /user/root/randtxt3/_temporary/_task_200811101024_0007_m_000186_0/part-00186. blk_-6754647973871368247",
+   "081111 034351 18690 INFO dfs.DataNode$PacketResponder: Received block blk_-577659324269246113 of size 67108864 from /10.251.203.179",
+   "081111 075054 23885 INFO dfs.DataNode$PacketResponder: PacketResponder 2 for block blk_-1049340855430710153 terminating"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2008-11-09 20:36:15",
+  "ts_max": "2008-11-11 10:20:17",
+  "span_hours": 37.73388888888889,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 1920,
+   "WARN": 80
+  },
+  "native_levels": {
+   "INFO": 1920,
+   "WARN": 80
+  },
+  "n_components": 6,
+  "top_components": {
+   "dfs.FSNamesystem": 659,
+   "dfs.DataNode$PacketResponder": 603,
+   "dfs.DataNode$DataXceiver": 454,
+   "dfs.FSDataset": 263,
+   "dfs.DataBlockScanner": 20,
+   "dfs.DataNode": 1
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 14,
+  "n_templates_file": 14,
+  "n_templates_masked": 16,
+  "top_templates": [
+   {
+    "EventId": "E6",
+    "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <*>:<*> is added to blk_<*> size <*>",
+    "count": 314
+   },
+   {
+    "EventId": "E10",
+    "template": "PacketResponder <*> for block blk_<*> terminating",
+    "count": 311
+   },
+   {
+    "EventId": "E13",
+    "template": "Receiving block blk_<*> src: /<*>:<*> dest: /<*>:<*>",
+    "count": 292
+   },
+   {
+    "EventId": "E11",
+    "template": "Received block blk_<*> of size <*> from /<*>",
+    "count": 292
+   },
+   {
+    "EventId": "E9",
+    "template": "Deleting block blk_<*> file /<*>/blk_<*>",
+    "count": 263
+   },
+   {
+    "EventId": "E8",
+    "template": "BLOCK* NameSystem.delete: blk_<*> is added to invalidSet of <*>:<*>",
+    "count": 224
+   },
+   {
+    "EventId": "E7",
+    "template": "BLOCK* NameSystem.allocateBlock: /<*>/part-<*>. blk_<*>",
+    "count": 115
+   },
+   {
+    "EventId": "E3",
+    "template": "<*>:<*>:Got exception while serving blk_<*> to /<*>:",
+    "count": 80
+   },
+   {
+    "EventId": "E1",
+    "template": "<*>:<*> Served block blk_<*> to /<*>",
+    "count": 80
+   },
+   {
+    "EventId": "E14",
+    "template": "Verification succeeded for blk_<*>",
+    "count": 20
+   }
+  ],
+  "error_count": 0,
+  "warn_count": 80,
+  "error_rate_pct": 0.0,
+  "errors_by_component": {},
+  "top_error_templates": {},
+  "event_categories": {
+   "startup": 1,
+   "shutdown": 311,
+   "error/exception": 80,
+   "failure": 0,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "updated": {
+    "n": 314,
+    "min": 10.25,
+    "mean": 10.250831210191084,
+    "p95": 10.251,
+    "max": 10.251
+   }
+  },
+  "block_size_bytes": {
+   "n": 608,
+   "min": 3530010.0,
+   "mean": 64113018.003289476,
+   "p95": 67108864.0,
+   "max": 67108864.0
+  },
+  "correlation_ids": {
+   "hdfs_block": {
+    "unique_ids": 2200,
+    "mean_events_per_id": 1.1222727272727273,
+    "ids_spanning_multi_components": 5,
+    "ids_spanning_multi_hosts": 0
+   }
+  },
+  "bin": "1h",
+  "nonempty_bins": 39,
+  "max_bin": {
+   "time": "2008-11-10 10:00:00",
+   "count": 171
+  },
+  "spikes_z3": []
+ },
+ "HPC": {
+  "category": "Supercomputer",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "LogId",
+   "Node",
+   "Component",
+   "State",
+   "Time",
+   "Flag",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "134681 node-246 unix.hw state_change.unavailable 1077804742 1 Component State Change: Component \\042SCSI-WWID:01000010:6005-08b4-0001-00c6-0006-3000-003d-0000\\042 is in the unavailable state (HWID=1973)",
+   "350766 node-109 unix.hw state_change.unavailable 1084680778 1 Component State Change: Component \\042alt0\\042 is in the unavailable state (HWID=3180)",
+   "344518 node-246 unix.hw state_change.unavailable 1084270955 1 Component State Change: Component \\042alt0\\042 is in the unavailable state (HWID=5089)",
+   "53651 gige6 gige temperature 1107180771 1 normal",
+   "120039 gige6 gige temperature 1129263419 1 normal",
+   "243508 Interconnect-0N00 switch_module error 1079046747 1 Linkerror event interval expired"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2003-08-06 09:52:50",
+  "ts_max": "2006-04-27 01:13:18",
+  "span_hours": 23871.341111111113,
+  "non_monotonic_ts": 1113,
+  "levels": {
+   "INFO": 1971,
+   "ERROR": 29
+  },
+  "native_levels": null,
+  "n_components": 11,
+  "top_components": {
+   "node": 583,
+   "switch_module": 582,
+   "gige": 431,
+   "action": 143,
+   "unix.hw": 105,
+   "clusterfilesystem": 81,
+   "partition": 46,
+   "boot_cmd": 20
+  },
+  "n_hosts": 298,
+  "top_hosts": {
+   "gige7": 202,
+   "Interconnect-1N01": 134,
+   "Interconnect-0N00": 128,
+   "gige6": 78,
+   "gige3": 65
+  },
+  "n_templates_gt": 46,
+  "n_templates_file": 46,
+  "n_templates_masked": 124,
+  "top_templates": [
+   {
+    "EventId": "E26",
+    "template": "Linkerror event interval expired",
+    "count": 394
+   },
+   {
+    "EventId": "E2",
+    "template": "ambient=<*>",
+    "count": 292
+   },
+   {
+    "EventId": "E31",
+    "template": "normal",
+    "count": 206
+   },
+   {
+    "EventId": "E46",
+    "template": "warning",
+    "count": 205
+   },
+   {
+    "EventId": "E38",
+    "template": "running",
+    "count": 162
+   },
+   {
+    "EventId": "E14",
+    "template": "configured out",
+    "count": 91
+   },
+   {
+    "EventId": "E17",
+    "template": "Fan speeds ( <*> <*> <*> **** <*> <*> )",
+    "count": 79
+   },
+   {
+    "EventId": "E4",
+    "template": "boot  (command <*>)",
+    "count": 67
+   },
+   {
+    "EventId": "E45",
+    "template": "wait  (command <*>)",
+    "count": 66
+   },
+   {
+    "EventId": "E32",
+    "template": "not responding",
+    "count": 60
+   }
+  ],
+  "error_count": 29,
+  "warn_count": 0,
+  "error_rate_pct": 1.4500000000000002,
+  "errors_by_component": {
+   "switch_module": 17,
+   "node": 5,
+   "unix.hw": 2,
+   "boot_cmd": 2,
+   "action": 2,
+   "clusterfilesystem": 1
+  },
+  "top_error_templates": {
+   "Link error": 13,
+   "psu failure\\ ambient=<*>": 5,
+   "Link error on broadcast tree Interconnect-<*>:<*>:<*>:<*>": 4,
+   "NIFF: node node-<*> detected a failed network connection on network <*> via interface alt0": 2,
+   "Command has been aborted": 1
+  },
+  "event_categories": {
+   "startup": 69,
+   "shutdown": 0,
+   "error/exception": 20,
+   "failure": 8,
+   "timeout": 1,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 93
+  },
+  "kv_metrics": {
+   "ambient": {
+    "n": 297,
+    "min": 23.0,
+    "mean": 29.75084175084175,
+    "p95": 35.0,
+    "max": 37.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1D",
+  "nonempty_bins": 545,
+  "max_bin": {
+   "time": "2004-01-16 00:00:00",
+   "count": 73
+  },
+  "spikes_z3": [
+   {
+    "time": "2004-01-16 00:00:00",
+    "count": 73
+   },
+   {
+    "time": "2004-02-27 00:00:00",
+    "count": 59
+   },
+   {
+    "time": "2004-03-11 00:00:00",
+    "count": 36
+   },
+   {
+    "time": "2004-03-05 00:00:00",
+    "count": 34
+   },
+   {
+    "time": "2004-04-15 00:00:00",
+    "count": 32
+   }
+  ],
+  "max_error_bin": {
+   "time": "2004-02-07 00:00:00",
+   "count": 2
+  }
+ },
+ "Hadoop": {
+  "category": "Distributed",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Level",
+   "Process",
+   "Component",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "2015-10-18 18:01:47,978 INFO [main] org.apache.hadoop.mapreduce.v2.app.MRAppMaster: Created MRAppMaster for application appattempt_1445144423722_0020_000001",
+   "2015-10-18 18:01:48,963 INFO [main] org.apache.hadoop.mapreduce.v2.app.MRAppMaster: Executing with tokens:",
+   "2015-10-18 18:01:48,963 INFO [main] org.apache.hadoop.mapreduce.v2.app.MRAppMaster: Kind: YARN_AM_RM_TOKEN, Service: , Ident: (appAttemptId { application_id { id: 20 cluster_timestamp: 1445144423722 } attemptId: 1 } keyId: -127633188)",
+   "2015-10-18 18:06:26,029 INFO [AsyncDispatcher event handler] org.apache.hadoop.mapreduce.v2.app.job.impl.TaskAttemptImpl: attempt_1445144423722_0020_m_000002_0 TaskAttempt Transitioned from RUNNING to FAIL_CONTAINER_CLEANUP",
+   "2015-10-18 18:07:27,189 WARN [RMCommunicator Allocator] org.apache.hadoop.ipc.Client: Address change detected. Old: msra-sa-41/10.190.173.170:8030 New: msra-sa-41:8030",
+   "2015-10-18 18:09:28,681 WARN [LeaseRenewer:msrabi@msra-sa-41:9000] org.apache.hadoop.hdfs.LeaseRenewer: Failed to renew lease for [DFSClient_NONMAPREDUCE_1537864556_1] for 271 seconds.  Will retry shortly ..."
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2015-10-18 18:01:47.978000",
+  "ts_max": "2015-10-18 18:10:55.202000",
+  "span_hours": 0.15200666666666668,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 1040,
+   "WARN": 808,
+   "ERROR": 150,
+   "FATAL": 2
+  },
+  "native_levels": {
+   "INFO": 1040,
+   "WARN": 808,
+   "ERROR": 150,
+   "FATAL": 2
+  },
+  "n_components": 31,
+  "top_components": {
+   "org.apache.hadoop.ipc.Client": 622,
+   "org.apache.hadoop.mapreduce.v2.app.rm.RMContainerAllocator": 457,
+   "org.apache.hadoop.hdfs.LeaseRenewer": 326,
+   "org.apache.hadoop.mapred.TaskAttemptListenerImpl": 314,
+   "org.apache.hadoop.mapreduce.v2.app.job.impl.TaskAttemptImpl": 60,
+   "org.apache.hadoop.yarn.util.RackResolver": 39,
+   "org.apache.hadoop.mapreduce.v2.app.launcher.ContainerLauncherImpl": 37,
+   "org.apache.hadoop.mapreduce.v2.app.job.impl.TaskImpl": 24
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 114,
+  "n_templates_file": 114,
+  "n_templates_masked": 270,
+  "top_templates": [
+   {
+    "EventId": "E10",
+    "template": "Address change detected. Old: <*>/<*>:<*> New: <*>:<*>",
+    "count": 476
+   },
+   {
+    "EventId": "E44",
+    "template": "Failed to renew lease for [DFSClient_NONMAPREDUCE_<*>_<*>] for <*> seconds.  Will retry shortly ...",
+    "count": 326
+   },
+   {
+    "EventId": "E80",
+    "template": "Progress of TaskAttempt attempt_<*> is : <*>.<*>",
+    "count": 289
+   },
+   {
+    "EventId": "E38",
+    "template": "ERROR IN CONTACTING RM.",
+    "count": 147
+   },
+   {
+    "EventId": "E91",
+    "template": "Retrying connect to server: <*>:<*>. Already tried <*> time(s); retry policy is RetryUpToMaximumCountWithFixedSleep(maxRetries=<*>, sleepTime=<*> MILLISECONDS)",
+    "count": 146
+   },
+   {
+    "EventId": "E83",
+    "template": "Recalculating schedule, headroom=<memory:<*>, vCores:<*>>",
+    "count": 131
+   },
+   {
+    "EventId": "E85",
+    "template": "Reduce slow start threshold not met. completedMapsForReduceSlowstart <*>",
+    "count": 130
+   },
+   {
+    "EventId": "E90",
+    "template": "Resolved <*> to /default-rack",
+    "count": 39
+   },
+   {
+    "EventId": "E17",
+    "template": "attempt_<*> TaskAttempt Transitioned from NEW to UNASSIGNED",
+    "count": 14
+   },
+   {
+    "EventId": "E77",
+    "template": "Processing the event EventType: CONTAINER_REMOTE_<*> for container container_<*> taskAttempt attempt_<*>",
+    "count": 13
+   }
+  ],
+  "error_count": 152,
+  "warn_count": 808,
+  "error_rate_pct": 7.6,
+  "errors_by_component": {
+   "org.apache.hadoop.mapreduce.v2.app.rm.RMContainerAllocator": 148,
+   "org.apache.hadoop.mapred.TaskAttemptListenerImpl": 2,
+   "org.apache.hadoop.mapreduce.jobhistory.JobHistoryEventHandler": 1,
+   "org.apache.hadoop.yarn.YarnUncaughtExceptionHandler": 1
+  },
+  "top_error_templates": {
+   "ERROR IN CONTACTING RM.": 147,
+   "Task: attempt_<*> - exited : java.net.NoRouteToHostException: No Route to Host from  MININT-<*>/<*> to <*>:<*> failed on socket timeout exception: java.net.NoRouteToHostException: No route to host: no further information; For more details see:  http://wiki.apache.org/hadoop/NoRouteToHost": 2,
+   "Container complete event for unknown container id container_<*>": 1,
+   "Error writing History Event: org.apache.hadoop.mapreduce.jobhistory.TaskAttemptUnsuccessfulCompletionEvent@<*>": 1,
+   "Thread Thread[eventHandlingThread,<*>,main] threw an Exception.": 1
+  },
+  "event_categories": {
+   "startup": 141,
+   "shutdown": 3,
+   "error/exception": 159,
+   "failure": 338,
+   "timeout": 6,
+   "retry": 472,
+   "auth_failure": 0,
+   "connection": 154
+  },
+  "kv_metrics": {
+   "is": {
+    "n": 289,
+    "min": 0.023958297,
+    "mean": 0.2992971337647059,
+    "p95": 0.667,
+    "max": 1.0
+   },
+   "memory": {
+    "n": 148,
+    "min": 0.0,
+    "mean": 588.1081081081081,
+    "p95": 4761.600000000006,
+    "max": 10240.0
+   },
+   "vCores": {
+    "n": 148,
+    "min": -27.0,
+    "mean": -25.35135135135135,
+    "p95": -17.69999999999999,
+    "max": 32.0
+   },
+   "maxRetries": {
+    "n": 146,
+    "min": 10.0,
+    "mean": 10.0,
+    "p95": 10.0,
+    "max": 10.0
+   },
+   "sleepTime": {
+    "n": 146,
+    "min": 1000.0,
+    "mean": 1000.0,
+    "p95": 1000.0,
+    "max": 1000.0
+   },
+   "fareast.corp.microsoft.com": {
+    "n": 25,
+    "min": 7109.0,
+    "mean": 26077.6,
+    "p95": 54379.99999999999,
+    "max": 54883.0
+   }
+  },
+  "duration_ms": {
+   "n": 1,
+   "min": 65020.0,
+   "mean": 65020.0,
+   "p95": 65020.0,
+   "max": 65020.0
+  },
+  "correlation_ids": {
+   "hadoop_attempt": {
+    "unique_ids": 14,
+    "mean_events_per_id": 29.285714285714285,
+    "ids_spanning_multi_components": 12,
+    "ids_spanning_multi_hosts": 0
+   },
+   "hadoop_container": {
+    "unique_ids": 11,
+    "mean_events_per_id": 3.3636363636363638,
+    "ids_spanning_multi_components": 10,
+    "ids_spanning_multi_hosts": 0
+   }
+  },
+  "bin": "1min",
+  "nonempty_bins": 10,
+  "max_bin": {
+   "time": "2015-10-18 18:04:00",
+   "count": 268
+  },
+  "spikes_z3": [],
+  "max_error_bin": {
+   "time": "2015-10-18 18:06:00",
+   "count": 33
+  }
+ },
+ "HealthApp": {
+  "category": "Mobile",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Time",
+   "Component",
+   "Pid",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "20171223-22:15:29:606|Step_LSC|30002312|onStandStepChanged 3579",
+   "20171223-22:15:29:615|Step_LSC|30002312|onExtend:1514038530000 14 0 4",
+   "20171223-22:15:29:633|Step_StandReportReceiver|30002312|onReceive action: android.intent.action.SCREEN_ON",
+   "20171223-22:33:30:315|Step_StandReportReceiver|30002312|onReceive action: android.intent.action.SCREEN_OFF",
+   "20171223-23:7:6:445|Step_SPUtils|30002312| getTodayTotalDetailSteps = 1514041560000##7189##549659##8661##16256##30270445",
+   "20171223-23:54:45:137|Step_LSC|30002312|onStandStepChanged 3786"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2017-12-23 22:15:29.606000",
+  "ts_max": "2017-12-24 01:02:35.789000",
+  "span_hours": 2.7850508333333335,
+  "non_monotonic_ts": 8,
+  "levels": {
+   "INFO": 1996,
+   "ERROR": 4
+  },
+  "native_levels": null,
+  "n_components": 20,
+  "top_components": {
+   "Step_LSC": 710,
+   "Step_SPUtils": 494,
+   "Step_ExtSDM": 482,
+   "Step_StandReportReceiver": 171,
+   "HiH_HiSyncControl": 42,
+   "Step_StandStepCounter": 19,
+   "HiH_DataStatManager": 17,
+   "HiH_HiHealthDataInsertStore": 11
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 75,
+  "n_templates_file": 75,
+  "n_templates_masked": 77,
+  "top_templates": [
+   {
+    "EventId": "E39",
+    "template": "onExtend:<*> <*> <*> <*>",
+    "count": 273
+   },
+   {
+    "EventId": "E42",
+    "template": "onStandStepChanged <*>",
+    "count": 260
+   },
+   {
+    "EventId": "E22",
+    "template": "getTodayTotalDetailSteps = <*>##<*>##<*>##<*>##<*>##<*>",
+    "count": 242
+   },
+   {
+    "EventId": "E3",
+    "template": "calculateAltitudeWithCache totalAltitude=<*>",
+    "count": 241
+   },
+   {
+    "EventId": "E4",
+    "template": "calculateCaloriesWithCache totalCalories=<*>",
+    "count": 241
+   },
+   {
+    "EventId": "E58",
+    "template": "setTodayTotalDetailSteps=<*>",
+    "count": 241
+   },
+   {
+    "EventId": "E44",
+    "template": "processHandleBroadcastAction action:android.intent.action.TIME_TICK",
+    "count": 144
+   },
+   {
+    "EventId": "E47",
+    "template": "REPORT : <*> <*> <*> <*>",
+    "count": 136
+   },
+   {
+    "EventId": "E12",
+    "template": "flush sensor data",
+    "count": 17
+   },
+   {
+    "EventId": "E37",
+    "template": "new date =<*>, type=<*>,<*>.<*>,old=<*>.<*>",
+    "count": 17
+   }
+  ],
+  "error_count": 4,
+  "warn_count": 0,
+  "error_rate_pct": 0.2,
+  "errors_by_component": {
+   "HiH_HiHealthDataInsertStore": 2,
+   "HiH_HiHealthBinder": 1,
+   "Step_LSC": 1
+  },
+  "top_error_templates": {
+   "saveHealthDetailData() saveOneDetailData fail hiHealthData = <*>,type = <*>": 2,
+   "insertHiHealthData() bulkSaveDetailHiHealthData fail errorCode = <*>,errorMessage = ERR_DATA_INSERT": 1,
+   "uploadStaticsToDB failed message=true": 1
+  },
+  "event_categories": {
+   "startup": 15,
+   "shutdown": 0,
+   "error/exception": 0,
+   "failure": 4,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "onExtend": {
+    "n": 273,
+    "min": 1514038530000.0,
+    "mean": 1514040756974.359,
+    "p95": 1514045282200.0,
+    "max": 1514046505000.0
+   },
+   "getTodayTotalDetailSteps": {
+    "n": 242,
+    "min": 1514038440000.0,
+    "mean": 1514040719504.1323,
+    "p95": 1514045274000.0,
+    "max": 1514046240000.0
+   },
+   "setTodayTotalDetailSteps": {
+    "n": 241,
+    "min": 1514038440000.0,
+    "mean": 1514040736680.498,
+    "p95": 1514045280000.0,
+    "max": 1514046420000.0
+   },
+   "totalCalories": {
+    "n": 241,
+    "min": 0.0,
+    "mean": 116721.44813278009,
+    "p95": 131208.0,
+    "max": 131208.0
+   },
+   "totalAltitude": {
+    "n": 241,
+    "min": 0.0,
+    "mean": 216.09958506224066,
+    "p95": 240.0,
+    "max": 240.0
+   },
+   "REPORT": {
+    "n": 136,
+    "min": 0.0,
+    "mean": 7054.264705882353,
+    "p95": 7202.75,
+    "max": 7214.0
+   },
+   "type": {
+    "n": 25,
+    "min": 0.0,
+    "mean": 36811.16,
+    "p95": 40039.6,
+    "max": 40044.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1min",
+  "nonempty_bins": 145,
+  "max_bin": {
+   "time": "2017-12-23 22:15:00",
+   "count": 311
+  },
+  "spikes_z3": [
+   {
+    "time": "2017-12-23 22:15:00",
+    "count": 311
+   },
+   {
+    "time": "2017-12-23 22:17:00",
+    "count": 239
+   },
+   {
+    "time": "2017-12-23 22:19:00",
+    "count": 217
+   }
+  ],
+  "max_error_bin": {
+   "time": "2017-12-23 22:19:00",
+   "count": 4
+  }
+ },
+ "Linux": {
+  "category": "OS",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Month",
+   "Date",
+   "Time",
+   "Level",
+   "Component",
+   "PID",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "Jun 14 15:16:01 combo sshd(pam_unix)[19939]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4 ",
+   "Jun 14 15:16:02 combo sshd(pam_unix)[19937]: check pass; user unknown",
+   "Jun 14 15:16:02 combo sshd(pam_unix)[19937]: authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=218.188.2.4 ",
+   "Jul  9 12:59:45 combo ftpd[23224]: connection from 81.171.220.226 () at Sat Jul  9 12:59:45 2005 ",
+   "Jul 13 17:22:28 combo sshd(pam_unix)[8113]: session opened for user test by (uid=509)",
+   "Jul 22 19:29:09 combo ftpd[13154]: connection from 67.95.49.172 () at Fri Jul 22 19:29:09 2005 "
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2000-06-14 15:16:01",
+  "ts_max": "2000-07-27 14:42:00",
+  "span_hours": 1031.4330555555555,
+  "non_monotonic_ts": 3,
+  "levels": {
+   "INFO": 1459,
+   "ERROR": 541
+  },
+  "native_levels": {
+   "combo": 2000
+  },
+  "n_components": 30,
+  "top_components": {
+   "ftpd": 916,
+   "sshd(pam_unix)": 677,
+   "su(pam_unix)": 172,
+   "kernel": 76,
+   "klogind": 46,
+   "logrotate": 43,
+   "named": 16,
+   "cups": 12
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 118,
+  "n_templates_file": 118,
+  "n_templates_masked": 163,
+  "top_templates": [
+   {
+    "EventId": "E29",
+    "template": "connection from <*> (<*>) at <*>:<*>:<*>",
+    "count": 909
+   },
+   {
+    "EventId": "E18",
+    "template": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=root",
+    "count": 351
+   },
+   {
+    "EventId": "E101",
+    "template": "session closed for user <*>",
+    "count": 123
+   },
+   {
+    "EventId": "E102",
+    "template": "session opened for user <*> by (uid=<*>)",
+    "count": 122
+   },
+   {
+    "EventId": "E16",
+    "template": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>",
+    "count": 117
+   },
+   {
+    "EventId": "E27",
+    "template": "check pass; user unknown",
+    "count": 117
+   },
+   {
+    "EventId": "E8",
+    "template": "ALERT exited abnormally with [1]",
+    "count": 43
+   },
+   {
+    "EventId": "E61",
+    "template": "Kerberos authentication failed",
+    "count": 23
+   },
+   {
+    "EventId": "E17",
+    "template": "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=guest",
+    "count": 17
+   },
+   {
+    "EventId": "E75",
+    "template": "notify question section contains no SOA",
+    "count": 16
+   }
+  ],
+  "error_count": 541,
+  "warn_count": 0,
+  "error_rate_pct": 27.05,
+  "errors_by_component": {
+   "sshd(pam_unix)": 489,
+   "klogind": 46,
+   "kernel": 4,
+   "ftpd": 1,
+   "gdm(pam_unix)": 1
+  },
+  "top_error_templates": {
+   "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=root": 351,
+   "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>": 117,
+   "Kerberos authentication failed": 23,
+   "authentication failure; logname= uid=0 euid=0 tty=NODEVssh ruser= rhost=<*>  user=guest": 17,
+   "Authentication failed from <*> (<*>): Software caused connection abort": 15
+  },
+  "event_categories": {
+   "startup": 9,
+   "shutdown": 49,
+   "error/exception": 1,
+   "failure": 538,
+   "timeout": 1,
+   "retry": 0,
+   "auth_failure": 536,
+   "connection": 931
+  },
+  "kv_metrics": {
+   "uid": {
+    "n": 613,
+    "min": 0.0,
+    "mean": 29.892332789559543,
+    "p95": 509.0,
+    "max": 509.0
+   },
+   "euid": {
+    "n": 490,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "rhost": {
+    "n": 361,
+    "min": 60.3,
+    "mean": 1692301688.3458784,
+    "p95": 220.117,
+    "max": 61092085098.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1D",
+  "nonempty_bins": 44,
+  "max_bin": {
+   "time": "2000-07-17 00:00:00",
+   "count": 190
+  },
+  "spikes_z3": [
+   {
+    "time": "2000-07-17 00:00:00",
+    "count": 190
+   },
+   {
+    "time": "2000-07-10 00:00:00",
+    "count": 167
+   }
+  ],
+  "max_error_bin": {
+   "time": "2000-07-10 00:00:00",
+   "count": 90
+  }
+ },
+ "Mac": {
+  "category": "OS",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Month",
+   "Date",
+   "Time",
+   "User",
+   "Component",
+   "PID",
+   "Address",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "Jul  1 09:00:55 calvisitor-10-105-160-95 kernel[0]: IOThunderboltSwitch<0>(0x0)::listenerCallback - Thunderbolt HPD packet for route = 0x0 port = 11 unplug = 0",
+   "Jul  1 09:01:05 calvisitor-10-105-160-95 com.apple.CDScheduler[43]: Thermal pressure state: 1 Memory pressure state: 0",
+   "Jul  1 09:01:06 calvisitor-10-105-160-95 QQ[10018]: FA||Url||taskID[2019352994] dealloc",
+   "Jul  4 20:52:10 calvisitor-10-105-162-105 com.apple.CDScheduler[43]: Thermal pressure state: 0 Memory pressure state: 0",
+   "Jul  5 16:12:56 authorMacBook-Pro kernel[0]: en0: manual intervention required!",
+   "Jul  7 10:38:06 calvisitor-10-105-162-178 Mail[11203]: Unrecognized XSSimpleTypeDefinition: OneOff"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2000-07-01 09:00:55",
+  "ts_max": "2000-07-08 08:10:46",
+  "span_hours": 167.16416666666666,
+  "non_monotonic_ts": 1,
+  "levels": {
+   "INFO": 1714,
+   "ERROR": 286
+  },
+  "native_levels": null,
+  "n_components": 66,
+  "top_components": {
+   "kernel": 775,
+   "com.apple.cts": 166,
+   "corecaptured": 158,
+   "QQ": 75,
+   "Microsoft Word": 72,
+   "com.apple.WebKit.WebContent": 60,
+   "locationd": 60,
+   "com.apple.AddressBook.InternetAccountsBridge": 59
+  },
+  "n_hosts": 38,
+  "top_hosts": {
+   "authorMacBook-Pro": 554,
+   "calvisitor-10-105-162-105": 338,
+   "calvisitor-10-105-162-178": 256,
+   "calvisitor-10-105-160-95": 140,
+   "calvisitor-10-105-163-202": 137
+  },
+  "n_templates_gt": 341,
+  "n_templates_file": 341,
+  "n_templates_masked": 438,
+  "top_templates": [
+   {
+    "EventId": "E189",
+    "template": "com.apple.<*>: scheduler_evaluate_activity told me to run this job; however, but the start time isn't for <*> seconds.  Ignoring.",
+    "count": 166
+   },
+   {
+    "EventId": "E188",
+    "template": "Cocoa scripting error for '<*>': four character codes must be four characters long.",
+    "count": 71
+   },
+   {
+    "EventId": "E120",
+    "template": "AppleCamIn::systemWakeCall - messageType = <*>",
+    "count": 56
+   },
+   {
+    "EventId": "E203",
+    "template": "dnssd_clientstub ConnectToServer: connect()-> No of tries: <*>",
+    "count": 44
+   },
+   {
+    "EventId": "E323",
+    "template": "Thermal pressure state: <*> Memory pressure state: <*>",
+    "count": 39
+   },
+   {
+    "EventId": "E252",
+    "template": "IOThunderboltSwitch<<*>>(<*>)::listenerCallback - Thunderbolt HPD packet for route = <*> port = <*> unplug = <*>",
+    "count": 36
+   },
+   {
+    "EventId": "E172",
+    "template": "CCFile::captureLogRun Skipping current file Dir file [<*>-<*>-<*>_<*>,<*>,<*>.<*>]-<*>, Current File [<*>-<*>-<*>_<*>,<*>,<*>.<*>]-<*>",
+    "count": 31
+   },
+   {
+    "EventId": "E300",
+    "template": "Sandbox: <*>(<*>) deny(<*>) network-outbound /private/var/run/mDNSResponder",
+    "count": 29
+   },
+   {
+    "EventId": "E52",
+    "template": "<*>(<*>) deny network-outbound /private/var/run/mDNSResponder",
+    "count": 29
+   },
+   {
+    "EventId": "E142",
+    "template": "ARPT: <*>.<*>: wl0: MDNS: IPV6 Addr: <*>",
+    "count": 28
+   }
+  ],
+  "error_count": 286,
+  "warn_count": 0,
+  "error_rate_pct": 14.299999999999999,
+  "errors_by_component": {
+   "Microsoft Word": 71,
+   "WindowServer": 27,
+   "QQ": 23,
+   "iconservicesagent": 20,
+   "symptomsd": 17,
+   "secd": 16,
+   "com.apple.xpc.launchd": 15,
+   "com.apple.AddressBook.InternetAccountsBridge": 13
+  },
+  "top_error_templates": {
+   "Cocoa scripting error for '<*>': four character codes must be four characters long.": 71,
+   "send_datagram_available_ping: pid <*> failed to act on a ping it dequeued before timing out.": 26,
+   "-[ISGenerateImageOp generateImageWithCompletion:] Failed to composit image for descriptor <ISBindingImageDescriptor: <*>>.": 20,
+   "tcp_connection_handle_connect_conditions_bad <*> failed: <*> - No network route": 18,
+   "-[NetworkAnalyticsEngine _writeJournalRecord:fromCellFingerprint:key:atLOI:ofKind:lqm:isFaulty:] Hashing of the primary key failed. Dropping the journal record.": 17
+  },
+  "event_categories": {
+   "startup": 195,
+   "shutdown": 37,
+   "error/exception": 154,
+   "failure": 143,
+   "timeout": 8,
+   "retry": 0,
+   "auth_failure": 36,
+   "connection": 76
+  },
+  "kv_metrics": {
+   "ARPT": {
+    "n": 236,
+    "min": 620701.011328,
+    "mean": 705497.4330860126,
+    "p95": 784007.39114025,
+    "max": 790564.863081
+   },
+   "state": {
+    "n": 79,
+    "min": 0.0,
+    "mean": 0.27848101265822783,
+    "p95": 1.0,
+    "max": 3.0
+   },
+   "port": {
+    "n": 52,
+    "min": 11.0,
+    "mean": 8991.442307692309,
+    "p95": 61136.14999999999,
+    "max": 63572.0
+   },
+   "tries": {
+    "n": 44,
+    "min": 1.0,
+    "mean": 1.9772727272727273,
+    "p95": 3.0,
+    "max": 3.0
+   },
+   "Code": {
+    "n": 38,
+    "min": -1009.0,
+    "mean": 10.473684210526315,
+    "p95": 1035.0,
+    "max": 1035.0
+   },
+   "unplug": {
+    "n": 36,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "f140": {
+    "n": 30,
+    "min": 400.0,
+    "mean": 5440.0,
+    "p95": 6000.0,
+    "max": 6000.0
+   },
+   "lvl": {
+    "n": 29,
+    "min": 2.0,
+    "mean": 2.0,
+    "p95": 2.0,
+    "max": 2.0
+   }
+  },
+  "duration_ms": {
+   "n": 20,
+   "min": 0.0,
+   "mean": 2902.95,
+   "p95": 9447.600000000013,
+   "max": 28003.0
+  },
+  "correlation_ids": {},
+  "bin": "1h",
+  "nonempty_bins": 149,
+  "max_bin": {
+   "time": "2000-07-04 23:00:00",
+   "count": 93
+  },
+  "spikes_z3": [
+   {
+    "time": "2000-07-04 23:00:00",
+    "count": 93
+   },
+   {
+    "time": "2000-07-01 09:00:00",
+    "count": 73
+   },
+   {
+    "time": "2000-07-03 16:00:00",
+    "count": 66
+   },
+   {
+    "time": "2000-07-01 11:00:00",
+    "count": 49
+   }
+  ],
+  "max_error_bin": {
+   "time": "2000-07-04 23:00:00",
+   "count": 79
+  }
+ },
+ "OpenSSH": {
+  "category": "Server app",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Day",
+   "Time",
+   "Component",
+   "Pid",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "Dec 10 06:55:46 LabSZ sshd[24200]: reverse mapping checking getaddrinfo for ns.marryaldkfaczcz.com [173.234.31.186] failed - POSSIBLE BREAK-IN ATTEMPT!",
+   "Dec 10 06:55:46 LabSZ sshd[24200]: Invalid user webmaster from 173.234.31.186",
+   "Dec 10 06:55:46 LabSZ sshd[24200]: input_userauth_request: invalid user webmaster [preauth]",
+   "Dec 10 10:54:27 LabSZ sshd[24868]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=183.62.140.253 ",
+   "Dec 10 10:57:02 LabSZ sshd[25033]: Received disconnect from 183.62.140.253: 11: Bye Bye [preauth]",
+   "Dec 10 11:01:52 LabSZ sshd[25348]: Received disconnect from 183.62.140.253: 11: Bye Bye [preauth]"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2000-12-10 06:55:46",
+  "ts_max": "2000-12-10 11:04:45",
+  "span_hours": 4.1497222222222225,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "ERROR": 1379,
+   "INFO": 621
+  },
+  "native_levels": null,
+  "n_components": 1,
+  "top_components": {
+   "LabSZ": 2000
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 27,
+  "n_templates_file": 27,
+  "n_templates_masked": 200,
+  "top_templates": [
+   {
+    "EventId": "E24",
+    "template": "Received disconnect from <*>: <*>: Bye Bye [preauth]",
+    "count": 413
+   },
+   {
+    "EventId": "E20",
+    "template": "pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*> user=<*>",
+    "count": 384
+   },
+   {
+    "EventId": "E9",
+    "template": "Failed password for <*> from <*> port <*> ssh2",
+    "count": 383
+   },
+   {
+    "EventId": "E21",
+    "template": "pam_unix(sshd:auth): check pass; user unknown",
+    "count": 135
+   },
+   {
+    "EventId": "E10",
+    "template": "Failed password for invalid user <*> from <*> port <*> ssh2",
+    "count": 135
+   },
+   {
+    "EventId": "E13",
+    "template": "Invalid user <*> from <*>",
+    "count": 113
+   },
+   {
+    "EventId": "E12",
+    "template": "input_userauth_request: invalid user <*> [preauth]",
+    "count": 113
+   },
+   {
+    "EventId": "E19",
+    "template": "pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*>",
+    "count": 110
+   },
+   {
+    "EventId": "E27",
+    "template": "reverse mapping checking getaddrinfo for <*> [<*>] failed - POSSIBLE BREAK-IN ATTEMPT!",
+    "count": 85
+   },
+   {
+    "EventId": "E7",
+    "template": "error: Received disconnect from <*>: <*>: No more user authentication methods available. [preauth]",
+    "count": 45
+   }
+  ],
+  "error_count": 1379,
+  "warn_count": 0,
+  "error_rate_pct": 68.95,
+  "errors_by_component": {
+   "LabSZ": 1379
+  },
+  "top_error_templates": {
+   "pam_unix(sshd:auth): authentication failure; logname= uid=<*> euid=<*> tty=ssh ruser= rhost=<*> user=<*>": 384,
+   "Failed password for <*> from <*> port <*> ssh2": 383,
+   "Failed password for invalid user <*> from <*> port <*> ssh2": 135,
+   "input_userauth_request: invalid user <*> [preauth]": 113,
+   "Invalid user <*> from <*>": 113
+  },
+  "event_categories": {
+   "startup": 3,
+   "shutdown": 0,
+   "error/exception": 48,
+   "failure": 1108,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 1259,
+   "connection": 503
+  },
+  "kv_metrics": {
+   "uid": {
+    "n": 505,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "euid": {
+    "n": 504,
+    "min": 0.0,
+    "mean": 0.0,
+    "p95": 0.0,
+    "max": 0.0
+   },
+   "rhost": {
+    "n": 499,
+    "min": 5.188,
+    "mean": 163.97459118236472,
+    "p95": 187.141,
+    "max": 202.1
+   }
+  },
+  "correlation_ids": {
+   "ssh_session_pid": {
+    "unique_ids": 519,
+    "mean_events_per_id": 3.8535645472061657,
+    "ids_spanning_multi_components": 0,
+    "ids_spanning_multi_hosts": 0
+   }
+  },
+  "bin": "1min",
+  "nonempty_bins": 67,
+  "max_bin": {
+   "time": "2000-12-10 09:12:00",
+   "count": 115
+  },
+  "spikes_z3": [
+   {
+    "time": "2000-12-10 09:12:00",
+    "count": 115
+   },
+   {
+    "time": "2000-12-10 11:04:00",
+    "count": 115
+   },
+   {
+    "time": "2000-12-10 10:55:00",
+    "count": 111
+   },
+   {
+    "time": "2000-12-10 11:00:00",
+    "count": 96
+   },
+   {
+    "time": "2000-12-10 11:03:00",
+    "count": 94
+   }
+  ],
+  "max_error_bin": {
+   "time": "2000-12-10 09:12:00",
+   "count": 95
+  }
+ },
+ "OpenStack": {
+  "category": "Distributed",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Logrecord",
+   "Date",
+   "Time",
+   "Pid",
+   "Level",
+   "Component",
+   "ADDR",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:00:00.008 25746 INFO nova.osapi_compute.wsgi.server [req-38101a0b-2096-447d-96ea-a692162415ae 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail HTTP/1.1\" status: 200 len: 1893 time: 0.2477829",
+   "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:00:00.272 25746 INFO nova.osapi_compute.wsgi.server [req-9bc36dd9-91c5-4314-898a-47625eb93b09 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail HTTP/1.1\" status: 200 len: 1893 time: 0.2577181",
+   "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:00:01.551 25746 INFO nova.osapi_compute.wsgi.server [req-55db2d8d-cdb7-4b4b-993b-429be84c0c3e 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"GET /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/detail HTTP/1.1\" status: 200 len: 1893 time: 0.2731631",
+   "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:07:39.561 2931 INFO nova.compute.manager [req-3ea4052c-895d-4b64-9e2d-04d64c4d94ab - - - - -] [instance: d54b44eb-2d1a-4aa2-ba6b-074d35f8f12c] During sync_power_state the instance has a pending task (spawning). Skip.",
+   "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:29.313 2931 INFO nova.compute.claims [req-a07ac654-8e81-416d-bfbb-189116b07969 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: bf8c824d-f099-4433-a41e-e3da7578262e] Claim successful",
+   "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:35.078 2931 INFO nova.compute.manager [req-beb938db-df6e-4611-8113-1a148a0224bc 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: d6b7bd36-2943-4363-9235-fffdd89ea40e] Took 20.05 seconds to build instance."
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2017-05-16 00:00:00.008000",
+  "ts_max": "2017-05-16 00:14:47.687000",
+  "span_hours": 0.2465775,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 1969,
+   "WARN": 31
+  },
+  "native_levels": {
+   "INFO": 1969,
+   "WARNING": 31
+  },
+  "n_components": 10,
+  "top_components": {
+   "nova.osapi_compute.wsgi.server": 809,
+   "nova.virt.libvirt.imagecache": 336,
+   "nova.compute.manager": 262,
+   "nova.metadata.wsgi.server": 208,
+   "nova.compute.claims": 168,
+   "nova.virt.libvirt.driver": 107,
+   "nova.compute.resource_tracker": 60,
+   "nova.api.openstack.compute.server_external_events": 22
+  },
+  "n_hosts": 939,
+  "top_hosts": {
+   "req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -": 398,
+   "-": 155,
+   "req-3ea4052c-895d-4b64-9e2d-04d64c4d94ab - - - - -": 130,
+   "req-6a763803-4838-49c7-814e-eaefbaddee9d 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -": 12,
+   "req-97fcea79-42f7-4241-9b9e-63fe193c1929 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -": 12
+  },
+  "n_templates_gt": 43,
+  "n_templates_file": 43,
+  "n_templates_masked": 49,
+  "top_templates": [
+   {
+    "EventId": "E25",
+    "template": "<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>",
+    "count": 931
+   },
+   {
+    "EventId": "E27",
+    "template": "Active base files: <*>",
+    "count": 82
+   },
+   {
+    "EventId": "E35",
+    "template": "image <*> at (<*>): in use: on this node <*> local, <*> on other nodes sharing this instance storage",
+    "count": 82
+   },
+   {
+    "EventId": "E34",
+    "template": "image <*> at (<*>): checking",
+    "count": 82
+   },
+   {
+    "EventId": "E26",
+    "template": "<*> \"POST <*>\" status: <*> len: <*> time: <*>.<*>",
+    "count": 64
+   },
+   {
+    "EventId": "E21",
+    "template": "[instance: <*>] VM Resumed (Lifecycle Event)",
+    "count": 44
+   },
+   {
+    "EventId": "E7",
+    "template": "[instance: <*>] During sync_power_state the instance has a pending task (spawning). Skip.",
+    "count": 43
+   },
+   {
+    "EventId": "E36",
+    "template": "Removable base files: <*>",
+    "count": 30
+   },
+   {
+    "EventId": "E42",
+    "template": "Unknown base file: <*>",
+    "count": 30
+   },
+   {
+    "EventId": "E15",
+    "template": "[instance: <*>] Took <*>.<*> seconds to spawn the instance on the hypervisor.",
+    "count": 22
+   }
+  ],
+  "error_count": 0,
+  "warn_count": 31,
+  "error_rate_pct": 0.0,
+  "errors_by_component": {},
+  "top_error_templates": {},
+  "event_categories": {
+   "startup": 24,
+   "shutdown": 43,
+   "error/exception": 21,
+   "failure": 0,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "status": {
+    "n": 1017,
+    "min": 200.0,
+    "mean": 208.3520157325467,
+    "p95": 204.0,
+    "max": 404.0
+   },
+   "len": {
+    "n": 1017,
+    "min": 117.0,
+    "mean": 1424.7492625368732,
+    "p95": 1910.0,
+    "max": 23370.0
+   },
+   "time": {
+    "n": 1017,
+    "min": 0.000546,
+    "mean": 0.2344538475909538,
+    "p95": 0.3843791999999999,
+    "max": 0.7116742
+   },
+   "used": {
+    "n": 63,
+    "min": 0.0,
+    "mean": 170.66666666666666,
+    "p95": 512.0,
+    "max": 512.0
+   },
+   "instance": {
+    "n": 50,
+    "min": 43204226.0,
+    "mean": 69582381.0,
+    "p95": 95960536.0,
+    "max": 95960536.0
+   },
+   "vcpus": {
+    "n": 30,
+    "min": 0.0,
+    "mean": 8.3,
+    "p95": 16.0,
+    "max": 16.0
+   },
+   "memory": {
+    "n": 21,
+    "min": 64172.0,
+    "mean": 64172.0,
+    "p95": 64172.0,
+    "max": 64172.0
+   },
+   "limit": {
+    "n": 21,
+    "min": 96258.0,
+    "mean": 96258.0,
+    "p95": 96258.0,
+    "max": 96258.0
+   }
+  },
+  "http_status": {
+   "200": 933,
+   "404": 41,
+   "204": 22,
+   "202": 21
+  },
+  "http_resp_len": {
+   "n": 1017,
+   "min": 117.0,
+   "mean": 1424.7492625368732,
+   "p95": 1910.0,
+   "max": 23370.0
+  },
+  "http_latency_s": {
+   "n": 1017,
+   "min": 0.000546,
+   "mean": 0.2344538475909538,
+   "p95": 0.3843791999999999,
+   "max": 0.7116742
+  },
+  "correlation_ids": {
+   "uuid": {
+    "unique_ids": 45,
+    "mean_events_per_id": 18.42222222222222,
+    "ids_spanning_multi_components": 23,
+    "ids_spanning_multi_hosts": 23
+   }
+  },
+  "bin": "1min",
+  "nonempty_bins": 15,
+  "max_bin": {
+   "time": "2017-05-16 00:09:00",
+   "count": 163
+  },
+  "spikes_z3": []
+ },
+ "Proxifier": {
+  "category": "Standalone",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Time",
+   "Program",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "[10.30 16:49:06] chrome.exe - proxy.cse.cuhk.edu.hk:5070 open through proxy proxy.cse.cuhk.edu.hk:5070 HTTPS",
+   "[10.30 16:49:06] chrome.exe - proxy.cse.cuhk.edu.hk:5070 open through proxy proxy.cse.cuhk.edu.hk:5070 HTTPS",
+   "[10.30 16:49:06] chrome.exe - proxy.cse.cuhk.edu.hk:5070 open through proxy proxy.cse.cuhk.edu.hk:5070 HTTPS",
+   "[07.26 13:45:00] chrome.exe *64 - r6---sn-i3b7knez.googlevideo.com:443 close, 13118 bytes (12.8 KB) sent, 3242984 bytes (3.09 MB) received, lifetime 00:31",
+   "[07.26 15:26:14] chrome.exe *64 - api.github.com:443 open through proxy proxy.cse.cuhk.edu.hk:5070 HTTPS",
+   "[07.26 21:39:37] chrome.exe *64 - i1.ytimg.com:443 open through proxy proxy.cse.cuhk.edu.hk:5070 HTTPS"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2000-07-26 13:30:34",
+  "ts_max": "2000-10-30 21:21:48",
+  "span_hours": 2311.853888888889,
+  "non_monotonic_ts": 1,
+  "levels": {
+   "INFO": 1903,
+   "ERROR": 97
+  },
+  "native_levels": null,
+  "n_components": 32,
+  "top_components": {
+   "chrome.exe": 811,
+   "chrome.exe *64": 718,
+   "Dropbox.exe": 91,
+   "WeChat.exe": 69,
+   "YodaoDict.exe": 61,
+   "SogouCloud.exe": 38,
+   "SGTool.exe": 30,
+   "GitHub.exe": 28
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 8,
+  "n_templates_file": 8,
+  "n_templates_masked": 536,
+  "top_templates": [
+   {
+    "EventId": "E2",
+    "template": "<*>:<*> open through proxy <*>:<*> HTTPS",
+    "count": 954
+   },
+   {
+    "EventId": "E8",
+    "template": "<*> close, <*> bytes<*>sent, <*> bytes<*>received, lifetime <*>",
+    "count": 947
+   },
+   {
+    "EventId": "E7",
+    "template": "<*>:<*> error : A connection request was canceled before the completion.",
+    "count": 31
+   },
+   {
+    "EventId": "E4",
+    "template": "<*>:<*> error : Could not connect to proxy <*>:<*> - connection attempt failed with error <*>",
+    "count": 26
+   },
+   {
+    "EventId": "E3",
+    "template": "<*>:<*> error : Could not connect to proxy <*>:<*> - Could not resolve <*> error <*>",
+    "count": 20
+   },
+   {
+    "EventId": "E5",
+    "template": "<*>:<*> error : Could not connect through proxy <*>:<*> - Proxy server cannot establish a connection with the target, status code <*>",
+    "count": 17
+   },
+   {
+    "EventId": "E6",
+    "template": "<*>:<*> error : Could not connect through proxy <*>:<*> - Proxy closed the connection unexpectedly.",
+    "count": 3
+   },
+   {
+    "EventId": "E1",
+    "template": "<*>:<*> open through proxy <*>:<*> SOCKS5",
+    "count": 2
+   }
+  ],
+  "error_count": 97,
+  "warn_count": 0,
+  "error_rate_pct": 4.8500000000000005,
+  "errors_by_component": {
+   "chrome.exe *64": 37,
+   "YodaoDict.exe": 24,
+   "Dropbox.exe": 15,
+   "WeChat.exe": 6,
+   "QQProtectUpd.exe": 3,
+   "QQ.exe": 2,
+   "spoolsv.exe *64": 2,
+   "tencentdl.exe": 2
+  },
+  "top_error_templates": {
+   "<*>:<*> error : A connection request was canceled before the completion.": 31,
+   "<*>:<*> error : Could not connect to proxy <*>:<*> - connection attempt failed with error <*>": 26,
+   "<*>:<*> error : Could not connect to proxy <*>:<*> - Could not resolve <*> error <*>": 20,
+   "<*>:<*> error : Could not connect through proxy <*>:<*> - Proxy server cannot establish a connection with the target, status code <*>": 17,
+   "<*>:<*> error : Could not connect through proxy <*>:<*> - Proxy closed the connection unexpectedly.": 3
+  },
+  "event_categories": {
+   "startup": 0,
+   "shutdown": 0,
+   "error/exception": 97,
+   "failure": 26,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 97
+  },
+  "kv_metrics": {
+   "proxy.cse.cuhk.edu.hk": {
+    "n": 1928,
+    "min": 5070.0,
+    "mean": 5070.0,
+    "p95": 5070.0,
+    "max": 5070.0
+   },
+   "t12.baidu.com": {
+    "n": 31,
+    "min": 80.0,
+    "mean": 80.0,
+    "p95": 80.0,
+    "max": 80.0
+   },
+   "clients6.google.com": {
+    "n": 30,
+    "min": 443.0,
+    "mean": 443.0,
+    "p95": 443.0,
+    "max": 443.0
+   },
+   "api.github.com": {
+    "n": 29,
+    "min": 443.0,
+    "mean": 443.0,
+    "p95": 443.0,
+    "max": 443.0
+   },
+   "get.sogou.com": {
+    "n": 27,
+    "min": 80.0,
+    "mean": 80.0,
+    "p95": 80.0,
+    "max": 80.0
+   },
+   "www.google.com": {
+    "n": 26,
+    "min": 443.0,
+    "mean": 443.0,
+    "p95": 443.0,
+    "max": 443.0
+   },
+   "cf.dropbox.com": {
+    "n": 25,
+    "min": 443.0,
+    "mean": 443.0,
+    "p95": 443.0,
+    "max": 443.0
+   }
+  },
+  "bytes_sent": {
+   "n": 355,
+   "min": 0.0,
+   "mean": 284.24788732394364,
+   "p95": 941.3,
+   "max": 1020.0
+  },
+  "bytes_received": {
+   "n": 355,
+   "min": 0.0,
+   "mean": 160.16338028169014,
+   "p95": 592.7,
+   "max": 892.0
+  },
+  "conn_lifetime_s": {
+   "n": 235,
+   "min": 1.0,
+   "mean": 32.02978723404255,
+   "p95": 60.29999999999998,
+   "max": 900.0
+  },
+  "correlation_ids": {},
+  "bin": "1D",
+  "nonempty_bins": 3,
+  "max_bin": {
+   "time": "2000-10-30 00:00:00",
+   "count": 973
+  },
+  "spikes_z3": [
+   {
+    "time": "2000-10-30 00:00:00",
+    "count": 973
+   },
+   {
+    "time": "2000-07-26 00:00:00",
+    "count": 771
+   }
+  ],
+  "max_error_bin": {
+   "time": "2000-07-27 00:00:00",
+   "count": 35
+  }
+ },
+ "Spark": {
+  "category": "Distributed",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Level",
+   "Component",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "17/06/09 20:10:40 INFO executor.CoarseGrainedExecutorBackend: Registered signal handlers for [TERM, HUP, INT]",
+   "17/06/09 20:10:40 INFO spark.SecurityManager: Changing view acls to: yarn,curi",
+   "17/06/09 20:10:40 INFO spark.SecurityManager: Changing modify acls to: yarn,curi",
+   "17/06/09 20:10:58 INFO executor.CoarseGrainedExecutorBackend: Got assigned task 1159",
+   "17/06/09 20:11:08 INFO rdd.HadoopRDD: Input split: hdfs://10.10.34.11:9000/pjhe/logs/2kSOSP.log:160424+7292",
+   "17/06/09 20:11:10 INFO python.PythonRunner: Times: total = 40, boot = 21, init = 19, finish = 0"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2017-06-09 20:10:40",
+  "ts_max": "2017-06-09 20:11:11",
+  "span_hours": 0.008611111111111111,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 2000
+  },
+  "native_levels": {
+   "INFO": 2000
+  },
+  "n_components": 18,
+  "top_components": {
+   "executor.Executor": 606,
+   "python.PythonRunner": 375,
+   "executor.CoarseGrainedExecutorBackend": 308,
+   "storage.BlockManager": 257,
+   "storage.MemoryStore": 150,
+   "spark.CacheManager": 75,
+   "broadcast.TorrentBroadcast": 74,
+   "output.FileOutputCommitter": 60
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 36,
+  "n_templates_file": 36,
+  "n_templates_masked": 389,
+  "top_templates": [
+   {
+    "EventId": "E35",
+    "template": "Times: total = <*>, boot = <*>, init = <*>, finish = <*>",
+    "count": 375
+   },
+   {
+    "EventId": "E11",
+    "template": "Got assigned task <*>",
+    "count": 305
+   },
+   {
+    "EventId": "E24",
+    "template": "Running task <*> in stage <*> (TID <*>)",
+    "count": 305
+   },
+   {
+    "EventId": "E9",
+    "template": "Finished task <*> in stage <*> (TID <*>). <*> bytes result sent to driver",
+    "count": 300
+   },
+   {
+    "EventId": "E10",
+    "template": "Found block rdd_<*> locally",
+    "count": 257
+   },
+   {
+    "EventId": "E2",
+    "template": "Block <*> stored as bytes in memory (estimated size <*>, free <*>)",
+    "count": 112
+   },
+   {
+    "EventId": "E19",
+    "template": "Partition rdd_<*> not found, computing it",
+    "count": 75
+   },
+   {
+    "EventId": "E12",
+    "template": "Input split: hdfs://<*>",
+    "count": 45
+   },
+   {
+    "EventId": "E3",
+    "template": "Block <*> stored as values in memory (estimated size <*>, free <*>)",
+    "count": 37
+   },
+   {
+    "EventId": "E29",
+    "template": "Started reading broadcast variable <*>",
+    "count": 37
+   }
+  ],
+  "error_count": 0,
+  "warn_count": 0,
+  "error_rate_pct": 0.0,
+  "errors_by_component": {},
+  "top_error_templates": {},
+  "event_categories": {
+   "startup": 422,
+   "shutdown": 0,
+   "error/exception": 0,
+   "failure": 0,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "total": {
+    "n": 375,
+    "min": 37.0,
+    "mean": 55.656,
+    "p95": 54.0,
+    "max": 1114.0
+   },
+   "boot": {
+    "n": 375,
+    "min": -8772.0,
+    "mean": -216.688,
+    "p95": 26.0,
+    "max": 885.0
+   },
+   "init": {
+    "n": 375,
+    "min": 4.0,
+    "mean": 271.312,
+    "p95": 732.0000000000001,
+    "max": 8827.0
+   },
+   "finish": {
+    "n": 375,
+    "min": 0.0,
+    "mean": 1.032,
+    "p95": 5.0,
+    "max": 10.0
+   },
+   "log": {
+    "n": 45,
+    "min": 0.0,
+    "mean": 128015.11111111111,
+    "p95": 268345.6,
+    "max": 284388.0
+   }
+  },
+  "duration_ms": {
+   "n": 37,
+   "min": 8.0,
+   "mean": 36.945945945945944,
+   "p95": 64.7999999999995,
+   "max": 716.0
+  },
+  "correlation_ids": {
+   "hadoop_attempt": {
+    "unique_ids": 30,
+    "mean_events_per_id": 2.0,
+    "ids_spanning_multi_components": 30,
+    "ids_spanning_multi_hosts": 0
+   },
+   "spark_task": {
+    "unique_ids": 305,
+    "mean_events_per_id": 1.9836065573770492,
+    "ids_spanning_multi_components": 0,
+    "ids_spanning_multi_hosts": 0
+   }
+  },
+  "bin": "1min",
+  "nonempty_bins": 2,
+  "max_bin": {
+   "time": "2017-06-09 20:10:00",
+   "count": 1098
+  },
+  "spikes_z3": []
+ },
+ "Thunderbird": {
+  "category": "Supercomputer",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Label",
+   "Timestamp",
+   "Date",
+   "User",
+   "Month",
+   "Day",
+   "Time",
+   "Location",
+   "Component",
+   "PID",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "inferred",
+  "raw_examples": [
+   "- 1131566461 2005.11.09 dn228 Nov 9 12:01:01 dn228/dn228 crond(pam_unix)[2915]: session closed for user root",
+   "- 1131566461 2005.11.09 dn228 Nov 9 12:01:01 dn228/dn228 crond(pam_unix)[2915]: session opened for user root by (uid=0)",
+   "- 1131566461 2005.11.09 dn228 Nov 9 12:01:01 dn228/dn228 crond[2916]: (root) CMD (run-parts /etc/cron.hourly)",
+   "- 1131566960 2005.11.09 tbird-sm1 Nov 9 12:09:20 src@tbird-sm1 ib_sm.x[24904]: [ib_sm_sweep.c:1831]: ********************** NEW SWEEP ********************",
+   "- 1131567043 2005.11.09 tbird-admin1 Nov 9 12:10:43 local@tbird-admin1 Kernel command line: root=LABEL=/ initrd=/x86_64/initrd-2.6.9-5.0.5.EL-lustre-1.4.2-perfctr-admin console=tty0 console=ttyS0,19200 fastboot BOOT_IMAGE=/x86_64/vmlinuz-2.6.9-5.0.5.EL-lustre-1.4.2-perfctr",
+   "- 1131567158 2005.11.09 cn765 Nov 9 12:12:38 cn765/cn765 ntpd[27990]: synchronized to 10.100.16.250, stratum 3"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2005-11-09 20:01:01",
+  "ts_max": "2005-11-09 20:15:32",
+  "span_hours": 0.24194444444444443,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 1931,
+   "ERROR": 69
+  },
+  "native_levels": null,
+  "n_components": 73,
+  "top_components": {
+   "/apps/x86_64/system/ganglia-3.0.1/sbin/gmetad": 830,
+   "ntpd": 571,
+   "ib_sm.x": 186,
+   "ACPI": 65,
+   "crond(pam_unix)": 43,
+   "dhcpd": 40,
+   "xinetd": 37,
+   "gmetad": 36
+  },
+  "n_hosts": 491,
+  "top_hosts": {
+   "local@tbird-admin1": 1096,
+   "src@tbird-sm1": 186,
+   "src@aadmin1": 28,
+   "#8#/#8#": 15,
+   "src@eadmin1": 14
+  },
+  "n_templates_gt": 149,
+  "n_templates_file": 149,
+  "n_templates_masked": 283,
+  "top_templates": [
+   {
+    "EventId": "E32",
+    "template": "data_thread() got not answer from any [Thunderbird_<*>] datasource",
+    "count": 819
+   },
+   {
+    "EventId": "E125",
+    "template": "synchronized to <*>, stratum <*>",
+    "count": 568
+   },
+   {
+    "EventId": "E6",
+    "template": "[ib_sm_sweep.c:1455]: No topology change",
+    "count": 62
+   },
+   {
+    "EventId": "E7",
+    "template": "[ib_sm_sweep.c:1482]: No configuration change required",
+    "count": 62
+   },
+   {
+    "EventId": "E8",
+    "template": "[ib_sm_sweep.c:1831]: ********************** NEW SWEEP ********************",
+    "count": 62
+   },
+   {
+    "EventId": "E146",
+    "template": "Warning: we failed to resolve data source name <*>",
+    "count": 34
+   },
+   {
+    "EventId": "E117",
+    "template": "session closed for user root",
+    "count": 24
+   },
+   {
+    "EventId": "E118",
+    "template": "session opened for user root by (uid=0)",
+    "count": 19
+   },
+   {
+    "EventId": "E97",
+    "template": "Reading included configuration file: <*> [file=<*>] [line=<*>]",
+    "count": 17
+   },
+   {
+    "EventId": "E106",
+    "template": "removing <*>",
+    "count": 16
+   }
+  ],
+  "error_count": 69,
+  "warn_count": 0,
+  "error_rate_pct": 3.45,
+  "errors_by_component": {
+   "gmetad": 35,
+   "sendmail": 20,
+   "sshd": 4,
+   "ide0": 1,
+   "ide1": 1,
+   "ide2": 1,
+   "ide3": 1,
+   "ide4": 1
+  },
+  "top_error_templates": {
+   "Warning: we failed to resolve data source name <*>": 34,
+   "unable to qualify my own domain name (<*>) -- using short name": 10,
+   "<*>: to=root, ctladdr=root (0/0), delay=<*>:<*>:<*>, xdelay=<*>:<*>:<*>, mailer=relay, pri=<*>, relay=[<*>] [<*>], dsn=<*>.<*>.<*>, stat=Deferred: Connection refused by [<*>]": 10,
+   "Wait for ready failed before probe !": 6,
+   "connection lost: 'Connection closed.'": 3
+  },
+  "labels": {
+   "-": 2000
+  },
+  "anomaly_pct": 0.0,
+  "event_categories": {
+   "startup": 16,
+   "shutdown": 0,
+   "error/exception": 2,
+   "failure": 45,
+   "timeout": 0,
+   "retry": 5,
+   "auth_failure": 0,
+   "connection": 21
+  },
+  "kv_metrics": {
+   "ib_sm_sweep.c": {
+    "n": 186,
+    "min": 1455.0,
+    "mean": 1589.3333333333333,
+    "p95": 1831.0,
+    "max": 1831.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1min",
+  "nonempty_bins": 15,
+  "max_bin": {
+   "time": "2005-11-09 20:10:00",
+   "count": 386
+  },
+  "spikes_z3": [
+   {
+    "time": "2005-11-09 20:10:00",
+    "count": 386
+   }
+  ],
+  "max_error_bin": {
+   "time": "2005-11-09 20:10:00",
+   "count": 47
+  }
+ },
+ "Windows": {
+  "category": "OS",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Level",
+   "Component",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "2016-09-28 04:30:30, Info                  CBS    Loaded Servicing Stack v6.1.7601.23505 with Core: C:\\Windows\\winsxs\\amd64_microsoft-windows-servicingstack_31bf3856ad364e35_6.1.7601.23505_none_681aa442f6fed7f0\\cbscore.dll",
+   "2016-09-28 04:30:31, Info                  CSI    00000001@2016/9/27:20:30:31.455 WcpInitialize (wcp.dll version 0.0.0.6) called (stack @0x7fed806eb5d @0x7fef9fb9b6d @0x7fef9f8358f @0xff83e97c @0xff83d799 @0xff83db2f)",
+   "2016-09-28 04:30:31, Info                  CSI    00000002@2016/9/27:20:30:31.458 WcpInitialize (wcp.dll version 0.0.0.6) called (stack @0x7fed806eb5d @0x7fefa006ade @0x7fef9fd2984 @0x7fef9f83665 @0xff83e97c @0xff83d799)",
+   "2016-09-29 00:01:47, Info                  CBS    Warning: Unrecognized packageExtended attribute.",
+   "2016-09-29 02:03:48, Info                  CBS    Expecting attribute name [HRESULT = 0x800f080d - CBS_E_MANIFEST_INVALID_ITEM]",
+   "2016-09-29 02:04:23, Info                  CBS    Session: 30546354_3196675020 initialized by client WindowsUpdateAgent."
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2016-09-28 04:30:30",
+  "ts_max": "2016-09-29 02:04:40",
+  "span_hours": 21.569444444444443,
+  "non_monotonic_ts": 0,
+  "levels": {
+   "INFO": 2000
+  },
+  "native_levels": {
+   "Info": 2000
+  },
+  "n_components": 2,
+  "top_components": {
+   "CBS": 1973,
+   "CSI": 27
+  },
+  "n_hosts": 1,
+  "top_hosts": {
+   "": 2000
+  },
+  "n_templates_gt": 50,
+  "n_templates_file": 50,
+  "n_templates_masked": 945,
+  "top_templates": [
+   {
+    "EventId": "E36",
+    "template": "Session: <*>_<*> initialized by client WindowsUpdateAgent.",
+    "count": 608
+   },
+   {
+    "EventId": "E29",
+    "template": "Read out cached package applicability for package: <*>, ApplicableState: <*>, CurrentState:<*>",
+    "count": 558
+   },
+   {
+    "EventId": "E50",
+    "template": "Warning: Unrecognized packageExtended attribute.",
+    "count": 280
+   },
+   {
+    "EventId": "E20",
+    "template": "Failed to get next element [HRESULT = <*> - CBS_E_MANIFEST_INVALID_ITEM]",
+    "count": 224
+   },
+   {
+    "EventId": "E18",
+    "template": "Expecting attribute name [HRESULT = <*> - CBS_E_MANIFEST_INVALID_ITEM]",
+    "count": 224
+   },
+   {
+    "EventId": "E21",
+    "template": "Failed to internally open package. [HRESULT = <*> - CBS_E_INVALID_PACKAGE]",
+    "count": 18
+   },
+   {
+    "EventId": "E49",
+    "template": "Unloading offline registry hive: <*>",
+    "count": 8
+   },
+   {
+    "EventId": "E24",
+    "template": "Loading offline registry hive: <*>, into registry key '<*>' from path '<*>'.",
+    "count": 8
+   },
+   {
+    "EventId": "E13",
+    "template": "<*>@<*>/<*>/<*>:<*>:<*>:<*>.<*> WcpInitialize (wcp.dll version <*>) called (stack @<*>)",
+    "count": 6
+   },
+   {
+    "EventId": "E1",
+    "template": "<*> Created NT transaction (seq <*>) result <*>, handle @<*>",
+    "count": 3
+   }
+  ],
+  "error_count": 0,
+  "warn_count": 0,
+  "error_rate_pct": 0.0,
+  "errors_by_component": {},
+  "top_error_templates": {},
+  "event_categories": {
+   "startup": 8,
+   "shutdown": 3,
+   "error/exception": 0,
+   "failure": 250,
+   "timeout": 0,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 0
+  },
+  "kv_metrics": {
+   "ApplicableState": {
+    "n": 558,
+    "min": 0.0,
+    "mean": 101.27598566308244,
+    "p95": 112.0,
+    "max": 112.0
+   },
+   "CurrentState": {
+    "n": 558,
+    "min": 0.0,
+    "mean": 98.35125448028674,
+    "p95": 112.0,
+    "max": 112.0
+   }
+  },
+  "correlation_ids": {
+   "uuid": {
+    "unique_ids": 2,
+    "mean_events_per_id": 8.5,
+    "ids_spanning_multi_components": 0,
+    "ids_spanning_multi_hosts": 0
+   }
+  },
+  "bin": "1h",
+  "nonempty_bins": 3,
+  "max_bin": {
+   "time": "2016-09-28 04:00:00",
+   "count": 953
+  },
+  "spikes_z3": [
+   {
+    "time": "2016-09-28 04:00:00",
+    "count": 953
+   },
+   {
+    "time": "2016-09-29 02:00:00",
+    "count": 897
+   }
+  ]
+ },
+ "Zookeeper": {
+  "category": "Distributed",
+  "raw_lines": 2000,
+  "rows": 2000,
+  "columns": [
+   "LineId",
+   "Date",
+   "Time",
+   "Level",
+   "Node",
+   "Component",
+   "Id",
+   "Content",
+   "EventId",
+   "EventTemplate"
+  ],
+  "level_source": "native",
+  "raw_examples": [
+   "2015-07-29 17:41:44,747 - INFO  [QuorumPeer[myid=1]/0:0:0:0:0:0:0:0:2181:FastLeaderElection@774] - Notification time out: 3200",
+   "2015-07-29 19:04:12,394 - INFO  [/10.10.34.11:3888:QuorumCnxManager$Listener@493] - Received connection request /10.10.34.11:45307",
+   "2015-07-29 19:04:29,071 - WARN  [SendWorker:188978561024:QuorumCnxManager$SendWorker@688] - Send worker leaving thread",
+   "2015-07-29 19:30:04,154 - WARN  [RecvWorker:188978561024:QuorumCnxManager$RecvWorker@762] - Connection broken for id 188978561024, my id = 2, error = ",
+   "2015-07-29 21:34:47,357 - INFO  [NIOServerCxn.Factory:0.0.0.0/0.0.0.0:2181:ZooKeeperServer@839] - Client attempting to establish new session at /10.10.34.12:54610",
+   "2015-07-29 19:29:38,164 - WARN  [RecvWorker:188978561024:QuorumCnxManager$RecvWorker@765] - Interrupting SendWorker"
+  ],
+  "ts_parsed_pct": 100.0,
+  "ts_min": "2015-07-29 17:41:44.747000",
+  "ts_max": "2015-08-25 11:26:28.145000",
+  "span_hours": 641.7453883333334,
+  "non_monotonic_ts": 2,
+  "levels": {
+   "WARN": 1318,
+   "INFO": 669,
+   "ERROR": 13
+  },
+  "native_levels": {
+   "WARN": 1318,
+   "INFO": 669,
+   "ERROR": 13
+  },
+  "n_components": 70,
+  "top_components": {
+   "188978561024:QuorumCnxManager$SendWorker": 574,
+   "188978561024:QuorumCnxManager$RecvWorker": 554,
+   "3888:QuorumCnxManager$Listener": 299,
+   "0.0.0.0/0.0.0.0:2181:NIOServerCnxn": 88,
+   "0.0.0.0/0.0.0.0:2181:ZooKeeperServer": 83,
+   "0:0:0:0:0:0:0:2181:QuorumCnxManager": 80,
+   "0.0.0.0/0.0.0.0:2181:NIOServerCnxnFactory": 48,
+   "ZooKeeperServer": 40
+  },
+  "n_hosts": 22,
+  "top_hosts": {
+   "SendWorker": 576,
+   "RecvWorker": 557,
+   "NIOServerCxn.Factory": 222,
+   "QuorumPeer[myid=1]/0": 130,
+   "/10.10.34.13": 106
+  },
+  "n_templates_gt": 50,
+  "n_templates_file": 50,
+  "n_templates_masked": 59,
+  "top_templates": [
+   {
+    "EventId": "E24",
+    "template": "Interrupted while waiting for message on queue",
+    "count": 314
+   },
+   {
+    "EventId": "E40",
+    "template": "Received connection request /<*>:<*>",
+    "count": 299
+   },
+   {
+    "EventId": "E11",
+    "template": "Connection broken for id <*>, my id = <*>, error =",
+    "count": 291
+   },
+   {
+    "EventId": "E25",
+    "template": "Interrupting SendWorker",
+    "count": 266
+   },
+   {
+    "EventId": "E42",
+    "template": "Send worker leaving thread",
+    "count": 262
+   },
+   {
+    "EventId": "E5",
+    "template": "Cannot open channel to <*> at election address /<*>:<*>",
+    "count": 86
+   },
+   {
+    "EventId": "E13",
+    "template": "Established session <*> with negotiated timeout <*> for client /<*>:<*>",
+    "count": 50
+   },
+   {
+    "EventId": "E2",
+    "template": "Accepted socket connection from /<*>:<*>",
+    "count": 48
+   },
+   {
+    "EventId": "E38",
+    "template": "Processed session termination for sessionid: <*>",
+    "count": 47
+   },
+   {
+    "EventId": "E10",
+    "template": "Closed socket connection for client /<*>:<*> which had sessionid <*>",
+    "count": 44
+   }
+  ],
+  "error_count": 13,
+  "warn_count": 1318,
+  "error_rate_pct": 0.65,
+  "errors_by_component": {
+   "1:NIOServerCnxn": 1,
+   "52225:LearnerHandler": 1,
+   "52241:LearnerHandler": 1,
+   "52265:LearnerHandler": 1,
+   "52273:LearnerHandler": 1,
+   "52419:LearnerHandler": 1,
+   "57354:LearnerHandler": 1,
+   "57438:LearnerHandler": 1
+  },
+  "top_error_templates": {
+   "Unexpected exception causing shutdown while sock still open": 12,
+   "Unexpected Exception:": 1
+  },
+  "event_categories": {
+   "startup": 2,
+   "shutdown": 13,
+   "error/exception": 345,
+   "failure": 0,
+   "timeout": 90,
+   "retry": 0,
+   "auth_failure": 0,
+   "connection": 726
+  },
+  "kv_metrics": {
+   "id": {
+    "n": 292,
+    "min": 1.0,
+    "mean": 2.0136986301369864,
+    "p95": 3.0,
+    "max": 3.0
+   },
+   "out": {
+    "n": 37,
+    "min": 3200.0,
+    "mean": 58464.86486486487,
+    "p95": 60000.0,
+    "max": 60000.0
+   }
+  },
+  "correlation_ids": {},
+  "bin": "1D",
+  "nonempty_bins": 10,
+  "max_bin": {
+   "time": "2015-07-29 00:00:00",
+   "count": 1523
+  },
+  "spikes_z3": [
+   {
+    "time": "2015-07-29 00:00:00",
+    "count": 1523
+   }
+  ],
+  "max_error_bin": {
+   "time": "2015-07-29 00:00:00",
+   "count": 13
+  }
+ }
+}

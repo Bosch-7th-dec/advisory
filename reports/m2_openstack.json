@@ -1,0 +1,3896 @@
+{
+ "source": "openstack",
+ "schema": [
+  "line_id",
+  "timestamp",
+  "source",
+  "component",
+  "level",
+  "event_template_id",
+  "entity_id",
+  "raw_line"
+ ],
+ "config": {
+  "window": 40,
+  "step": 10,
+  "rank_window": 60,
+  "threshold": 0.8666666666666665,
+  "val": null
+ },
+ "tried_on_validation": [
+  {
+   "window": 40,
+   "step": 10,
+   "rank_window": 60,
+   "threshold": 0.8666666666666665,
+   "val": null
+  }
+ ],
+ "latency": {
+  "test_lines": 600,
+  "test_windows": 57,
+  "features_s": 0.03060280001955107,
+  "detection_s": 3.805849100172054,
+  "explain_s": 1.204976099950727,
+  "explained_test_windows": 6,
+  "total_s": 5.041428000142332,
+  "ms_per_line": 8.40238000023722,
+  "per_window_mean_s": 0.08844610526565495,
+  "per_window_worst_s": 0.5751839912304524
+ },
+ "xai_coverage": 1.0,
+ "flagged_windows": 8,
+ "held_out_windows": 94,
+ "early_warning": {
+  "summary": {
+   "event_definition": "WARNING line or request slower than the train p99 latency (UNLABELLED proxy)",
+   "onsets_total": 22,
+   "onsets_held_out": 11,
+   "pre_flagged": 0,
+   "chance_pre_flag_rate": 0.0,
+   "median_lead_lines": null,
+   "median_lead_seconds": null
+  },
+  "onsets": [
+   {
+    "onset_line_id": 57,
+    "onset_ts": "2017-05-16 00:00:20.345000",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 147,
+    "onset_ts": "2017-05-16 00:01:01.698000",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 238,
+    "onset_ts": "2017-05-16 00:01:45.116000",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 327,
+    "onset_ts": "2017-05-16 00:02:25.118000",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 425,
+    "onset_ts": "2017-05-16 00:03:10.318000",
+    "split": "train",
+    "quiet_windows_before": 0
+   },
+   {
+    "onset_line_id": 511,
+    "onset_ts": "2017-05-16 00:03:50.300000",
+    "split": "train",
+    "quiet_windows_before": 4
+   },
+   {
+    "onset_line_id": 601,
+    "onset_ts": "2017-05-16 00:04:30.114000",
+    "split": "train",
+    "quiet_windows_before": 7
+   },
+   {
+    "onset_line_id": 694,
+    "onset_ts": "2017-05-16 00:05:10.337000",
+    "split": "train",
+    "quiet_windows_before": 6
+   },
+   {
+    "onset_line_id": 783,
+    "onset_ts": "2017-05-16 00:05:50.114000",
+    "split": "train",
+    "quiet_windows_before": 5
+   },
+   {
+    "onset_line_id": 880,
+    "onset_ts": "2017-05-16 00:06:35.367000",
+    "split": "train",
+    "quiet_windows_before": 6
+   },
+   {
+    "onset_line_id": 982,
+    "onset_ts": "2017-05-16 00:07:15.581000",
+    "split": "train",
+    "quiet_windows_before": 7
+   },
+   {
+    "onset_line_id": 1069,
+    "onset_ts": "2017-05-16 00:07:55.337000",
+    "split": "val",
+    "quiet_windows_before": 5,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1159,
+    "onset_ts": "2017-05-16 00:08:40.276000",
+    "split": "val",
+    "quiet_windows_before": 6,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1259,
+    "onset_ts": "2017-05-16 00:09:20.112000",
+    "split": "val",
+    "quiet_windows_before": 5,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1297,
+    "onset_ts": "2017-05-16 00:09:41.850000",
+    "split": "val",
+    "quiet_windows_before": 5,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1355,
+    "onset_ts": "2017-05-16 00:10:00.349000",
+    "split": "val",
+    "quiet_windows_before": 2,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1441,
+    "onset_ts": "2017-05-16 00:10:40.350000",
+    "split": "test",
+    "quiet_windows_before": 4,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1535,
+    "onset_ts": "2017-05-16 00:11:25.147000",
+    "split": "test",
+    "quiet_windows_before": 6,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1634,
+    "onset_ts": "2017-05-16 00:12:05.112000",
+    "split": "test",
+    "quiet_windows_before": 6,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1726,
+    "onset_ts": "2017-05-16 00:12:45.352000",
+    "split": "test",
+    "quiet_windows_before": 5,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1816,
+    "onset_ts": "2017-05-16 00:13:25.620000",
+    "split": "test",
+    "quiet_windows_before": 6,
+    "pre_flagged": false
+   },
+   {
+    "onset_line_id": 1910,
+    "onset_ts": "2017-05-16 00:14:10.137000",
+    "split": "test",
+    "quiet_windows_before": 5,
+    "pre_flagged": false
+   }
+  ],
+  "indicators": [
+   {
+    "feature": "a__event_rate_log",
+    "onsets_preceded": 10,
+    "of": 20,
+    "median_lead_lines": 29.5,
+    "share_of_all_windows_elevated": 0.04093567251461988
+   },
+   {
+    "feature": "b__unique_entities",
+    "onsets_preceded": 6,
+    "of": 20,
+    "median_lead_lines": 40.0,
+    "share_of_all_windows_elevated": 0.029239766081871343
+   },
+   {
+    "feature": "b__requests",
+    "onsets_preceded": 2,
+    "of": 20,
+    "median_lead_lines": 40.0,
+    "share_of_all_windows_elevated": 0.011695906432748537
+   }
+  ],
+  "precursors": [
+   {
+    "event_id": "E24",
+    "template": "<*> \"DELETE <*>\" status: <*> len: <*> time: <*>.<*>",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.3395721925133692,
+    "median_lead_lines": 14.0,
+    "example": "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:00:17.504 25746 INFO nova.osapi_compute.wsgi.server [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/b9000564-fe1a-409b-b8cc-1e88b294cd1d HTTP/1.1\" status: 204 len: 203 time: 0.2534380"
+   },
+   {
+    "event_id": "E11",
+    "template": "[instance: <*>] Terminating instance",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.3395721925133692,
+    "median_lead_lines": 12.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:17.541 2931 INFO nova.compute.manager [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Terminating instance"
+   },
+   {
+    "event_id": "E8",
+    "template": "[instance: <*>] Instance destroyed successfully.",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.3168578993821716,
+    "median_lead_lines": 10.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:17.754 2931 INFO nova.virt.libvirt.driver [-] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Instance destroyed successfully."
+   },
+   {
+    "event_id": "E4",
+    "template": "[instance: <*>] Deleting instance files <*>",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.240717029449424,
+    "median_lead_lines": 8.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:18.450 2931 INFO nova.virt.libvirt.driver [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Deleting instance files /var/lib/nova/instances/b9000564-fe1a-409b-b8cc-1e88b294cd1d_del"
+   },
+   {
+    "event_id": "E5",
+    "template": "[instance: <*>] Deletion of <*> complete",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.240717029449424,
+    "median_lead_lines": 7.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:18.451 2931 INFO nova.virt.libvirt.driver [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Deletion of /var/lib/nova/instances/b9000564-fe1a-409b-b8cc-1e88b294cd1d_del complete"
+   },
+   {
+    "event_id": "E14",
+    "template": "[instance: <*>] Took <*>.<*> seconds to destroy the instance on the hypervisor.",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.2198731501057085,
+    "median_lead_lines": 6.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:18.571 2931 INFO nova.compute.manager [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Took 1.03 seconds to destroy the instance on the hypervisor."
+   },
+   {
+    "event_id": "E13",
+    "template": "[instance: <*>] Took <*>.<*> seconds to deallocate network for instance.",
+    "onsets_preceded": 21,
+    "of": 22,
+    "lift_vs_random_stretch": 2.2198731501057085,
+    "median_lead_lines": 4.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:19.050 2931 INFO nova.compute.manager [req-c53a921a-16c7-422e-8c9d-c922a720d047 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Took 0.48 seconds to deallocate network for instance."
+   },
+   {
+    "event_id": "E12",
+    "template": "[instance: <*>] Took <*>.<*> seconds to build instance.",
+    "onsets_preceded": 20,
+    "of": 22,
+    "lift_vs_random_stretch": 2.0661157024793386,
+    "median_lead_lines": 27.0,
+    "example": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:00:10.470 2931 INFO nova.compute.manager [req-8e64797b-fb99-4c8a-87e5-9a8de673412f 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: b9000564-fe1a-409b-b8cc-1e88b294cd1d] Took 19.84 seconds to build instance."
+   }
+  ]
+ },
+ "anomalies": [
+  {
+   "id": "OPENSTACK-001",
+   "source": "openstack",
+   "split": "val",
+   "severity": "high",
+   "score": 0.9333333333333333,
+   "threshold": 0.8666666666666665,
+   "line_id_range": [
+    1221,
+    1300
+   ],
+   "ts_start": "2017-05-16 00:09:09.572000",
+   "ts_end": "2017-05-16 00:09:43.355000",
+   "n_windows": 2,
+   "top_features": [
+    {
+     "name": "a__new_template_rate",
+     "meaning": "share of lines with a never-seen template",
+     "value": 0.025,
+     "baseline_mean": 0.0016666666666666668,
+     "baseline_std": 0.05,
+     "z": 0.4666666666666667,
+     "shap": 0.3495029359447835
+    },
+    {
+     "name": "a__rare_template_rate",
+     "meaning": "share of lines with a rare template",
+     "value": 0.025,
+     "baseline_mean": 0.0058333333333333345,
+     "baseline_std": 0.05,
+     "z": 0.3833333333333333,
+     "shap": 0.21949360195202197
+    },
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.05,
+     "baseline_mean": 0.0125,
+     "baseline_std": 0.05,
+     "z": 0.7500000000000001,
+     "shap": 0.14386320576333436
+    },
+    {
+     "name": "b__latency_p95",
+     "meaning": "p95 API latency (s)",
+     "value": 0.4461639,
+     "baseline_mean": 0.35134077816666665,
+     "baseline_std": 0.05093175127327785,
+     "z": 1.8617683363085888,
+     "shap": 0.08510893549205945
+    },
+    {
+     "name": "tpl__E19",
+     "meaning": "count of template E19 '[instance: <*>] vcpu limit not specified, defaulting to unlimited'",
+     "value": 1.0,
+     "baseline_mean": 0.4,
+     "baseline_std": 0.5,
+     "z": 1.2,
+     "shap": 0.08126415123730722
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "b__latency_p95",
+     "meaning": "p95 API latency (s)",
+     "value": 0.4461639,
+     "baseline_mean": 0.35134077816666665,
+     "baseline_std": 0.05093175127327785,
+     "z": 1.8617683363085888,
+     "share_of_total_abs_z": 0.04693049550833239
+    },
+    {
+     "name": "a__event_rate_log",
+     "meaning": "event rate (log of events per second)",
+     "value": 1.0010348598995384,
+     "baseline_mean": 1.2261642100302408,
+     "baseline_std": 0.17666836489915533,
+     "z": -1.2743048267821417,
+     "share_of_total_abs_z": 0.032122018504257714
+    },
+    {
+     "name": "tpl__E17",
+     "meaning": "count of template E17 '[instance: <*>] Total memory: <*> MB, used: <*>.<*> MB'",
+     "value": 1.0,
+     "baseline_mean": 0.38333333333333336,
+     "baseline_std": 0.5,
+     "z": 1.2333333333333334,
+     "share_of_total_abs_z": 0.031089230239590253
+    },
+    {
+     "name": "tpl__E1",
+     "meaning": "count of template E1 '[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*\u2026'",
+     "value": 1.0,
+     "baseline_mean": 0.38333333333333336,
+     "baseline_std": 0.5,
+     "z": 1.2333333333333334,
+     "share_of_total_abs_z": 0.031089230239590253
+    },
+    {
+     "name": "tpl__E10",
+     "meaning": "count of template E10 '[instance: <*>] memory limit: <*>.<*> MB, free: <*>.<*> MB'",
+     "value": 1.0,
+     "baseline_mean": 0.4,
+     "baseline_std": 0.5,
+     "z": 1.2,
+     "share_of_total_abs_z": 0.03024898077365538
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.8166666666666667,
+    "a__event_rate_log": -0.5429799700290148
+   },
+   "evidence": [
+    {
+     "event_id": "E43",
+     "template": "While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.",
+     "count_in_window": 1,
+     "level": "WARN",
+     "status": "never seen before this window",
+     "examples": [
+      {
+       "line_id": 1297,
+       "timestamp": "2017-05-16 00:09:41.850000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:41.850 2931 WARNING nova.compute.manager [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] While synchronizing instance power states, found 1 instances in the database and 0 instances on the hypervisor."
+      }
+     ]
+    },
+    {
+     "event_id": "E42",
+     "template": "Unknown base file: <*>",
+     "count_in_window": 1,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1262,
+       "timestamp": "2017-05-16 00:09:25.180000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:25.180 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E29",
+     "template": "Base or swap file too young to remove: <*>",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1261,
+       "timestamp": "2017-05-16 00:09:20.114000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:20.114 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "bf8c824d-f099-4433-a41e-e3da7578262e",
+    "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+    "req-a07ac654-8e81-416d-bfbb-189116b07969",
+    "req-237bbb72-4dca-4476-879c-60be2ce9a95a",
+    "req-d95fcabf-b278-4a61-986a-1f17a76796c2"
+   ],
+   "summary": "HIGH: lines 1261-1300 (2017-05-16 00:09:20.114000 to 2017-05-16 00:09:43.355000) scored 0.93 (threshold 0.87; forest rank 0.95, spike rank 0.92). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of lines with a never-seen template = 0.025 (usual 0.00167, z=+0.5); share of lines with a rare template = 0.025 (usual 0.00583, z=+0.4); share of WARNING lines = 0.05 (usual 0.0125, z=+0.8). No rate spike. Key evidence: E43 'While synchronizing instance power states, found <*> instances in the database and <*> instances on ' x1 (never seen before this window).",
+   "windows": [
+    {
+     "window": 119,
+     "split": "val",
+     "score": 0.8999999999999999,
+     "forest_z": 1.5712018407661998,
+     "forest_rank": 0.95,
+     "spike_z": 0.6989102733363768,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1221,
+      1260
+     ],
+     "position_range": [
+      1220,
+      1260
+     ],
+     "ts_start": "2017-05-16 00:09:09.572000",
+     "ts_end": "2017-05-16 00:09:20.113000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "70c1714b-c11b-4c88-b300-239afe1f5ff8",
+      "req-ea4d9b17-3021-441c-a951-975ae6253a8b",
+      "req-619e0308-cfbb-4b47-b280-8dfa8b9a257f",
+      "req-ca350bb1-e8ca-4c16-8049-9ac51c2dd13e"
+     ],
+     "top_features": [
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 1.5675124811051342,
+       "baseline_mean": 1.2201615768212604,
+       "baseline_std": 0.16775989052305182,
+       "z": 2.070524147344651,
+       "shap": 0.1694291442513943
+      },
+      {
+       "name": "b__latency_mean",
+       "meaning": "mean API latency (s)",
+       "value": 0.1253107619047619,
+       "baseline_mean": 0.2337342037662587,
+       "baseline_std": 0.043922774033450525,
+       "z": -2.4685016884162216,
+       "shap": 0.12387254789835345
+      },
+      {
+       "name": "b__latency_p95",
+       "meaning": "p95 API latency (s)",
+       "value": 0.267813,
+       "baseline_mean": 0.3534041102499999,
+       "baseline_std": 0.0507189609116341,
+       "z": -1.687556462347924,
+       "shap": 0.11000015027755441
+      },
+      {
+       "name": "b__vm_build_seconds_max",
+       "meaning": "slowest VM build/spawn (s)",
+       "value": 0.0,
+       "baseline_mean": 10.9045,
+       "baseline_std": 10.209771859187976,
+       "z": -1.0680454128058527,
+       "shap": 0.07576198773433257
+      },
+      {
+       "name": "tpl__E12",
+       "meaning": "count of template E12 '[instance: <*>] Took <*>.<*> seconds to build instance.'",
+       "value": 0.0,
+       "baseline_mean": 0.4666666666666667,
+       "baseline_std": 0.5,
+       "z": -0.9333333333333333,
+       "shap": 0.07363579806091533
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__latency_mean",
+       "meaning": "mean API latency (s)",
+       "value": 0.1253107619047619,
+       "baseline_mean": 0.2337342037662587,
+       "baseline_std": 0.043922774033450525,
+       "z": -2.4685016884162216,
+       "share_of_total_abs_z": 0.06385706276272966
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 1.5675124811051342,
+       "baseline_mean": 1.2201615768212604,
+       "baseline_std": 0.16775989052305182,
+       "z": 2.070524147344651,
+       "share_of_total_abs_z": 0.05356187968158322
+      },
+      {
+       "name": "b__latency_p95",
+       "meaning": "p95 API latency (s)",
+       "value": 0.267813,
+       "baseline_mean": 0.3534041102499999,
+       "baseline_std": 0.0507189609116341,
+       "z": -1.687556462347924,
+       "share_of_total_abs_z": 0.04365498287381818
+      },
+      {
+       "name": "b__unique_entities",
+       "meaning": "distinct instances/requests per line",
+       "value": 0.35,
+       "baseline_mean": 0.5220833333333333,
+       "baseline_std": 0.10409247357785074,
+       "z": -1.6531774816997913,
+       "share_of_total_abs_z": 0.04276564148293787
+      },
+      {
+       "name": "b__latency_max",
+       "meaning": "max API latency (s)",
+       "value": 0.3158371,
+       "baseline_mean": 0.4543529716666667,
+       "baseline_std": 0.09564993245909116,
+       "z": -1.4481544116710072,
+       "share_of_total_abs_z": 0.037461950133617604
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.3,
+      "a__event_rate_log": 0.6989102733363768
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 1,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1259,
+         "timestamp": "2017-05-16 00:09:20.112000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:20.112 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E28",
+       "template": "Auditing locally available compute resources for node <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1255,
+         "timestamp": "2017-05-16 00:09:19.471000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:19.471 2931 INFO nova.compute.resource_tracker [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us"
+        }
+       ]
+      },
+      {
+       "event_id": "E41",
+       "template": "Total usable vcpus: <*>, total allocated vcpus: <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1256,
+         "timestamp": "2017-05-16 00:09:19.788000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:19.788 2931 INFO nova.compute.resource_tracker [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Total usable vcpus: 16, total allocated vcpus: 0"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1221-1260 (2017-05-16 00:09:09.572000 to 2017-05-16 00:09:20.113000) scored 0.90 (threshold 0.87; forest rank 0.95, spike rank 0.85). 0 ERROR/FATAL and 1 WARNING lines. Top forest drivers: event rate (log of events per second) = 1.57 (usual 1.22, z=+2.1); mean API latency (s) = 0.125 (usual 0.234, z=-2.5); p95 API latency (s) = 0.268 (usual 0.353, z=-1.7). No rate spike. Key evidence: E42 'Unknown base file: <*>' x1 (also in baseline)."
+    },
+    {
+     "window": 123,
+     "split": "val",
+     "score": 0.9333333333333333,
+     "forest_z": 1.7355566572809102,
+     "forest_rank": 0.95,
+     "spike_z": 0.8166666666666667,
+     "spike_rank": 0.9166666666666666,
+     "severity": "high",
+     "line_id_range": [
+      1261,
+      1300
+     ],
+     "position_range": [
+      1260,
+      1300
+     ],
+     "ts_start": "2017-05-16 00:09:20.114000",
+     "ts_end": "2017-05-16 00:09:43.355000",
+     "entities": [
+      "bf8c824d-f099-4433-a41e-e3da7578262e",
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "req-a07ac654-8e81-416d-bfbb-189116b07969",
+      "req-237bbb72-4dca-4476-879c-60be2ce9a95a",
+      "req-d95fcabf-b278-4a61-986a-1f17a76796c2"
+     ],
+     "top_features": [
+      {
+       "name": "a__new_template_rate",
+       "meaning": "share of lines with a never-seen template",
+       "value": 0.025,
+       "baseline_mean": 0.0016666666666666668,
+       "baseline_std": 0.05,
+       "z": 0.4666666666666667,
+       "shap": 0.3495029359447835
+      },
+      {
+       "name": "a__rare_template_rate",
+       "meaning": "share of lines with a rare template",
+       "value": 0.025,
+       "baseline_mean": 0.0058333333333333345,
+       "baseline_std": 0.05,
+       "z": 0.3833333333333333,
+       "shap": 0.21949360195202197
+      },
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.0125,
+       "baseline_std": 0.05,
+       "z": 0.7500000000000001,
+       "shap": 0.14386320576333436
+      },
+      {
+       "name": "b__latency_p95",
+       "meaning": "p95 API latency (s)",
+       "value": 0.4461639,
+       "baseline_mean": 0.35134077816666665,
+       "baseline_std": 0.05093175127327785,
+       "z": 1.8617683363085888,
+       "shap": 0.08510893549205945
+      },
+      {
+       "name": "tpl__E19",
+       "meaning": "count of template E19 '[instance: <*>] vcpu limit not specified, defaulting to unlimited'",
+       "value": 1.0,
+       "baseline_mean": 0.4,
+       "baseline_std": 0.5,
+       "z": 1.2,
+       "shap": 0.08126415123730722
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__latency_p95",
+       "meaning": "p95 API latency (s)",
+       "value": 0.4461639,
+       "baseline_mean": 0.35134077816666665,
+       "baseline_std": 0.05093175127327785,
+       "z": 1.8617683363085888,
+       "share_of_total_abs_z": 0.04693049550833239
+      },
+      {
+       "name": "a__event_rate_log",
+       "meaning": "event rate (log of events per second)",
+       "value": 1.0010348598995384,
+       "baseline_mean": 1.2261642100302408,
+       "baseline_std": 0.17666836489915533,
+       "z": -1.2743048267821417,
+       "share_of_total_abs_z": 0.032122018504257714
+      },
+      {
+       "name": "tpl__E17",
+       "meaning": "count of template E17 '[instance: <*>] Total memory: <*> MB, used: <*>.<*> MB'",
+       "value": 1.0,
+       "baseline_mean": 0.38333333333333336,
+       "baseline_std": 0.5,
+       "z": 1.2333333333333334,
+       "share_of_total_abs_z": 0.031089230239590253
+      },
+      {
+       "name": "tpl__E1",
+       "meaning": "count of template E1 '[instance: <*>] Attempting claim: memory <*> MB, disk <*> GB, vcpus <*\u2026'",
+       "value": 1.0,
+       "baseline_mean": 0.38333333333333336,
+       "baseline_std": 0.5,
+       "z": 1.2333333333333334,
+       "share_of_total_abs_z": 0.031089230239590253
+      },
+      {
+       "name": "tpl__E10",
+       "meaning": "count of template E10 '[instance: <*>] memory limit: <*>.<*> MB, free: <*>.<*> MB'",
+       "value": 1.0,
+       "baseline_mean": 0.4,
+       "baseline_std": 0.5,
+       "z": 1.2,
+       "share_of_total_abs_z": 0.03024898077365538
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.8166666666666667,
+      "a__event_rate_log": -0.5429799700290148
+     },
+     "evidence": [
+      {
+       "event_id": "E43",
+       "template": "While synchronizing instance power states, found <*> instances in the database and <*> instances on the hypervisor.",
+       "count_in_window": 1,
+       "level": "WARN",
+       "status": "never seen before this window",
+       "examples": [
+        {
+         "line_id": 1297,
+         "timestamp": "2017-05-16 00:09:41.850000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:41.850 2931 WARNING nova.compute.manager [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] While synchronizing instance power states, found 1 instances in the database and 0 instances on the hypervisor."
+        }
+       ]
+      },
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 1,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1262,
+         "timestamp": "2017-05-16 00:09:25.180000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:25.180 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E29",
+       "template": "Base or swap file too young to remove: <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1261,
+         "timestamp": "2017-05-16 00:09:20.114000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:09:20.114 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      }
+     ],
+     "summary": "HIGH: lines 1261-1300 (2017-05-16 00:09:20.114000 to 2017-05-16 00:09:43.355000) scored 0.93 (threshold 0.87; forest rank 0.95, spike rank 0.92). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of lines with a never-seen template = 0.025 (usual 0.00167, z=+0.5); share of lines with a rare template = 0.025 (usual 0.00583, z=+0.4); share of WARNING lines = 0.05 (usual 0.0125, z=+0.8). No rate spike. Key evidence: E43 'While synchronizing instance power states, found <*> instances in the database and <*> instances on ' x1 (never seen before this window)."
+    }
+   ]
+  },
+  {
+   "id": "OPENSTACK-002",
+   "source": "openstack",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.9083333333333333,
+   "threshold": 0.8666666666666665,
+   "line_id_range": [
+    1501,
+    1560
+   ],
+   "ts_start": "2017-05-16 00:11:12.171000",
+   "ts_end": "2017-05-16 00:11:38.016000",
+   "n_windows": 3,
+   "top_features": [
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.05,
+     "baseline_mean": 0.014583333333333335,
+     "baseline_std": 0.05,
+     "z": 0.7083333333333333,
+     "shap": 0.29790315398648
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5333333333333333,
+     "baseline_std": 0.6446359868604572,
+     "z": 2.2751858359780845,
+     "shap": 0.17228359974037732
+    },
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5333333333333333,
+     "baseline_std": 0.6446359868604572,
+     "z": 2.2751858359780845,
+     "shap": 0.16592118267933811
+    },
+    {
+     "name": "b__unique_entities",
+     "meaning": "distinct instances/requests per line",
+     "value": 0.35,
+     "baseline_mean": 0.5179166666666667,
+     "baseline_std": 0.10528648087744008,
+     "z": -1.594854963973314,
+     "shap": 0.13181419874073158
+    },
+    {
+     "name": "a__template_entropy",
+     "meaning": "template mix entropy (bits)",
+     "value": 3.996439344671016,
+     "baseline_mean": 3.111927820298635,
+     "baseline_std": 0.5464837600681891,
+     "z": 1.6185504291326305,
+     "shap": 0.10750671794034923
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5333333333333333,
+     "baseline_std": 0.6446359868604572,
+     "z": 2.2751858359780845,
+     "share_of_total_abs_z": 0.050147630399845766
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5333333333333333,
+     "baseline_std": 0.6446359868604572,
+     "z": 2.2751858359780845,
+     "share_of_total_abs_z": 0.050147630399845766
+    },
+    {
+     "name": "b__requests",
+     "meaning": "API requests in window",
+     "value": 14.0,
+     "baseline_mean": 20.7,
+     "baseline_std": 3.1796226191169294,
+     "z": -2.10716830347017,
+     "share_of_total_abs_z": 0.04644433681052064
+    },
+    {
+     "name": "b__http_4xx_5xx_rate",
+     "meaning": "share of HTTP 4xx/5xx responses",
+     "value": 0.14285714285714285,
+     "baseline_mean": 0.04723399143249841,
+     "baseline_std": 0.05,
+     "z": 1.912463028492889,
+     "share_of_total_abs_z": 0.04215281564681598
+    },
+    {
+     "name": "tpl__E25",
+     "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+     "value": 12.0,
+     "baseline_mean": 18.883333333333333,
+     "baseline_std": 3.8733777966466887,
+     "z": -1.777088033935771,
+     "share_of_total_abs_z": 0.03916899995797004
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.6333333333333333,
+    "a__event_rate_log": -0.08492510666457598
+   },
+   "evidence": [
+    {
+     "event_id": "E42",
+     "template": "Unknown base file: <*>",
+     "count_in_window": 2,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1535,
+       "timestamp": "2017-05-16 00:11:25.147000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.147 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1538,
+       "timestamp": "2017-05-16 00:11:30.178000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.178 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E36",
+     "template": "Removable base files: <*>",
+     "count_in_window": 2,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1536,
+       "timestamp": "2017-05-16 00:11:25.148000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.148 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1539,
+       "timestamp": "2017-05-16 00:11:30.179000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.179 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E15",
+     "template": "[instance: <*>] Took <*>.<*> seconds to spawn the instance on the hypervisor.",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1501,
+       "timestamp": "2017-05-16 00:11:12.171000",
+       "entity_id": "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:12.171 2931 INFO nova.compute.manager [req-4b4dd551-26d8-48e2-bd52-91793d2157bc 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: a015cf14-84bb-4156-a48d-7c4824ac7a9d] Took 20.25 seconds to spawn the instance on the hypervisor."
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+    "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+    "req-033d97b9-69e4-4acd-9029-f0d7b9370645",
+    "req-a3fe9ed3-7c8e-418d-8cd6-c4a2f013e31d",
+    "req-65523c61-535f-4cb1-8c34-2dfe526b6ea2"
+   ],
+   "summary": "MEDIUM: lines 1501-1540 (2017-05-16 00:11:12.171000 to 2017-05-16 00:11:30.181000) scored 0.91 (threshold 0.87; forest rank 0.97, spike rank 0.85). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0146, z=+0.7); count of template E36 'Removable base files: <*>' = 2 (usual 0.533, z=+2.3); count of template E42 'Unknown base file: <*>' = 2 (usual 0.533, z=+2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline).",
+   "windows": [
+    {
+     "window": 144,
+     "split": "test",
+     "score": 0.9083333333333333,
+     "forest_z": 2.2690010354973684,
+     "forest_rank": 0.9666666666666667,
+     "spike_z": 0.6333333333333333,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1501,
+      1540
+     ],
+     "position_range": [
+      1500,
+      1540
+     ],
+     "ts_start": "2017-05-16 00:11:12.171000",
+     "ts_end": "2017-05-16 00:11:30.181000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+      "req-033d97b9-69e4-4acd-9029-f0d7b9370645",
+      "req-a3fe9ed3-7c8e-418d-8cd6-c4a2f013e31d",
+      "req-65523c61-535f-4cb1-8c34-2dfe526b6ea2"
+     ],
+     "top_features": [
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.014583333333333335,
+       "baseline_std": 0.05,
+       "z": 0.7083333333333333,
+       "shap": 0.29790315398648
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.17228359974037732
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.16592118267933811
+      },
+      {
+       "name": "b__unique_entities",
+       "meaning": "distinct instances/requests per line",
+       "value": 0.35,
+       "baseline_mean": 0.5179166666666667,
+       "baseline_std": 0.10528648087744008,
+       "z": -1.594854963973314,
+       "shap": 0.13181419874073158
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 3.996439344671016,
+       "baseline_mean": 3.111927820298635,
+       "baseline_std": 0.5464837600681891,
+       "z": 1.6185504291326305,
+       "shap": 0.10750671794034923
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "share_of_total_abs_z": 0.050147630399845766
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "share_of_total_abs_z": 0.050147630399845766
+      },
+      {
+       "name": "b__requests",
+       "meaning": "API requests in window",
+       "value": 14.0,
+       "baseline_mean": 20.7,
+       "baseline_std": 3.1796226191169294,
+       "z": -2.10716830347017,
+       "share_of_total_abs_z": 0.04644433681052064
+      },
+      {
+       "name": "b__http_4xx_5xx_rate",
+       "meaning": "share of HTTP 4xx/5xx responses",
+       "value": 0.14285714285714285,
+       "baseline_mean": 0.04723399143249841,
+       "baseline_std": 0.05,
+       "z": 1.912463028492889,
+       "share_of_total_abs_z": 0.04215281564681598
+      },
+      {
+       "name": "tpl__E25",
+       "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+       "value": 12.0,
+       "baseline_mean": 18.883333333333333,
+       "baseline_std": 3.8733777966466887,
+       "z": -1.777088033935771,
+       "share_of_total_abs_z": 0.03916899995797004
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.6333333333333333,
+      "a__event_rate_log": -0.08492510666457598
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1535,
+         "timestamp": "2017-05-16 00:11:25.147000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.147 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1538,
+         "timestamp": "2017-05-16 00:11:30.178000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.178 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E36",
+       "template": "Removable base files: <*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1536,
+         "timestamp": "2017-05-16 00:11:25.148000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.148 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1539,
+         "timestamp": "2017-05-16 00:11:30.179000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.179 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E15",
+       "template": "[instance: <*>] Took <*>.<*> seconds to spawn the instance on the hypervisor.",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1501,
+         "timestamp": "2017-05-16 00:11:12.171000",
+         "entity_id": "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:12.171 2931 INFO nova.compute.manager [req-4b4dd551-26d8-48e2-bd52-91793d2157bc 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: a015cf14-84bb-4156-a48d-7c4824ac7a9d] Took 20.25 seconds to spawn the instance on the hypervisor."
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1501-1540 (2017-05-16 00:11:12.171000 to 2017-05-16 00:11:30.181000) scored 0.91 (threshold 0.87; forest rank 0.97, spike rank 0.85). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0146, z=+0.7); count of template E36 'Removable base files: <*>' = 2 (usual 0.533, z=+2.3); count of template E42 'Unknown base file: <*>' = 2 (usual 0.533, z=+2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    },
+    {
+     "window": 145,
+     "split": "test",
+     "score": 0.8916666666666666,
+     "forest_z": 2.0080550312083365,
+     "forest_rank": 0.9333333333333333,
+     "spike_z": 0.65,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1511,
+      1550
+     ],
+     "position_range": [
+      1510,
+      1550
+     ],
+     "ts_start": "2017-05-16 00:11:18.937000",
+     "ts_end": "2017-05-16 00:11:33.126000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "d96a117b-0193-4549-bdcc-63b917273d1d",
+      "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+      "req-033d97b9-69e4-4acd-9029-f0d7b9370645",
+      "req-3af3383b-9776-4b43-8cdf-c4983651f4bd"
+     ],
+     "top_features": [
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.014583333333333335,
+       "baseline_std": 0.05,
+       "z": 0.7083333333333333,
+       "shap": 0.2979901441729246
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.725,
+       "baseline_mean": 0.4633333333333333,
+       "baseline_std": 0.11053531361314155,
+       "z": 2.367267600854367,
+       "shap": 0.19159820215506693
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.17408106701328221
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.134221911191903
+      },
+      {
+       "name": "b__unique_entities",
+       "meaning": "distinct instances/requests per line",
+       "value": 0.35,
+       "baseline_mean": 0.5179166666666667,
+       "baseline_std": 0.10528648087744008,
+       "z": -1.594854963973314,
+       "shap": 0.10806868546203416
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__requests",
+       "meaning": "API requests in window",
+       "value": 12.0,
+       "baseline_mean": 20.7,
+       "baseline_std": 3.1796226191169294,
+       "z": -2.736173767192609,
+       "share_of_total_abs_z": 0.05402391564634167
+      },
+      {
+       "name": "tpl__E25",
+       "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+       "value": 9.0,
+       "baseline_mean": 18.883333333333333,
+       "baseline_std": 3.8733777966466887,
+       "z": -2.551605821123274,
+       "share_of_total_abs_z": 0.05037974535678477
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 4.458694969562844,
+       "baseline_mean": 3.111927820298635,
+       "baseline_std": 0.5464837600681891,
+       "z": 2.46442300334078,
+       "share_of_total_abs_z": 0.048658379100677294
+      },
+      {
+       "name": "b__http_4xx_5xx_rate",
+       "meaning": "share of HTTP 4xx/5xx responses",
+       "value": 0.16666666666666666,
+       "baseline_mean": 0.04723399143249841,
+       "baseline_std": 0.05,
+       "z": 2.388653504683365,
+       "share_of_total_abs_z": 0.04716236117480057
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.725,
+       "baseline_mean": 0.4633333333333333,
+       "baseline_std": 0.11053531361314155,
+       "z": 2.367267600854367,
+       "share_of_total_abs_z": 0.04674011084906049
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.65,
+      "a__event_rate_log": 0.25443776876375024
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1535,
+         "timestamp": "2017-05-16 00:11:25.147000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.147 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1538,
+         "timestamp": "2017-05-16 00:11:30.178000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.178 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E36",
+       "template": "Removable base files: <*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1536,
+         "timestamp": "2017-05-16 00:11:25.148000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.148 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1539,
+         "timestamp": "2017-05-16 00:11:30.179000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.179 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E28",
+       "template": "Auditing locally available compute resources for node <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1529,
+         "timestamp": "2017-05-16 00:11:23.127000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:23.127 2931 INFO nova.compute.resource_tracker [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1511-1550 (2017-05-16 00:11:18.937000 to 2017-05-16 00:11:33.126000) scored 0.89 (threshold 0.87; forest rank 0.93, spike rank 0.85). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0146, z=+0.7); distinct templates per line = 0.725 (usual 0.463, z=+2.4); count of template E36 'Removable base files: <*>' = 2 (usual 0.533, z=+2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    },
+    {
+     "window": 146,
+     "split": "test",
+     "score": 0.8916666666666666,
+     "forest_z": 2.099771056798233,
+     "forest_rank": 0.9333333333333333,
+     "spike_z": 0.6666666666666667,
+     "spike_rank": 0.85,
+     "severity": "medium",
+     "line_id_range": [
+      1521,
+      1560
+     ],
+     "position_range": [
+      1520,
+      1560
+     ],
+     "ts_start": "2017-05-16 00:11:20.571000",
+     "ts_end": "2017-05-16 00:11:38.016000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "d96a117b-0193-4549-bdcc-63b917273d1d",
+      "a015cf14-84bb-4156-a48d-7c4824ac7a9d",
+      "req-033d97b9-69e4-4acd-9029-f0d7b9370645",
+      "req-8e6482cd-ad01-4a71-92f9-2d218d014a8f"
+     ],
+     "top_features": [
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.014583333333333335,
+       "baseline_std": 0.05,
+       "z": 0.7083333333333333,
+       "shap": 0.2916511922182634
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.21568221268700086
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "shap": 0.15611864892223934
+      },
+      {
+       "name": "tpl__E25",
+       "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+       "value": 11.0,
+       "baseline_mean": 18.883333333333333,
+       "baseline_std": 3.8733777966466887,
+       "z": -2.035260629664939,
+       "shap": 0.09944449516133191
+      },
+      {
+       "name": "a__unique_templates",
+       "meaning": "distinct templates per line",
+       "value": 0.675,
+       "baseline_mean": 0.4633333333333333,
+       "baseline_std": 0.11053531361314155,
+       "z": 1.9149234733025777,
+       "shap": 0.0963524522692291
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "b__requests",
+       "meaning": "API requests in window",
+       "value": 13.0,
+       "baseline_mean": 20.7,
+       "baseline_std": 3.1796226191169294,
+       "z": -2.4216710353313897,
+       "share_of_total_abs_z": 0.05284773140264515
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "share_of_total_abs_z": 0.049651008826811456
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5333333333333333,
+       "baseline_std": 0.6446359868604572,
+       "z": 2.2751858359780845,
+       "share_of_total_abs_z": 0.049651008826811456
+      },
+      {
+       "name": "tpl__E25",
+       "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+       "value": 11.0,
+       "baseline_mean": 18.883333333333333,
+       "baseline_std": 3.8733777966466887,
+       "z": -2.035260629664939,
+       "share_of_total_abs_z": 0.04441516024334511
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 4.220584399762106,
+       "baseline_mean": 3.111927820298635,
+       "baseline_std": 0.5464837600681891,
+       "z": 2.0287091044116936,
+       "share_of_total_abs_z": 0.044272187377993155
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.6666666666666667,
+      "a__event_rate_log": -0.06317264226833164
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1535,
+         "timestamp": "2017-05-16 00:11:25.147000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.147 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1538,
+         "timestamp": "2017-05-16 00:11:30.178000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.178 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E36",
+       "template": "Removable base files: <*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1536,
+         "timestamp": "2017-05-16 00:11:25.148000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:25.148 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1539,
+         "timestamp": "2017-05-16 00:11:30.179000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:30.179 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E28",
+       "template": "Auditing locally available compute resources for node <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1529,
+         "timestamp": "2017-05-16 00:11:23.127000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:11:23.127 2931 INFO nova.compute.resource_tracker [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Auditing locally available compute resources for node cp-1.slowvm1.tcloud-pg0.utah.cloudlab.us"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1521-1560 (2017-05-16 00:11:20.571000 to 2017-05-16 00:11:38.016000) scored 0.89 (threshold 0.87; forest rank 0.93, spike rank 0.85). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0146, z=+0.7); count of template E36 'Removable base files: <*>' = 2 (usual 0.533, z=+2.3); count of template E42 'Unknown base file: <*>' = 2 (usual 0.533, z=+2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "OPENSTACK-003",
+   "source": "openstack",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.8666666666666667,
+   "threshold": 0.8666666666666665,
+   "line_id_range": [
+    1601,
+    1640
+   ],
+   "ts_start": "2017-05-16 00:11:55.290000",
+   "ts_end": "2017-05-16 00:12:10.118000",
+   "n_windows": 1,
+   "top_features": [
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.05,
+     "baseline_mean": 0.013750000000000004,
+     "baseline_std": 0.05,
+     "z": 0.7249999999999999,
+     "shap": 0.20006560020020958
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5,
+     "baseline_std": 0.6191391873668903,
+     "z": 2.4227185592617446,
+     "shap": 0.18971495314777725
+    },
+    {
+     "name": "b__latency_mean",
+     "meaning": "mean API latency (s)",
+     "value": 0.11713980416666665,
+     "baseline_mean": 0.22590452656905244,
+     "baseline_std": 0.04720380648184655,
+     "z": -2.30415151888681,
+     "shap": 0.16170806958738024
+    },
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5,
+     "baseline_std": 0.6191391873668903,
+     "z": 2.4227185592617446,
+     "shap": 0.16096651103636578
+    },
+    {
+     "name": "tpl__E37",
+     "meaning": "count of template E37 'Removing base or swap file: <*>'",
+     "value": 0.0,
+     "baseline_mean": 0.43333333333333335,
+     "baseline_std": 0.5,
+     "z": -0.8666666666666667,
+     "shap": 0.08307465733616277
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5,
+     "baseline_std": 0.6191391873668903,
+     "z": 2.4227185592617446,
+     "share_of_total_abs_z": 0.05564356638854885
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5,
+     "baseline_std": 0.6191391873668903,
+     "z": 2.4227185592617446,
+     "share_of_total_abs_z": 0.05564356638854885
+    },
+    {
+     "name": "b__latency_mean",
+     "meaning": "mean API latency (s)",
+     "value": 0.11713980416666665,
+     "baseline_mean": 0.22590452656905244,
+     "baseline_std": 0.04720380648184655,
+     "z": -2.30415151888681,
+     "share_of_total_abs_z": 0.052920388759279846
+    },
+    {
+     "name": "b__latency_max",
+     "meaning": "max API latency (s)",
+     "value": 0.312063,
+     "baseline_mean": 0.44789676666666656,
+     "baseline_std": 0.0894888677279371,
+     "z": -1.5178845158665617,
+     "share_of_total_abs_z": 0.034861873454466924
+    },
+    {
+     "name": "b__latency_p95",
+     "meaning": "p95 API latency (s)",
+     "value": 0.26475735499999997,
+     "baseline_mean": 0.3405028774166665,
+     "baseline_std": 0.052782844179462704,
+     "z": -1.4350405627845724,
+     "share_of_total_abs_z": 0.03295916255741077
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.5833333333333333,
+    "a__event_rate_log": 0.23052826393313008
+   },
+   "evidence": [
+    {
+     "event_id": "E42",
+     "template": "Unknown base file: <*>",
+     "count_in_window": 2,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1634,
+       "timestamp": "2017-05-16 00:12:05.112000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.112 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1639,
+       "timestamp": "2017-05-16 00:12:10.117000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:10.117 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E36",
+     "template": "Removable base files: <*>",
+     "count_in_window": 2,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1636,
+       "timestamp": "2017-05-16 00:12:05.112000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.112 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1640,
+       "timestamp": "2017-05-16 00:12:10.118000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:10.118 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E29",
+     "template": "Base or swap file too young to remove: <*>",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1637,
+       "timestamp": "2017-05-16 00:12:05.113000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.113 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+    "d96a117b-0193-4549-bdcc-63b917273d1d",
+    "req-d6e9cfb8-d914-48c3-b677-72bc73329c69",
+    "req-538510d6-0945-4417-a8c9-1c377762514f",
+    "req-e0d4ce94-e0cb-41b5-9192-c6b9fdd49a94"
+   ],
+   "summary": "MEDIUM: lines 1601-1640 (2017-05-16 00:11:55.290000 to 2017-05-16 00:12:10.118000) scored 0.87 (threshold 0.87; forest rank 0.97, spike rank 0.77). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0138, z=+0.7); count of template E36 'Removable base files: <*>' = 2 (usual 0.5, z=+2.4); mean API latency (s) = 0.117 (usual 0.226, z=-2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline).",
+   "windows": [
+    {
+     "window": 154,
+     "split": "test",
+     "score": 0.8666666666666667,
+     "forest_z": 2.1436697310019284,
+     "forest_rank": 0.9666666666666667,
+     "spike_z": 0.5833333333333333,
+     "spike_rank": 0.7666666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1601,
+      1640
+     ],
+     "position_range": [
+      1600,
+      1640
+     ],
+     "ts_start": "2017-05-16 00:11:55.290000",
+     "ts_end": "2017-05-16 00:12:10.118000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "d96a117b-0193-4549-bdcc-63b917273d1d",
+      "req-d6e9cfb8-d914-48c3-b677-72bc73329c69",
+      "req-538510d6-0945-4417-a8c9-1c377762514f",
+      "req-e0d4ce94-e0cb-41b5-9192-c6b9fdd49a94"
+     ],
+     "top_features": [
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.013750000000000004,
+       "baseline_std": 0.05,
+       "z": 0.7249999999999999,
+       "shap": 0.20006560020020958
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5,
+       "baseline_std": 0.6191391873668903,
+       "z": 2.4227185592617446,
+       "shap": 0.18971495314777725
+      },
+      {
+       "name": "b__latency_mean",
+       "meaning": "mean API latency (s)",
+       "value": 0.11713980416666665,
+       "baseline_mean": 0.22590452656905244,
+       "baseline_std": 0.04720380648184655,
+       "z": -2.30415151888681,
+       "shap": 0.16170806958738024
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5,
+       "baseline_std": 0.6191391873668903,
+       "z": 2.4227185592617446,
+       "shap": 0.16096651103636578
+      },
+      {
+       "name": "tpl__E37",
+       "meaning": "count of template E37 'Removing base or swap file: <*>'",
+       "value": 0.0,
+       "baseline_mean": 0.43333333333333335,
+       "baseline_std": 0.5,
+       "z": -0.8666666666666667,
+       "shap": 0.08307465733616277
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5,
+       "baseline_std": 0.6191391873668903,
+       "z": 2.4227185592617446,
+       "share_of_total_abs_z": 0.05564356638854885
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5,
+       "baseline_std": 0.6191391873668903,
+       "z": 2.4227185592617446,
+       "share_of_total_abs_z": 0.05564356638854885
+      },
+      {
+       "name": "b__latency_mean",
+       "meaning": "mean API latency (s)",
+       "value": 0.11713980416666665,
+       "baseline_mean": 0.22590452656905244,
+       "baseline_std": 0.04720380648184655,
+       "z": -2.30415151888681,
+       "share_of_total_abs_z": 0.052920388759279846
+      },
+      {
+       "name": "b__latency_max",
+       "meaning": "max API latency (s)",
+       "value": 0.312063,
+       "baseline_mean": 0.44789676666666656,
+       "baseline_std": 0.0894888677279371,
+       "z": -1.5178845158665617,
+       "share_of_total_abs_z": 0.034861873454466924
+      },
+      {
+       "name": "b__latency_p95",
+       "meaning": "p95 API latency (s)",
+       "value": 0.26475735499999997,
+       "baseline_mean": 0.3405028774166665,
+       "baseline_std": 0.052782844179462704,
+       "z": -1.4350405627845724,
+       "share_of_total_abs_z": 0.03295916255741077
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.5833333333333333,
+      "a__event_rate_log": 0.23052826393313008
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1634,
+         "timestamp": "2017-05-16 00:12:05.112000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.112 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1639,
+         "timestamp": "2017-05-16 00:12:10.117000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:10.117 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E36",
+       "template": "Removable base files: <*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1636,
+         "timestamp": "2017-05-16 00:12:05.112000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.112 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1640,
+         "timestamp": "2017-05-16 00:12:10.118000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:10.118 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E29",
+       "template": "Base or swap file too young to remove: <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1637,
+         "timestamp": "2017-05-16 00:12:05.113000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:12:05.113 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Base or swap file too young to remove: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1601-1640 (2017-05-16 00:11:55.290000 to 2017-05-16 00:12:10.118000) scored 0.87 (threshold 0.87; forest rank 0.97, spike rank 0.77). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0138, z=+0.7); count of template E36 'Removable base files: <*>' = 2 (usual 0.5, z=+2.4); mean API latency (s) = 0.117 (usual 0.226, z=-2.3). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "OPENSTACK-004",
+   "source": "openstack",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.875,
+   "threshold": 0.8666666666666665,
+   "line_id_range": [
+    1791,
+    1830
+   ],
+   "ts_start": "2017-05-16 00:13:20.613000",
+   "ts_end": "2017-05-16 00:13:37.118000",
+   "n_windows": 1,
+   "top_features": [
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.05,
+     "baseline_mean": 0.014166666666666668,
+     "baseline_std": 0.05,
+     "z": 0.7166666666666667,
+     "shap": 0.18999954024956273
+    },
+    {
+     "name": "tpl__OTHER",
+     "meaning": "count of templates outside the baseline vocabulary",
+     "value": 7.0,
+     "baseline_mean": 2.9,
+     "baseline_std": 1.7000000000000002,
+     "z": 2.4117647058823524,
+     "shap": 0.18545355950696701
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5166666666666667,
+     "baseline_std": 0.6950219820664347,
+     "z": 2.134225062814699,
+     "shap": 0.10641368672127939
+    },
+    {
+     "name": "tpl__E6",
+     "meaning": "count of template E6 '[instance: <*>] disk limit not specified, defaulting to unlimited'",
+     "value": 0.0,
+     "baseline_mean": 0.4666666666666667,
+     "baseline_std": 0.5,
+     "z": -0.9333333333333333,
+     "shap": 0.1034012903130955
+    },
+    {
+     "name": "tpl__E2",
+     "meaning": "count of template E2 '[instance: <*>] Claim successful'",
+     "value": 0.0,
+     "baseline_mean": 0.4666666666666667,
+     "baseline_std": 0.5,
+     "z": -0.9333333333333333,
+     "shap": 0.10066227124033278
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__OTHER",
+     "meaning": "count of templates outside the baseline vocabulary",
+     "value": 7.0,
+     "baseline_mean": 2.9,
+     "baseline_std": 1.7000000000000002,
+     "z": 2.4117647058823524,
+     "share_of_total_abs_z": 0.05044697937136388
+    },
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5166666666666667,
+     "baseline_std": 0.6950219820664347,
+     "z": 2.134225062814699,
+     "share_of_total_abs_z": 0.044641671492688675
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.5166666666666667,
+     "baseline_std": 0.6950219820664347,
+     "z": 2.134225062814699,
+     "share_of_total_abs_z": 0.044641671492688675
+    },
+    {
+     "name": "b__http_4xx_5xx_rate",
+     "meaning": "share of HTTP 4xx/5xx responses",
+     "value": 0.125,
+     "baseline_mean": 0.04257772135994306,
+     "baseline_std": 0.05,
+     "z": 1.6484455728011387,
+     "share_of_total_abs_z": 0.034480602358550196
+    },
+    {
+     "name": "a__template_entropy",
+     "meaning": "template mix entropy (bits)",
+     "value": 3.9692851864915073,
+     "baseline_mean": 3.0810937892646004,
+     "baseline_std": 0.5579154593956872,
+     "z": 1.5919820508092069,
+     "share_of_total_abs_z": 0.03329955259767834
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.6666666666666666,
+    "a__event_rate_log": -0.0150405292238176
+   },
+   "evidence": [
+    {
+     "event_id": "E42",
+     "template": "Unknown base file: <*>",
+     "count_in_window": 2,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1816,
+       "timestamp": "2017-05-16 00:13:25.620000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:25.620 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1822,
+       "timestamp": "2017-05-16 00:13:30.649000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:30.649 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E36",
+     "template": "Removable base files: <*>",
+     "count_in_window": 2,
+     "level": "INFO",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1817,
+       "timestamp": "2017-05-16 00:13:25.621000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:25.621 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1823,
+       "timestamp": "2017-05-16 00:13:30.650000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:30.650 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E24",
+     "template": "<*> \"DELETE <*>\" status: <*> len: <*> time: <*>.<*>",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1802,
+       "timestamp": "2017-05-16 00:13:23.708000",
+       "entity_id": "127e769a-4fe6-4548-93b1-513ac51e0452",
+       "raw_line": "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:13:23.708 25746 INFO nova.osapi_compute.wsgi.server [req-2aa6387d-95fb-4fd7-b1be-f36ebc5c11a6 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/127e769a-4fe6-4548-93b1-513ac51e0452 HTTP/1.1\" status: 204 len: 203 time: 0.2509129"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+    "127e769a-4fe6-4548-93b1-513ac51e0452",
+    "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+    "req-4beefba4-a928-45a5-90f6-6246e77bc2ce",
+    "req-94ad64f0-2983-4cec-821a-3a634edec172"
+   ],
+   "summary": "MEDIUM: lines 1791-1830 (2017-05-16 00:13:20.613000 to 2017-05-16 00:13:37.118000) scored 0.88 (threshold 0.87; forest rank 0.93, spike rank 0.82). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0142, z=+0.7); count of templates outside the baseline vocabulary = 7 (usual 2.9, z=+2.4); count of template E36 'Removable base files: <*>' = 2 (usual 0.517, z=+2.1). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline).",
+   "windows": [
+    {
+     "window": 173,
+     "split": "test",
+     "score": 0.875,
+     "forest_z": 1.8682666578263674,
+     "forest_rank": 0.9333333333333333,
+     "spike_z": 0.6666666666666666,
+     "spike_rank": 0.8166666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1791,
+      1830
+     ],
+     "position_range": [
+      1790,
+      1830
+     ],
+     "ts_start": "2017-05-16 00:13:20.613000",
+     "ts_end": "2017-05-16 00:13:37.118000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "127e769a-4fe6-4548-93b1-513ac51e0452",
+      "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+      "req-4beefba4-a928-45a5-90f6-6246e77bc2ce",
+      "req-94ad64f0-2983-4cec-821a-3a634edec172"
+     ],
+     "top_features": [
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.014166666666666668,
+       "baseline_std": 0.05,
+       "z": 0.7166666666666667,
+       "shap": 0.18999954024956273
+      },
+      {
+       "name": "tpl__OTHER",
+       "meaning": "count of templates outside the baseline vocabulary",
+       "value": 7.0,
+       "baseline_mean": 2.9,
+       "baseline_std": 1.7000000000000002,
+       "z": 2.4117647058823524,
+       "shap": 0.18545355950696701
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5166666666666667,
+       "baseline_std": 0.6950219820664347,
+       "z": 2.134225062814699,
+       "shap": 0.10641368672127939
+      },
+      {
+       "name": "tpl__E6",
+       "meaning": "count of template E6 '[instance: <*>] disk limit not specified, defaulting to unlimited'",
+       "value": 0.0,
+       "baseline_mean": 0.4666666666666667,
+       "baseline_std": 0.5,
+       "z": -0.9333333333333333,
+       "shap": 0.1034012903130955
+      },
+      {
+       "name": "tpl__E2",
+       "meaning": "count of template E2 '[instance: <*>] Claim successful'",
+       "value": 0.0,
+       "baseline_mean": 0.4666666666666667,
+       "baseline_std": 0.5,
+       "z": -0.9333333333333333,
+       "shap": 0.10066227124033278
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__OTHER",
+       "meaning": "count of templates outside the baseline vocabulary",
+       "value": 7.0,
+       "baseline_mean": 2.9,
+       "baseline_std": 1.7000000000000002,
+       "z": 2.4117647058823524,
+       "share_of_total_abs_z": 0.05044697937136388
+      },
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5166666666666667,
+       "baseline_std": 0.6950219820664347,
+       "z": 2.134225062814699,
+       "share_of_total_abs_z": 0.044641671492688675
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.5166666666666667,
+       "baseline_std": 0.6950219820664347,
+       "z": 2.134225062814699,
+       "share_of_total_abs_z": 0.044641671492688675
+      },
+      {
+       "name": "b__http_4xx_5xx_rate",
+       "meaning": "share of HTTP 4xx/5xx responses",
+       "value": 0.125,
+       "baseline_mean": 0.04257772135994306,
+       "baseline_std": 0.05,
+       "z": 1.6484455728011387,
+       "share_of_total_abs_z": 0.034480602358550196
+      },
+      {
+       "name": "a__template_entropy",
+       "meaning": "template mix entropy (bits)",
+       "value": 3.9692851864915073,
+       "baseline_mean": 3.0810937892646004,
+       "baseline_std": 0.5579154593956872,
+       "z": 1.5919820508092069,
+       "share_of_total_abs_z": 0.03329955259767834
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.6666666666666666,
+      "a__event_rate_log": -0.0150405292238176
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1816,
+         "timestamp": "2017-05-16 00:13:25.620000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:25.620 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1822,
+         "timestamp": "2017-05-16 00:13:30.649000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:30.649 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E36",
+       "template": "Removable base files: <*>",
+       "count_in_window": 2,
+       "level": "INFO",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1817,
+         "timestamp": "2017-05-16 00:13:25.621000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:25.621 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1823,
+         "timestamp": "2017-05-16 00:13:30.650000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:13:30.650 2931 INFO nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Removable base files: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E24",
+       "template": "<*> \"DELETE <*>\" status: <*> len: <*> time: <*>.<*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1802,
+         "timestamp": "2017-05-16 00:13:23.708000",
+         "entity_id": "127e769a-4fe6-4548-93b1-513ac51e0452",
+         "raw_line": "nova-api.log.1.2017-05-16_13:53:08 2017-05-16 00:13:23.708 25746 INFO nova.osapi_compute.wsgi.server [req-2aa6387d-95fb-4fd7-b1be-f36ebc5c11a6 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] 10.11.10.1 \"DELETE /v2/54fadb412c4e40cdbaed9335e4c35a9e/servers/127e769a-4fe6-4548-93b1-513ac51e0452 HTTP/1.1\" status: 204 len: 203 time: 0.2509129"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1791-1830 (2017-05-16 00:13:20.613000 to 2017-05-16 00:13:37.118000) scored 0.88 (threshold 0.87; forest rank 0.93, spike rank 0.82). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: share of WARNING lines = 0.05 (usual 0.0142, z=+0.7); count of templates outside the baseline vocabulary = 7 (usual 2.9, z=+2.4); count of template E36 'Removable base files: <*>' = 2 (usual 0.517, z=+2.1). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    }
+   ]
+  },
+  {
+   "id": "OPENSTACK-005",
+   "source": "openstack",
+   "split": "test",
+   "severity": "medium",
+   "score": 0.925,
+   "threshold": 0.8666666666666665,
+   "line_id_range": [
+    1881,
+    1920
+   ],
+   "ts_start": "2017-05-16 00:13:57.894000",
+   "ts_end": "2017-05-16 00:14:18.996000",
+   "n_windows": 1,
+   "top_features": [
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.55,
+     "baseline_std": 0.7399324293474372,
+     "z": 1.959638397358509,
+     "shap": 0.16429228627053688
+    },
+    {
+     "name": "a__warn_rate",
+     "meaning": "share of WARNING lines",
+     "value": 0.05,
+     "baseline_mean": 0.015000000000000003,
+     "baseline_std": 0.05,
+     "z": 0.7000000000000001,
+     "shap": 0.14211733384809694
+    },
+    {
+     "name": "tpl__E2",
+     "meaning": "count of template E2 '[instance: <*>] Claim successful'",
+     "value": 0.0,
+     "baseline_mean": 0.4666666666666667,
+     "baseline_std": 0.5,
+     "z": -0.9333333333333333,
+     "shap": 0.1294856100461826
+    },
+    {
+     "name": "tpl__E23",
+     "meaning": "count of template E23 '[instance: <*>] VM Stopped (Lifecycle Event)'",
+     "value": 0.0,
+     "baseline_mean": 0.4666666666666667,
+     "baseline_std": 0.5,
+     "z": -0.9333333333333333,
+     "shap": 0.1104261819240477
+    },
+    {
+     "name": "a__dt_mean_log",
+     "meaning": "mean gap between events (log s)",
+     "value": 0.4324814726963005,
+     "baseline_mean": 0.3632376586425769,
+     "baseline_std": 0.25,
+     "z": 0.2769752562148944,
+     "shap": 0.08735426131814174
+    }
+   ],
+   "z_breakdown": [
+    {
+     "name": "tpl__E42",
+     "meaning": "count of template E42 'Unknown base file: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.55,
+     "baseline_std": 0.7399324293474372,
+     "z": 1.959638397358509,
+     "share_of_total_abs_z": 0.04609829805799792
+    },
+    {
+     "name": "tpl__E36",
+     "meaning": "count of template E36 'Removable base files: <*>'",
+     "value": 2.0,
+     "baseline_mean": 0.55,
+     "baseline_std": 0.7399324293474372,
+     "z": 1.959638397358509,
+     "share_of_total_abs_z": 0.04609829805799792
+    },
+    {
+     "name": "b__http_4xx_5xx_rate",
+     "meaning": "share of HTTP 4xx/5xx responses",
+     "value": 0.11764705882352941,
+     "baseline_mean": 0.039158155817699505,
+     "baseline_std": 0.05,
+     "z": 1.569778060116598,
+     "share_of_total_abs_z": 0.03692727035646157
+    },
+    {
+     "name": "tpl__E25",
+     "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+     "value": 14.0,
+     "baseline_mean": 19.266666666666666,
+     "baseline_std": 3.944898252454963,
+     "z": -1.3350576693300387,
+     "share_of_total_abs_z": 0.03140573610332913
+    },
+    {
+     "name": "tpl__E13",
+     "meaning": "count of template E13 '[instance: <*>] Took <*>.<*> seconds to deallocate network for instanc\u2026'",
+     "value": 1.0,
+     "baseline_mean": 0.38333333333333336,
+     "baseline_std": 0.5,
+     "z": 1.2333333333333334,
+     "share_of_total_abs_z": 0.029012785053355312
+    }
+   ],
+   "spike_signals": {
+    "a__error_rate": 0.0,
+    "a__warn_rate": 0.6666666666666667,
+    "a__event_rate_log": -0.36081646106609
+   },
+   "evidence": [
+    {
+     "event_id": "E42",
+     "template": "Unknown base file: <*>",
+     "count_in_window": 2,
+     "level": "WARN",
+     "status": "also in baseline",
+     "examples": [
+      {
+       "line_id": 1910,
+       "timestamp": "2017-05-16 00:14:10.137000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:10.137 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      },
+      {
+       "line_id": 1913,
+       "timestamp": "2017-05-16 00:14:15.167000",
+       "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:15.167 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+      }
+     ]
+    },
+    {
+     "event_id": "E8",
+     "template": "[instance: <*>] Instance destroyed successfully.",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1900,
+       "timestamp": "2017-05-16 00:14:05.776000",
+       "entity_id": "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:05.776 2931 INFO nova.virt.libvirt.driver [-] [instance: c62f4f25-982c-4ea2-b5e4-93000edfcfbf] Instance destroyed successfully."
+      }
+     ]
+    },
+    {
+     "event_id": "E4",
+     "template": "[instance: <*>] Deleting instance files <*>",
+     "count_in_window": 1,
+     "level": "INFO",
+     "status": "not in recent baseline",
+     "examples": [
+      {
+       "line_id": 1902,
+       "timestamp": "2017-05-16 00:14:06.453000",
+       "entity_id": "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+       "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:06.453 2931 INFO nova.virt.libvirt.driver [req-08d50ea8-a6d0-474a-aaea-560407ef2dec 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: c62f4f25-982c-4ea2-b5e4-93000edfcfbf] Deleting instance files /var/lib/nova/instances/c62f4f25-982c-4ea2-b5e4-93000edfcfbf_del"
+      }
+     ]
+    }
+   ],
+   "entities": [
+    "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+    "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+    "faf974ea-cba5-4e1b-93f4-3a3bc606006f",
+    "req-8a5b19ff-20d8-40e7-94d3-29b89f9b6987",
+    "req-c4fe12ee-96d2-455a-bd90-4456a7878d04"
+   ],
+   "summary": "MEDIUM: lines 1881-1920 (2017-05-16 00:13:57.894000 to 2017-05-16 00:14:18.996000) scored 0.93 (threshold 0.87; forest rank 0.98, spike rank 0.87). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: count of template E36 'Removable base files: <*>' = 2 (usual 0.55, z=+2.0); share of WARNING lines = 0.05 (usual 0.015, z=+0.7); count of template E2 '[instance: <*>] Claim successful' = 0 (usual 0.467, z=-0.9). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline).",
+   "windows": [
+    {
+     "window": 182,
+     "split": "test",
+     "score": 0.925,
+     "forest_z": 2.2354358849862987,
+     "forest_rank": 0.9833333333333333,
+     "spike_z": 0.6666666666666667,
+     "spike_rank": 0.8666666666666667,
+     "severity": "medium",
+     "line_id_range": [
+      1881,
+      1920
+     ],
+     "position_range": [
+      1880,
+      1920
+     ],
+     "ts_start": "2017-05-16 00:13:57.894000",
+     "ts_end": "2017-05-16 00:14:18.996000",
+     "entities": [
+      "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+      "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+      "faf974ea-cba5-4e1b-93f4-3a3bc606006f",
+      "req-8a5b19ff-20d8-40e7-94d3-29b89f9b6987",
+      "req-c4fe12ee-96d2-455a-bd90-4456a7878d04"
+     ],
+     "top_features": [
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.55,
+       "baseline_std": 0.7399324293474372,
+       "z": 1.959638397358509,
+       "shap": 0.16429228627053688
+      },
+      {
+       "name": "a__warn_rate",
+       "meaning": "share of WARNING lines",
+       "value": 0.05,
+       "baseline_mean": 0.015000000000000003,
+       "baseline_std": 0.05,
+       "z": 0.7000000000000001,
+       "shap": 0.14211733384809694
+      },
+      {
+       "name": "tpl__E2",
+       "meaning": "count of template E2 '[instance: <*>] Claim successful'",
+       "value": 0.0,
+       "baseline_mean": 0.4666666666666667,
+       "baseline_std": 0.5,
+       "z": -0.9333333333333333,
+       "shap": 0.1294856100461826
+      },
+      {
+       "name": "tpl__E23",
+       "meaning": "count of template E23 '[instance: <*>] VM Stopped (Lifecycle Event)'",
+       "value": 0.0,
+       "baseline_mean": 0.4666666666666667,
+       "baseline_std": 0.5,
+       "z": -0.9333333333333333,
+       "shap": 0.1104261819240477
+      },
+      {
+       "name": "a__dt_mean_log",
+       "meaning": "mean gap between events (log s)",
+       "value": 0.4324814726963005,
+       "baseline_mean": 0.3632376586425769,
+       "baseline_std": 0.25,
+       "z": 0.2769752562148944,
+       "shap": 0.08735426131814174
+      }
+     ],
+     "z_breakdown": [
+      {
+       "name": "tpl__E42",
+       "meaning": "count of template E42 'Unknown base file: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.55,
+       "baseline_std": 0.7399324293474372,
+       "z": 1.959638397358509,
+       "share_of_total_abs_z": 0.04609829805799792
+      },
+      {
+       "name": "tpl__E36",
+       "meaning": "count of template E36 'Removable base files: <*>'",
+       "value": 2.0,
+       "baseline_mean": 0.55,
+       "baseline_std": 0.7399324293474372,
+       "z": 1.959638397358509,
+       "share_of_total_abs_z": 0.04609829805799792
+      },
+      {
+       "name": "b__http_4xx_5xx_rate",
+       "meaning": "share of HTTP 4xx/5xx responses",
+       "value": 0.11764705882352941,
+       "baseline_mean": 0.039158155817699505,
+       "baseline_std": 0.05,
+       "z": 1.569778060116598,
+       "share_of_total_abs_z": 0.03692727035646157
+      },
+      {
+       "name": "tpl__E25",
+       "meaning": "count of template E25 '<*> \"GET <*>\" status: <*> len: <*> time: <*>.<*>'",
+       "value": 14.0,
+       "baseline_mean": 19.266666666666666,
+       "baseline_std": 3.944898252454963,
+       "z": -1.3350576693300387,
+       "share_of_total_abs_z": 0.03140573610332913
+      },
+      {
+       "name": "tpl__E13",
+       "meaning": "count of template E13 '[instance: <*>] Took <*>.<*> seconds to deallocate network for instanc\u2026'",
+       "value": 1.0,
+       "baseline_mean": 0.38333333333333336,
+       "baseline_std": 0.5,
+       "z": 1.2333333333333334,
+       "share_of_total_abs_z": 0.029012785053355312
+      }
+     ],
+     "spike_signals": {
+      "a__error_rate": 0.0,
+      "a__warn_rate": 0.6666666666666667,
+      "a__event_rate_log": -0.36081646106609
+     },
+     "evidence": [
+      {
+       "event_id": "E42",
+       "template": "Unknown base file: <*>",
+       "count_in_window": 2,
+       "level": "WARN",
+       "status": "also in baseline",
+       "examples": [
+        {
+         "line_id": 1910,
+         "timestamp": "2017-05-16 00:14:10.137000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:10.137 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        },
+        {
+         "line_id": 1913,
+         "timestamp": "2017-05-16 00:14:15.167000",
+         "entity_id": "req-addc1839-2ed5-4778-b57e-5854eb7b8b09",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:15.167 2931 WARNING nova.virt.libvirt.imagecache [req-addc1839-2ed5-4778-b57e-5854eb7b8b09 - - - - -] Unknown base file: /var/lib/nova/instances/_base/a489c868f0c37da93b76227c91bb03908ac0e742"
+        }
+       ]
+      },
+      {
+       "event_id": "E8",
+       "template": "[instance: <*>] Instance destroyed successfully.",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1900,
+         "timestamp": "2017-05-16 00:14:05.776000",
+         "entity_id": "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:05.776 2931 INFO nova.virt.libvirt.driver [-] [instance: c62f4f25-982c-4ea2-b5e4-93000edfcfbf] Instance destroyed successfully."
+        }
+       ]
+      },
+      {
+       "event_id": "E4",
+       "template": "[instance: <*>] Deleting instance files <*>",
+       "count_in_window": 1,
+       "level": "INFO",
+       "status": "not in recent baseline",
+       "examples": [
+        {
+         "line_id": 1902,
+         "timestamp": "2017-05-16 00:14:06.453000",
+         "entity_id": "c62f4f25-982c-4ea2-b5e4-93000edfcfbf",
+         "raw_line": "nova-compute.log.1.2017-05-16_13:55:31 2017-05-16 00:14:06.453 2931 INFO nova.virt.libvirt.driver [req-08d50ea8-a6d0-474a-aaea-560407ef2dec 113d3a99c3da401fbd62cc2caa5b96d2 54fadb412c4e40cdbaed9335e4c35a9e - - -] [instance: c62f4f25-982c-4ea2-b5e4-93000edfcfbf] Deleting instance files /var/lib/nova/instances/c62f4f25-982c-4ea2-b5e4-93000edfcfbf_del"
+        }
+       ]
+      }
+     ],
+     "summary": "MEDIUM: lines 1881-1920 (2017-05-16 00:13:57.894000 to 2017-05-16 00:14:18.996000) scored 0.93 (threshold 0.87; forest rank 0.98, spike rank 0.87). 0 ERROR/FATAL and 2 WARNING lines. Top forest drivers: count of template E36 'Removable base files: <*>' = 2 (usual 0.55, z=+2.0); share of WARNING lines = 0.05 (usual 0.015, z=+0.7); count of template E2 '[instance: <*>] Claim successful' = 0 (usual 0.467, z=-0.9). No rate spike. Key evidence: E42 'Unknown base file: <*>' x2 (also in baseline)."
+    }
+   ]
+  }
+ ],
+ "unlabelled_check": {
+  "flagged_windows": 8,
+  "held_out_windows": 94,
+  "signals": [
+   {
+    "signal": "WARNING line",
+    "flagged": 1.0,
+    "unflagged": 0.4418604651162791
+   },
+   {
+    "signal": "ERROR/FATAL line",
+    "flagged": null,
+    "unflagged": null,
+    "note": "never occurs"
+   },
+   {
+    "signal": "'exception' in message",
+    "flagged": 0.875,
+    "unflagged": 0.38372093023255816
+   },
+   {
+    "signal": "request latency > train p99 (0.513 s)",
+    "flagged": 0.0,
+    "unflagged": 0.09302325581395349
+   },
+   {
+    "signal": "HTTP 4xx/5xx",
+    "flagged": 0.875,
+    "unflagged": 0.627906976744186
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "line_end": 440,
+   "split": "train",
+   "score": 0.6140350877192982,
+   "if_z": 0.6014506755676836,
+   "spike_z": 0.20478416555098367,
+   "flagged": false
+  },
+  {
+   "line_end": 450,
+   "split": "train",
+   "score": 0.3508771929824561,
+   "if_z": -0.30602010149894504,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 460,
+   "split": "train",
+   "score": 0.4122807017543859,
+   "if_z": -0.02372064641427968,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 470,
+   "split": "train",
+   "score": 0.45614035087719296,
+   "if_z": 0.5131713513084166,
+   "spike_z": 0.0727011640755677,
+   "flagged": false
+  },
+  {
+   "line_end": 480,
+   "split": "train",
+   "score": 0.09649122807017543,
+   "if_z": -0.6363585302035176,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 490,
+   "split": "train",
+   "score": 0.11403508771929824,
+   "if_z": -0.6083226064370865,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 500,
+   "split": "train",
+   "score": 0.5964912280701755,
+   "if_z": 0.4743521065401256,
+   "spike_z": 0.21287416642163492,
+   "flagged": false
+  },
+  {
+   "line_end": 510,
+   "split": "train",
+   "score": 0.5877192982456141,
+   "if_z": 0.15292733357893867,
+   "spike_z": 0.25244459539285113,
+   "flagged": false
+  },
+  {
+   "line_end": 520,
+   "split": "train",
+   "score": 0.5263157894736842,
+   "if_z": 0.6430356766114125,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 530,
+   "split": "train",
+   "score": 0.19298245614035087,
+   "if_z": -1.0398643505432115,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 540,
+   "split": "train",
+   "score": 0.3333333333333333,
+   "if_z": -0.3701924573633032,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 550,
+   "split": "train",
+   "score": 0.3771929824561403,
+   "if_z": -0.16790580866301535,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 560,
+   "split": "train",
+   "score": 0.2543859649122807,
+   "if_z": 0.06407233104444235,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 570,
+   "split": "train",
+   "score": 0.06140350877192982,
+   "if_z": -0.7687408695895306,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 580,
+   "split": "train",
+   "score": 0.2543859649122807,
+   "if_z": -0.633231336950931,
+   "spike_z": 0.11594986237280658,
+   "flagged": false
+  },
+  {
+   "line_end": 590,
+   "split": "train",
+   "score": 0.38596491228070173,
+   "if_z": -0.9776584912056173,
+   "spike_z": 0.2843594636403046,
+   "flagged": false
+  },
+  {
+   "line_end": 600,
+   "split": "train",
+   "score": 0.8157894736842105,
+   "if_z": 1.0331231863976558,
+   "spike_z": 0.5584081826453202,
+   "flagged": false
+  },
+  {
+   "line_end": 610,
+   "split": "train",
+   "score": 0.8157894736842105,
+   "if_z": 0.8529249720399892,
+   "spike_z": 0.7166666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 620,
+   "split": "train",
+   "score": 0.4473684210526316,
+   "if_z": -1.3000499719923453,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 630,
+   "split": "train",
+   "score": 0.5877192982456141,
+   "if_z": -0.3634324296439562,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 640,
+   "split": "train",
+   "score": 0.7719298245614035,
+   "if_z": 0.5385763517077505,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 650,
+   "split": "train",
+   "score": 0.2807017543859649,
+   "if_z": 0.25706421623396,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 660,
+   "split": "train",
+   "score": 0.3684210526315789,
+   "if_z": 0.67846203066445,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 670,
+   "split": "train",
+   "score": 0.6052631578947368,
+   "if_z": -0.019252718573172758,
+   "spike_z": 0.45835039220578766,
+   "flagged": false
+  },
+  {
+   "line_end": 680,
+   "split": "train",
+   "score": 0.6491228070175439,
+   "if_z": 0.3822540062142755,
+   "spike_z": 0.2918666510422465,
+   "flagged": false
+  },
+  {
+   "line_end": 690,
+   "split": "train",
+   "score": 0.8508771929824561,
+   "if_z": 1.2480470889720094,
+   "spike_z": 0.5946372291837809,
+   "flagged": false
+  },
+  {
+   "line_end": 700,
+   "split": "train",
+   "score": 0.8421052631578947,
+   "if_z": 1.0538302994676758,
+   "spike_z": 0.5961533094351372,
+   "flagged": false
+  },
+  {
+   "line_end": 710,
+   "split": "train",
+   "score": 0.7456140350877193,
+   "if_z": 1.11444741541773,
+   "spike_z": 0.23333333333333336,
+   "flagged": false
+  },
+  {
+   "line_end": 720,
+   "split": "train",
+   "score": 0.6052631578947368,
+   "if_z": 0.4320348037820178,
+   "spike_z": 0.23333333333333334,
+   "flagged": false
+  },
+  {
+   "line_end": 730,
+   "split": "train",
+   "score": 0.5438596491228069,
+   "if_z": 0.06774165798810128,
+   "spike_z": 0.2333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 740,
+   "split": "train",
+   "score": 0.42105263157894735,
+   "if_z": 0.9612301121064305,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 750,
+   "split": "train",
+   "score": 0.2894736842105263,
+   "if_z": 0.2586350849733377,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 760,
+   "split": "train",
+   "score": 0.043859649122807015,
+   "if_z": -0.9827259600850888,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 770,
+   "split": "train",
+   "score": 0.0,
+   "if_z": -1.448281552611114,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 780,
+   "split": "train",
+   "score": 0.43859649122807015,
+   "if_z": -0.6395668533416055,
+   "spike_z": 0.2995342873172575,
+   "flagged": false
+  },
+  {
+   "line_end": 790,
+   "split": "train",
+   "score": 0.8157894736842105,
+   "if_z": 0.8879802842146409,
+   "spike_z": 0.7166666666666666,
+   "flagged": false
+  },
+  {
+   "line_end": 800,
+   "split": "train",
+   "score": 0.6754385964912281,
+   "if_z": -0.0042363296645738,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 810,
+   "split": "train",
+   "score": 0.6491228070175439,
+   "if_z": -0.06922605360650198,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 820,
+   "split": "train",
+   "score": 0.8157894736842105,
+   "if_z": 0.84002261066945,
+   "spike_z": 0.7333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 830,
+   "split": "train",
+   "score": 0.07017543859649122,
+   "if_z": -0.7328758846602483,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 840,
+   "split": "train",
+   "score": 0.2982456140350877,
+   "if_z": 0.31803467633344523,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 850,
+   "split": "train",
+   "score": 0.27192982456140347,
+   "if_z": -0.5576268200404476,
+   "spike_z": 0.08847654963593188,
+   "flagged": false
+  },
+  {
+   "line_end": 860,
+   "split": "train",
+   "score": 0.2543859649122807,
+   "if_z": -1.3525909131646983,
+   "spike_z": 0.17320453217072274,
+   "flagged": false
+  },
+  {
+   "line_end": 870,
+   "split": "train",
+   "score": 0.5701754385964912,
+   "if_z": -0.11375982919456161,
+   "spike_z": 0.4582013462849197,
+   "flagged": false
+  },
+  {
+   "line_end": 880,
+   "split": "train",
+   "score": 0.45614035087719296,
+   "if_z": -0.1563944927819051,
+   "spike_z": 0.19292977217545326,
+   "flagged": false
+  },
+  {
+   "line_end": 890,
+   "split": "train",
+   "score": 0.5614035087719298,
+   "if_z": 0.679516557707728,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 900,
+   "split": "train",
+   "score": 0.3070175438596491,
+   "if_z": -0.5703096464132642,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 910,
+   "split": "train",
+   "score": 0.32456140350877194,
+   "if_z": -0.4726627722443983,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 920,
+   "split": "train",
+   "score": 0.17543859649122806,
+   "if_z": -0.2820879466016882,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 930,
+   "split": "train",
+   "score": 0.07894736842105263,
+   "if_z": -0.6795676525218821,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 940,
+   "split": "train",
+   "score": 0.16666666666666666,
+   "if_z": -1.022819122638104,
+   "spike_z": 0.08294792179305643,
+   "flagged": false
+  },
+  {
+   "line_end": 950,
+   "split": "train",
+   "score": 0.3421052631578947,
+   "if_z": -0.2559758644893815,
+   "spike_z": 0.1615472739695054,
+   "flagged": false
+  },
+  {
+   "line_end": 960,
+   "split": "train",
+   "score": 0.8421052631578947,
+   "if_z": 1.4819626663195484,
+   "spike_z": 0.4981025422942067,
+   "flagged": false
+  },
+  {
+   "line_end": 970,
+   "split": "train",
+   "score": 0.9736842105263157,
+   "if_z": 2.6331697747803346,
+   "spike_z": 1.1593314035512576,
+   "flagged": false
+  },
+  {
+   "line_end": 980,
+   "split": "train",
+   "score": 0.9736842105263157,
+   "if_z": 3.435429514832619,
+   "spike_z": 0.7950115563163029,
+   "flagged": false
+  },
+  {
+   "line_end": 990,
+   "split": "train",
+   "score": 0.7807017543859649,
+   "if_z": 2.1088050692238824,
+   "spike_z": 0.23974202056066884,
+   "flagged": false
+  },
+  {
+   "line_end": 1000,
+   "split": "train",
+   "score": 0.736842105263158,
+   "if_z": 0.9457908694288222,
+   "spike_z": 0.2580053994697953,
+   "flagged": false
+  },
+  {
+   "line_end": 1040,
+   "split": "val",
+   "score": 0.2719298245614035,
+   "if_z": 0.14086869997175075,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1050,
+   "split": "val",
+   "score": 0.008620689655172414,
+   "if_z": -1.3612712872371413,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1060,
+   "split": "val",
+   "score": 0.2966101694915254,
+   "if_z": -1.4012892001078892,
+   "spike_z": 0.2228465041026917,
+   "flagged": false
+  },
+  {
+   "line_end": 1070,
+   "split": "val",
+   "score": 0.725,
+   "if_z": 0.45040205687920754,
+   "spike_z": 0.5422080863089924,
+   "flagged": false
+  },
+  {
+   "line_end": 1080,
+   "split": "val",
+   "score": 0.6333333333333333,
+   "if_z": 0.4743870659856869,
+   "spike_z": 0.2333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 1090,
+   "split": "val",
+   "score": 0.49166666666666664,
+   "if_z": -0.31036015776831793,
+   "spike_z": 0.24999999999999997,
+   "flagged": false
+  },
+  {
+   "line_end": 1100,
+   "split": "val",
+   "score": 0.6,
+   "if_z": 0.12354156925172007,
+   "spike_z": 0.2666666666666666,
+   "flagged": false
+  },
+  {
+   "line_end": 1110,
+   "split": "val",
+   "score": 0.4666666666666667,
+   "if_z": 1.3788898193361798,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1120,
+   "split": "val",
+   "score": 0.25833333333333336,
+   "if_z": 0.08227971394109418,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1130,
+   "split": "val",
+   "score": 0.058333333333333334,
+   "if_z": -1.0018469488948536,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1140,
+   "split": "val",
+   "score": 0.18333333333333332,
+   "if_z": -1.217503468390102,
+   "spike_z": 0.07296949844654543,
+   "flagged": false
+  },
+  {
+   "line_end": 1150,
+   "split": "val",
+   "score": 0.525,
+   "if_z": 0.10586386334380085,
+   "spike_z": 0.18616374581277118,
+   "flagged": false
+  },
+  {
+   "line_end": 1160,
+   "split": "val",
+   "score": 0.7166666666666667,
+   "if_z": 1.1889426893422768,
+   "spike_z": 0.23333333333333325,
+   "flagged": false
+  },
+  {
+   "line_end": 1170,
+   "split": "val",
+   "score": 0.7166666666666667,
+   "if_z": 0.8603856741110226,
+   "spike_z": 0.2666666666666666,
+   "flagged": false
+  },
+  {
+   "line_end": 1180,
+   "split": "val",
+   "score": 0.375,
+   "if_z": -1.384152427948724,
+   "spike_z": 0.3,
+   "flagged": false
+  },
+  {
+   "line_end": 1190,
+   "split": "val",
+   "score": 0.725,
+   "if_z": 0.7681154531346719,
+   "spike_z": 0.3333333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 1200,
+   "split": "val",
+   "score": 0.2916666666666667,
+   "if_z": 0.30011048114883676,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1210,
+   "split": "val",
+   "score": 0.24166666666666667,
+   "if_z": 0.08939600046068512,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1220,
+   "split": "val",
+   "score": 0.0,
+   "if_z": -1.9582201574685596,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1230,
+   "split": "val",
+   "score": 0.18333333333333332,
+   "if_z": -1.8018062734207299,
+   "spike_z": 0.137271967174597,
+   "flagged": false
+  },
+  {
+   "line_end": 1240,
+   "split": "val",
+   "score": 0.6583333333333334,
+   "if_z": 0.2492510111498707,
+   "spike_z": 0.46030986769023485,
+   "flagged": false
+  },
+  {
+   "line_end": 1250,
+   "split": "val",
+   "score": 0.8083333333333333,
+   "if_z": 0.3288978152255705,
+   "spike_z": 0.9095148249481948,
+   "flagged": false
+  },
+  {
+   "line_end": 1260,
+   "split": "val",
+   "score": 0.8999999999999999,
+   "if_z": 1.5712018407661998,
+   "spike_z": 0.6989102733363768,
+   "flagged": true
+  },
+  {
+   "line_end": 1270,
+   "split": "val",
+   "score": 0.825,
+   "if_z": 0.4927019444334822,
+   "spike_z": 0.8166666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1280,
+   "split": "val",
+   "score": 0.8583333333333334,
+   "if_z": 0.7750566840198957,
+   "spike_z": 0.8333333333333334,
+   "flagged": false
+  },
+  {
+   "line_end": 1290,
+   "split": "val",
+   "score": 0.8166666666666667,
+   "if_z": 0.6759506068728863,
+   "spike_z": 0.8333333333333334,
+   "flagged": false
+  },
+  {
+   "line_end": 1300,
+   "split": "val",
+   "score": 0.9333333333333333,
+   "if_z": 1.7355566572809102,
+   "spike_z": 0.8166666666666667,
+   "flagged": true
+  },
+  {
+   "line_end": 1310,
+   "split": "val",
+   "score": 0.7916666666666666,
+   "if_z": 1.7458773937181922,
+   "spike_z": 0.2833333333333333,
+   "flagged": false
+  },
+  {
+   "line_end": 1320,
+   "split": "val",
+   "score": 0.43333333333333335,
+   "if_z": -0.40381623501503616,
+   "spike_z": 0.25,
+   "flagged": false
+  },
+  {
+   "line_end": 1330,
+   "split": "val",
+   "score": 0.4833333333333334,
+   "if_z": 0.22510258132533198,
+   "spike_z": 0.2166666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1340,
+   "split": "val",
+   "score": 0.3333333333333333,
+   "if_z": -0.9203838218178646,
+   "spike_z": 0.23134651243032112,
+   "flagged": false
+  },
+  {
+   "line_end": 1350,
+   "split": "val",
+   "score": 0.6583333333333334,
+   "if_z": 0.12515239238199605,
+   "spike_z": 0.6705817054888428,
+   "flagged": false
+  },
+  {
+   "line_end": 1360,
+   "split": "val",
+   "score": 0.6333333333333333,
+   "if_z": 1.613468672508819,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 1370,
+   "split": "val",
+   "score": 0.4,
+   "if_z": 0.08751196784570814,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 1380,
+   "split": "val",
+   "score": 0.3333333333333333,
+   "if_z": -0.2864937128185332,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 1390,
+   "split": "val",
+   "score": 0.48333333333333334,
+   "if_z": 0.3321053205609843,
+   "spike_z": 0.16666666666666669,
+   "flagged": false
+  },
+  {
+   "line_end": 1400,
+   "split": "val",
+   "score": 0.6583333333333333,
+   "if_z": 1.3211668482008345,
+   "spike_z": 0.21301831505581603,
+   "flagged": false
+  },
+  {
+   "line_end": 1440,
+   "split": "test",
+   "score": 0.39166666666666666,
+   "if_z": -0.6108683068195888,
+   "spike_z": 0.23980017848815072,
+   "flagged": false
+  },
+  {
+   "line_end": 1450,
+   "split": "test",
+   "score": 0.48333333333333334,
+   "if_z": 0.6221905066414497,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 1460,
+   "split": "test",
+   "score": 0.4083333333333333,
+   "if_z": 0.19187165185782423,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 1470,
+   "split": "test",
+   "score": 0.23333333333333334,
+   "if_z": -0.7230223316185358,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 1480,
+   "split": "test",
+   "score": 0.48333333333333334,
+   "if_z": 0.5190913647405051,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 1490,
+   "split": "test",
+   "score": 0.35833333333333334,
+   "if_z": 0.6528984787638386,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1500,
+   "split": "test",
+   "score": 0.19166666666666668,
+   "if_z": 0.022065417723928088,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1510,
+   "split": "test",
+   "score": 0.016666666666666666,
+   "if_z": -1.490965867613916,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1520,
+   "split": "test",
+   "score": 0.31666666666666665,
+   "if_z": -0.017786755406761636,
+   "spike_z": 0.1288056727338729,
+   "flagged": false
+  },
+  {
+   "line_end": 1530,
+   "split": "test",
+   "score": 0.7166666666666667,
+   "if_z": 0.4808263299041049,
+   "spike_z": 0.37277613671678145,
+   "flagged": false
+  },
+  {
+   "line_end": 1540,
+   "split": "test",
+   "score": 0.9083333333333333,
+   "if_z": 2.2690010354973684,
+   "spike_z": 0.6333333333333333,
+   "flagged": true
+  },
+  {
+   "line_end": 1550,
+   "split": "test",
+   "score": 0.8916666666666666,
+   "if_z": 2.0080550312083365,
+   "spike_z": 0.65,
+   "flagged": true
+  },
+  {
+   "line_end": 1560,
+   "split": "test",
+   "score": 0.8916666666666666,
+   "if_z": 2.099771056798233,
+   "spike_z": 0.6666666666666667,
+   "flagged": true
+  },
+  {
+   "line_end": 1570,
+   "split": "test",
+   "score": 0.8083333333333333,
+   "if_z": 1.2531541164053686,
+   "spike_z": 0.6666666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1580,
+   "split": "test",
+   "score": 0.475,
+   "if_z": 0.9296738486435988,
+   "spike_z": 0.0014551045550841302,
+   "flagged": false
+  },
+  {
+   "line_end": 1590,
+   "split": "test",
+   "score": 0.3,
+   "if_z": 0.5005303443861501,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1600,
+   "split": "test",
+   "score": 0.19166666666666665,
+   "if_z": -0.734582088542177,
+   "spike_z": 0.03951124572072695,
+   "flagged": false
+  },
+  {
+   "line_end": 1610,
+   "split": "test",
+   "score": 0.20833333333333331,
+   "if_z": -0.7632353326413285,
+   "spike_z": 0.1290217063373249,
+   "flagged": false
+  },
+  {
+   "line_end": 1620,
+   "split": "test",
+   "score": 0.525,
+   "if_z": -0.23284406437314306,
+   "spike_z": 0.6262550369435886,
+   "flagged": false
+  },
+  {
+   "line_end": 1630,
+   "split": "test",
+   "score": 0.8583333333333333,
+   "if_z": 0.8730759698183211,
+   "spike_z": 0.96958000239119,
+   "flagged": false
+  },
+  {
+   "line_end": 1640,
+   "split": "test",
+   "score": 0.8666666666666667,
+   "if_z": 2.1436697310019284,
+   "spike_z": 0.5833333333333333,
+   "flagged": true
+  },
+  {
+   "line_end": 1650,
+   "split": "test",
+   "score": 0.7833333333333333,
+   "if_z": 1.1039689141502007,
+   "spike_z": 0.6166666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1660,
+   "split": "test",
+   "score": 0.7583333333333333,
+   "if_z": 0.7730758538116166,
+   "spike_z": 0.65,
+   "flagged": false
+  },
+  {
+   "line_end": 1670,
+   "split": "test",
+   "score": 0.825,
+   "if_z": 0.8871285793534831,
+   "spike_z": 0.6833333333333332,
+   "flagged": false
+  },
+  {
+   "line_end": 1680,
+   "split": "test",
+   "score": 0.39166666666666666,
+   "if_z": 1.0406730624227032,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1690,
+   "split": "test",
+   "score": 0.1,
+   "if_z": -0.43010436774342065,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1700,
+   "split": "test",
+   "score": 0.2,
+   "if_z": -0.8541091207196218,
+   "spike_z": 0.13014289381750554,
+   "flagged": false
+  },
+  {
+   "line_end": 1710,
+   "split": "test",
+   "score": 0.19166666666666665,
+   "if_z": -0.8352273692332276,
+   "spike_z": 0.07892551199801678,
+   "flagged": false
+  },
+  {
+   "line_end": 1720,
+   "split": "test",
+   "score": 0.4666666666666667,
+   "if_z": -0.24113443284979072,
+   "spike_z": 0.28722148382082624,
+   "flagged": false
+  },
+  {
+   "line_end": 1730,
+   "split": "test",
+   "score": 0.7583333333333333,
+   "if_z": 1.1314496663133358,
+   "spike_z": 0.5549781931014488,
+   "flagged": false
+  },
+  {
+   "line_end": 1740,
+   "split": "test",
+   "score": 0.375,
+   "if_z": 0.20024408712551162,
+   "spike_z": 0.13333333333333336,
+   "flagged": false
+  },
+  {
+   "line_end": 1750,
+   "split": "test",
+   "score": 0.19166666666666665,
+   "if_z": -1.4421129918928828,
+   "spike_z": 0.15,
+   "flagged": false
+  },
+  {
+   "line_end": 1760,
+   "split": "test",
+   "score": 0.43333333333333335,
+   "if_z": 0.40853521031948614,
+   "spike_z": 0.16666666666666663,
+   "flagged": false
+  },
+  {
+   "line_end": 1770,
+   "split": "test",
+   "score": 0.25,
+   "if_z": -0.013988200075897904,
+   "spike_z": 0.055018261742242114,
+   "flagged": false
+  },
+  {
+   "line_end": 1780,
+   "split": "test",
+   "score": 0.3,
+   "if_z": 0.5893130197625186,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1790,
+   "split": "test",
+   "score": 0.14166666666666666,
+   "if_z": -1.2363839046565965,
+   "spike_z": 0.05461780089389423,
+   "flagged": false
+  },
+  {
+   "line_end": 1800,
+   "split": "test",
+   "score": 0.2833333333333333,
+   "if_z": -1.5931589699389308,
+   "spike_z": 0.22728614547810544,
+   "flagged": false
+  },
+  {
+   "line_end": 1810,
+   "split": "test",
+   "score": 0.3833333333333333,
+   "if_z": -0.7637078105627269,
+   "spike_z": 0.25208064085719206,
+   "flagged": false
+  },
+  {
+   "line_end": 1820,
+   "split": "test",
+   "score": 0.8,
+   "if_z": 1.4922415274241303,
+   "spike_z": 0.604281225748855,
+   "flagged": false
+  },
+  {
+   "line_end": 1830,
+   "split": "test",
+   "score": 0.875,
+   "if_z": 1.8682666578263674,
+   "spike_z": 0.6666666666666666,
+   "flagged": true
+  },
+  {
+   "line_end": 1840,
+   "split": "test",
+   "score": 0.75,
+   "if_z": 0.8686746822508298,
+   "spike_z": 0.6666666666666666,
+   "flagged": false
+  },
+  {
+   "line_end": 1850,
+   "split": "test",
+   "score": 0.5916666666666667,
+   "if_z": 0.05191049899990893,
+   "spike_z": 0.6666666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1860,
+   "split": "test",
+   "score": 0.375,
+   "if_z": 0.31231526610610194,
+   "spike_z": 0.15,
+   "flagged": false
+  },
+  {
+   "line_end": 1870,
+   "split": "test",
+   "score": 0.19166666666666668,
+   "if_z": 0.1684040723806063,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1880,
+   "split": "test",
+   "score": 0.1,
+   "if_z": -0.505678251661994,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1890,
+   "split": "test",
+   "score": 0.0,
+   "if_z": -1.6553117075679706,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1900,
+   "split": "test",
+   "score": 0.24166666666666664,
+   "if_z": -0.8174340086250118,
+   "spike_z": 0.16405664655435404,
+   "flagged": false
+  },
+  {
+   "line_end": 1910,
+   "split": "test",
+   "score": 0.4666666666666667,
+   "if_z": 0.08859533583111948,
+   "spike_z": 0.2095241068516449,
+   "flagged": false
+  },
+  {
+   "line_end": 1920,
+   "split": "test",
+   "score": 0.925,
+   "if_z": 2.2354358849862987,
+   "spike_z": 0.6666666666666667,
+   "flagged": true
+  },
+  {
+   "line_end": 1930,
+   "split": "test",
+   "score": 0.7666666666666666,
+   "if_z": 0.7434750741213704,
+   "spike_z": 0.6666666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1940,
+   "split": "test",
+   "score": 0.5833333333333334,
+   "if_z": -0.2690812117992018,
+   "spike_z": 0.6666666666666667,
+   "flagged": false
+  },
+  {
+   "line_end": 1950,
+   "split": "test",
+   "score": 0.44166666666666665,
+   "if_z": 0.3488721216103844,
+   "spike_z": 0.15,
+   "flagged": false
+  },
+  {
+   "line_end": 1960,
+   "split": "test",
+   "score": 0.375,
+   "if_z": 0.3972023879192585,
+   "spike_z": 0.01942446836263656,
+   "flagged": false
+  },
+  {
+   "line_end": 1970,
+   "split": "test",
+   "score": 0.225,
+   "if_z": 0.1604754847265676,
+   "spike_z": 0.0,
+   "flagged": false
+  },
+  {
+   "line_end": 1980,
+   "split": "test",
+   "score": 0.21666666666666665,
+   "if_z": -1.0666162490839137,
+   "spike_z": 0.135295850933153,
+   "flagged": false
+  },
+  {
+   "line_end": 1990,
+   "split": "test",
+   "score": 0.3166666666666667,
+   "if_z": -1.4447307797879954,
+   "spike_z": 0.20009991974444308,
+   "flagged": false
+  },
+  {
+   "line_end": 2000,
+   "split": "test",
+   "score": 0.4833333333333333,
+   "if_z": -0.4796447066580063,
+   "spike_z": 0.4436978065701531,
+   "flagged": false
+  }
+ ]
+}
